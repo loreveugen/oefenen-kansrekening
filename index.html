@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Oefenen met kansrekening</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kansrekening">
+<link rel="apple-touch-icon" href="icoon.png">
+<link rel="icon" href="icoon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bitter:ital,wght@0,400;0,600;1,400&family=Figtree:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Kalam:wght@400;700&family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* ---------- de stijlen, elk licht en donker ---------- */
+:root{
+  --tekst:'STIX Two Text',Georgia,serif;
+  --kop:'STIX Two Text',Georgia,serif;
+  --kopdikte:500;
+  --maat:1.1875rem;
+  --vlak:#E3E6DC;
+  --vlak2:#D7DCCF;
+  --inkt:#26302A;
+  --zacht:#4C574F;
+  --steun:#2C5A43;
+  --lijn:#A9B5A6;
+  --vul:#A3BBA6;
+}
+:root[data-toon=donker]{
+  --vlak:#292421;
+  --vlak2:#352F2A;
+  --inkt:#DED6C9;
+  --zacht:#ADA294;
+  --steun:#DDBD86;
+  --lijn:#544B43;
+  --vul:#6A543A;
+}
+:root[data-stijl=schrift]{
+  --tekst:'Atkinson Hyperlegible',Verdana,sans-serif;
+  --kop:'Kalam','Atkinson Hyperlegible',cursive;
+  --kopdikte:700;
+  --maat:1.0938rem;
+  --vlak:#DDE4EA;
+  --vlak2:#CFD9E2;
+  --inkt:#22304A;
+  --zacht:#47566D;
+  --steun:#25468A;
+  --lijn:#9DB0C6;
+  --vul:#A2B9DC;
+  --ruit:#D1DBE4;
+}
+:root[data-stijl=schrift][data-toon=donker]{
+  --vlak:#1A212C;
+  --vlak2:#242E3C;
+  --inkt:#CFD8E4;
+  --zacht:#9AA8BB;
+  --steun:#9DB8EC;
+  --lijn:#41506A;
+  --vul:#3F5A8C;
+  --ruit:#202936;
+}
+:root[data-stijl=strak]{
+  --tekst:'IBM Plex Sans',Arial,sans-serif;
+  --kop:'IBM Plex Sans',Arial,sans-serif;
+  --maat:1.0625rem;
+  --vlak:#D9D8D6;
+  --vlak2:#CDCBC8;
+  --inkt:#232323;
+  --zacht:#4D4C4A;
+  --steun:#80391A;
+  --lijn:#A9A6A2;
+  --vul:#CBA28E;
+}
+:root[data-stijl=strak][data-toon=donker]{
+  --vlak:#222120;
+  --vlak2:#2E2C2A;
+  --inkt:#DAD7D3;
+  --zacht:#A8A39D;
+  --steun:#E3A587;
+  --lijn:#4D4945;
+  --vul:#7A4A34;
+}
+:root[data-stijl=klei]{
+  --tekst:'Bitter',Georgia,serif;
+  --kop:'Bitter',Georgia,serif;
+  --kopdikte:600;
+  --maat:1.0625rem;
+  --vlak:#E3D6D1;
+  --vlak2:#D7C6BF;
+  --inkt:#3B2723;
+  --zacht:#5F4741;
+  --steun:#8A3B33;
+  --lijn:#C2A9A1;
+  --vul:#D3A299;
+}
+:root[data-stijl=klei][data-toon=donker]{
+  --vlak:#2D2322;
+  --vlak2:#3A2D2B;
+  --inkt:#E5D6D1;
+  --zacht:#B8A49E;
+  --steun:#EBA296;
+  --lijn:#574442;
+  --vul:#7D463F;
+}
+:root[data-stijl=linnen]{
+  --tekst:'Figtree',Arial,sans-serif;
+  --kop:'Figtree',Arial,sans-serif;
+  --kopdikte:600;
+  --maat:1.0938rem;
+  --vlak:#E4DDD2;
+  --vlak2:#D8CFC1;
+  --inkt:#3A322A;
+  --zacht:#5A4E42;
+  --steun:#704526;
+  --lijn:#C6BAA8;
+  --vul:#CDB08F;
+}
+:root[data-stijl=linnen][data-toon=donker]{
+  --vlak:#2B2825;
+  --vlak2:#37332F;
+  --inkt:#E0D8CD;
+  --zacht:#B3A899;
+  --steun:#E0B48A;
+  --lijn:#4F4943;
+  --vul:#73553B;
+}
+:root[data-stijl=zeemist]{
+  --tekst:'Work Sans',Arial,sans-serif;
+  --kop:'Work Sans',Arial,sans-serif;
+  --kopdikte:600;
+  --maat:1.0625rem;
+  --vlak:#D6E0E2;
+  --vlak2:#C8D5D8;
+  --inkt:#1F3238;
+  --zacht:#40565D;
+  --steun:#1F5E70;
+  --lijn:#A9BDC2;
+  --vul:#93BAC4;
+}
+:root[data-stijl=zeemist][data-toon=donker]{
+  --vlak:#18252B;
+  --vlak2:#21323A;
+  --inkt:#CFDDE1;
+  --zacht:#9BB0B6;
+  --steun:#86C3D3;
+  --lijn:#3A505A;
+  --vul:#33616F;
+}
+:root[data-stijl=leisteen]{
+  --tekst:'Patrick Hand','Atkinson Hyperlegible',sans-serif;
+  --kop:'Patrick Hand','Atkinson Hyperlegible',sans-serif;
+  --kopdikte:400;
+  --maat:1.3rem;
+  --vlak:#D3D7DC;
+  --vlak2:#C5CAD1;
+  --inkt:#2A303A;
+  --zacht:#4A5360;
+  --steun:#7E420F;
+  --lijn:#9DA5B0;
+  --vul:#D2B48C;
+}
+:root[data-stijl=leisteen][data-toon=donker]{
+  --vlak:#2A2F37;
+  --vlak2:#353B45;
+  --inkt:#E4E6E8;
+  --zacht:#B4BAC3;
+  --steun:#F0D58A;
+  --lijn:#5B6472;
+  --vul:#6F6748;
+}
+/* graniet: letter van klei, kleuren van leisteen */
+:root[data-stijl=graniet]{
+  --tekst:'Bitter',Georgia,serif;
+  --kop:'Bitter',Georgia,serif;
+  --kopdikte:600;
+  --maat:1.0625rem;
+  --vlak:#D3D7DC;
+  --vlak2:#C5CAD1;
+  --inkt:#2A303A;
+  --zacht:#4A5360;
+  --steun:#7E420F;
+  --lijn:#9DA5B0;
+  --vul:#D2B48C;
+}
+:root[data-stijl=graniet][data-toon=donker]{
+  --vlak:#2A2F37;
+  --vlak2:#353B45;
+  --inkt:#E4E6E8;
+  --zacht:#B4BAC3;
+  --steun:#F0D58A;
+  --lijn:#5B6472;
+  --vul:#6F6748;
+}
+/* data-toon komt uit het script onderaan; de kleuren hangen niet af van het kleurenschema van de viewer */
+:root{color-scheme:light!important}
+:root[data-toon=donker]{color-scheme:dark!important}
+*{box-sizing:border-box}
+html{background:var(--vlak);scroll-padding-top:4rem}
+body{margin:0;background:var(--vlak);color:var(--inkt);font:var(--maat)/1.6 var(--tekst);-webkit-text-size-adjust:100%}
+:root[data-stijl=schrift] body{background-image:linear-gradient(var(--ruit) 1px,transparent 1px),linear-gradient(90deg,var(--ruit) 1px,transparent 1px);background-size:20px 20px}
+h1,h2,h3{font-family:var(--kop);font-weight:var(--kopdikte);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.5rem;margin:3.25rem 0 1rem}
+h3{font-size:1.2rem;margin:2.25rem 0 .6rem}
+p{margin:0 0 .8rem}
+ul{margin:0 0 1rem;padding-left:1.2rem}
+li{margin-bottom:.3rem}
+a{color:var(--steun);text-underline-offset:.2em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--steun);outline-offset:3px;border-radius:2px}
+h1:focus{outline:none}
+code{font:.84em/1.5 'IBM Plex Mono',Menlo,monospace;background:var(--vlak2);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+.katex{font-size:1.06em}
+.heel{white-space:nowrap}
+.katex-display{margin:1rem 0;overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+.katex-display>.katex{text-align:left}
+
+/* ---------- opbouw ---------- */
+.blad{display:grid;grid-template-columns:19rem minmax(0,1fr);max-width:80rem;margin:0 auto}
+.zij{position:sticky;top:0;height:100vh;overflow-y:auto;padding:2.25rem 1.5rem 2rem;border-right:1px solid var(--lijn);font-size:.95rem;line-height:1.35;background:var(--vlak)}
+.zij .naam{display:block;font:var(--kopdikte) 1.35rem/1.2 var(--kop);color:var(--inkt);text-decoration:none;}
+.zij h2{font-size:1rem;margin:1.4rem 0 .3rem;color:var(--zacht)}
+.zij ol{list-style:none;margin:0;padding:0}
+.zij li{margin:0}
+.zij li a,.zij .los{display:flex;gap:.6rem;padding:.36rem .5rem;margin:0 -.5rem;color:var(--inkt);text-decoration:none;border-radius:4px}
+.zij li a span:first-child{flex:0 0 1.3rem;text-align:right;color:var(--zacht);font-variant-numeric:tabular-nums}
+.zij a:hover{background:var(--vlak2)}
+.zij a[aria-current]:not(.naam){background:var(--vlak2);color:var(--steun);font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center;margin-right:-.6rem;gap:1rem;margin-bottom:1rem}
+.open-instel{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--steun)}
+.open-instel:hover,.open-instel[aria-expanded=true]{background:var(--vlak2)}
+.open-instel:focus-visible{border-radius:50%}
+.open-instel svg{width:25px;height:25px}
+.instel{position:fixed;z-index:5;width:min(19rem,calc(100vw - 2rem));max-height:calc(100vh - 5rem);overflow-y:auto;padding:1rem 1.25rem;background:var(--vlak);border:1.5px solid var(--zacht);border-radius:6px;font-size:1rem;line-height:1.35}
+.instel fieldset{border:0;padding:0;margin:0}
+.instel fieldset+fieldset{margin-top:.75rem;padding-top:.9rem;border-top:1px solid var(--lijn)}
+.instel legend{float:left;width:100%;padding:0;margin-bottom:.2rem;font-weight:600}
+.instel label{clear:both;display:flex;align-items:center;gap:.7rem;min-height:44px;cursor:pointer}
+.instel fieldset:first-child{display:grid;grid-template-columns:1fr 1fr;column-gap:.75rem}
+.instel fieldset:first-child legend{float:none}
+.instel input{width:1.15rem;height:1.15rem;margin:0;accent-color:var(--steun)}
+.balk{display:none}
+main{padding:2.6rem 3rem 6rem 6rem;min-width:0}
+.kolom{max-width:39rem}
+.kern{color:var(--zacht);font-size:1.1em;margin:.35rem 0 1.75rem}
+.nietgepland{border-left:3px solid var(--steun);padding-left:.9rem}
+
+/* ---------- voorbeeld en opdrachten ---------- */
+.voorbeeld{background:var(--vlak2);padding:1.25rem 1.5rem .7rem;margin:2.25rem -1.5rem;border-radius:4px}
+.voorbeeld h2{margin:0 0 .7rem;font-size:1.2rem}
+.voorbeeld .vraag{padding-bottom:.4rem;margin-bottom:.9rem;border-bottom:1px solid var(--lijn)}
+.op{position:relative;padding:1.15rem 0 .9rem;border-top:1px solid var(--lijn)}
+.nr{position:absolute;right:calc(100% + 1.25rem);top:1.05rem;font:var(--kopdikte) 1.3rem/1.6 var(--kop);color:var(--steun);font-variant-numeric:tabular-nums}
+.deel{padding-left:1.6rem;text-indent:-1.6rem}
+.deel>*{text-indent:0}
+.keus{display:flex;flex-wrap:wrap;gap:0 1.75rem;margin-top:.15rem}
+.keus button{min-height:44px;color:var(--steun);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.keus button:hover{text-decoration-thickness:2px}
+.keus button[aria-expanded=true]{color:var(--inkt);font-weight:600;text-decoration-thickness:3px;text-decoration-color:var(--steun)}
+.luik{margin:.35rem 0 .75rem;padding:.1rem 0 .1rem 1.1rem;border-left:2px solid var(--lijn)}
+.luik.antwoord{border-left:4px solid var(--steun)}
+.luik p:last-child{margin-bottom:.2rem}
+.niveau{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:2.75rem 0 .8rem}
+.niveau h3{margin:0}
+.dicht{min-height:44px;font-size:.92em;color:var(--steun);text-decoration:underline;text-underline-offset:.3em}
+.verder{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--lijn)}
+.verder a{padding:.5rem 0}
+
+/* ---------- voortgang ---------- */
+.nr{z-index:0}
+.nr[data-stand]::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:2.1rem;height:2.1rem;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box}
+.nr[data-stand=goed]{color:var(--inkt)}
+.nr[data-stand=goed]::before{background:var(--vul)}
+.nr[data-stand=nog]::before{border:2px dashed var(--steun)}
+.oordeel{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25rem;color:var(--zacht);font-size:.95em}
+.oordeel[hidden]{display:none}
+.oordeel button,.wis button{min-height:44px;min-width:2rem;color:var(--steun);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.oordeel button:hover,.wis button:hover{text-decoration-thickness:2px}
+.oordeel button[aria-pressed=true]{color:var(--inkt);font-weight:600;text-decoration-thickness:3px;text-decoration-color:var(--steun)}
+.zij li a span:nth-child(2){flex:1;min-width:0}
+.klok{flex:none;align-self:center;width:34px;height:15px}
+.klok .vol{fill:var(--steun)}
+.klok .rand{fill:none;stroke:var(--zacht);stroke-width:1}
+.strook{fill:var(--vul);stroke:var(--vlak);stroke-width:1.5}
+.telling{color:var(--zacht);margin:.35rem 0 0}
+.wis{margin-top:.75rem;padding-top:.9rem;border-top:1px solid var(--lijn)}
+.wis p{margin:0}.wis b{font-weight:600}
+.wis .rijtje{display:flex;flex-wrap:wrap;gap:0 1.25rem}
+
+/* ---------- tabellen en figuren ---------- */
+.schuif{overflow-x:auto;margin:.25rem 0 1rem}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.4rem .8rem;border:1px solid var(--lijn);text-align:center;font-weight:400}
+th:first-child{text-align:left;color:var(--zacht)}
+.breed td,.breed th{text-align:left;vertical-align:top}
+figure{margin:1.75rem 0}
+figure svg{display:block;width:100%;height:auto;overflow:visible}
+figcaption{color:var(--zacht);font-size:.94em;line-height:1.45;margin-top:.5rem}
+.as{stroke:var(--zacht);stroke-width:1.2;fill:none}
+.kromme{stroke:var(--inkt);stroke-width:2;fill:none}
+.kromme2{stroke:var(--steun);stroke-width:2.6;fill:none}
+.stip{stroke-dasharray:6 5}
+.gebied{fill:var(--vul)}
+.staaf{fill:var(--lijn);opacity:.75}
+.staafv{fill:var(--vul);stroke:var(--steun);stroke-width:1}
+.punt{fill:var(--steun)}
+.grens{stroke:var(--steun);stroke-width:1.8;stroke-dasharray:4 4}
+svg text{fill:var(--inkt);font-family:var(--tekst);font-size:16px}
+svg .z{fill:var(--zacht)}
+svg .s{fill:var(--steun)}
+.bedien{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;margin-top:.5rem}
+.bedien input{accent-color:var(--steun);width:13rem;max-width:100%;height:44px}
+.bedien button{min-height:44px;color:var(--steun);text-decoration:underline;text-underline-offset:.3em}
+
+/* ---------- begin ---------- */
+.begin h1{font-size:2.6rem}
+.inhoud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 3rem;max-width:52rem}
+.inhoud h2{font-size:1.15rem;margin:1.6rem 0 .4rem}
+.inhoud ol{list-style:none;margin:0;padding:0}
+.inhoud li{border-top:1px solid var(--lijn);margin:0}
+.inhoud li a{display:block;padding:.6rem 0;color:var(--inkt);text-decoration:none;line-height:1.35}
+.inhoud li a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.inhoud b{font-weight:var(--kopdikte);color:var(--steun);display:block}
+.inhoud small{font-size:.92em;color:var(--zacht)}
+
+
+/* ---------- keuzeschema ---------- */
+.keuze{max-width:56rem;display:grid;grid-template-columns:7.5rem repeat(3,minmax(0,1fr));border-top:2px solid var(--inkt);margin:1.25rem 0 1.5rem}
+.keuze>*{border-bottom:1px solid var(--lijn);padding:.8rem .9rem .8rem 0;min-width:0}
+.keuze .kk,.keuze .rk{font-weight:600}
+.keuze a{display:block;margin-bottom:.35rem}
+.keuze .mob{display:none}
+.keuze .katex{font-size:.98em}
+.keuze small{font-size:.92em;color:var(--zacht);display:block;line-height:1.4}
+.sam h3 a{color:inherit;text-decoration:none}
+.sam h3 a:hover{text-decoration:underline}
+.sam section{break-inside:avoid}
+
+/* ---------- vormen die bij een stijl horen ---------- */
+/* linnen: kaarten; klei: kaders. Het nummer staat dan in de opdracht. */
+:root[data-stijl=linnen] .op,:root[data-stijl=klei] .op{margin:0 -1.4rem 1.1rem;padding:1.15rem 1.4rem .7rem}
+:root[data-stijl=linnen] .nr,:root[data-stijl=klei] .nr{position:relative;top:auto;right:auto;bottom:auto;left:auto;float:left;margin:0 .65rem 0 0;font-size:1.1em;line-height:1.45}
+/* het rondje om het nummer heeft daar wat ruimte nodig */
+:root[data-stijl=linnen] .nr[data-stand],:root[data-stijl=klei] .nr[data-stand]{margin-left:.55rem;margin-right:1.2rem}
+:root[data-stijl=linnen] .op{background:var(--vlak2);border:0;border-radius:16px}
+:root[data-stijl=linnen] .op code{background:var(--vlak)}
+:root[data-stijl=linnen] .voorbeeld{border-radius:16px}
+:root[data-stijl=klei] .op{border:2px solid var(--steun);border-radius:4px}
+:root[data-stijl=klei] .voorbeeld{border-radius:4px}
+:root[data-stijl=linnen] .keus,:root[data-stijl=zeemist] .keus,:root[data-stijl=klei] .keus{gap:.5rem;margin:.35rem 0 .5rem}
+:root[data-stijl=linnen] .keus button,:root[data-stijl=zeemist] .keus button,:root[data-stijl=klei] .keus button{text-decoration:none;padding:0 1rem}
+:root[data-stijl=linnen] .keus button,:root[data-stijl=zeemist] .keus button{background:var(--lijn);color:var(--inkt);border-radius:99px}
+:root[data-stijl=klei] .keus button{border:1.5px solid var(--steun);border-radius:3px}
+:root[data-stijl=linnen] .keus button:hover,:root[data-stijl=zeemist] .keus button:hover,:root[data-stijl=klei] .keus button:hover{text-decoration:underline}
+:root[data-stijl=linnen] .keus button[aria-expanded=true],:root[data-stijl=zeemist] .keus button[aria-expanded=true],:root[data-stijl=klei] .keus button[aria-expanded=true]{background:var(--steun);color:var(--vlak)}
+/* leisteen: krijt op een bord */
+:root[data-stijl=leisteen] main h1{text-decoration-line:underline;text-decoration-style:wavy;text-decoration-color:var(--steun);text-decoration-thickness:2px;text-underline-offset:.32em;padding-bottom:.35em}
+:root[data-stijl=leisteen] .op,:root[data-stijl=leisteen] .inhoud li,:root[data-stijl=leisteen] .niveau+.op,:root[data-stijl=graniet] .op,:root[data-stijl=graniet] .inhoud li,:root[data-stijl=graniet] .niveau+.op{border-top:2px dashed var(--lijn)}
+:root[data-stijl=leisteen] .keus button[aria-expanded=true],:root[data-stijl=leisteen] .zij a[aria-current],:root[data-stijl=leisteen] .instel legend,:root[data-stijl=leisteen] .keuze .kk,:root[data-stijl=leisteen] .keuze .rk{font-weight:400}
+:root[data-stijl=leisteen] .zij{font-size:1.1rem}
+:root[data-stijl=leisteen] .instel{font-size:1.15rem}
+:root[data-stijl=leisteen] .katex{font-size:.96em}
+
+@media (max-width:60rem){
+  .blad{display:block}
+  .balk{display:flex;justify-content:space-between;align-items:center;gap:1rem;position:sticky;top:0;z-index:3;background:var(--vlak);border-bottom:1px solid var(--lijn);padding:.25rem 1.25rem}
+  .balk a{color:var(--inkt);text-decoration:none;font:var(--kopdikte) 1.1rem/1.2 var(--kop);padding:.6rem 0}
+  .balk #menu{min-height:44px;color:var(--steun);text-decoration:underline;text-underline-offset:.3em}
+  .zij{display:none;position:fixed;top:3.3rem;right:0;bottom:0;left:0;height:auto;z-index:2;border:0;padding:.5rem 1.25rem 3rem;font-size:1.02rem}
+  .zij.open{display:block}
+  .zij .top{display:none}
+  .balk div{display:flex;align-items:center;gap:.75rem}
+  .zij li a,.zij .los{min-height:44px;align-items:center}
+  main{padding:1.75rem 1.25rem 5rem}
+  .kolom{margin:0 auto}
+  .nr{position:relative;top:auto;right:auto;bottom:auto;left:auto;display:block;width:fit-content;line-height:1.2;margin-bottom:.35rem}
+  .nr[data-stand]{margin:.2rem .55rem .7rem}
+  .voorbeeld{margin-left:-1.25rem;margin-right:-1.25rem;border-radius:0;padding-left:1.25rem;padding-right:1.25rem}
+  .inhoud{margin:0 auto}
+  :root[data-stijl=linnen] .op,:root[data-stijl=klei] .op{margin-left:-.6rem;margin-right:-.6rem;padding-left:.95rem;padding-right:.95rem}
+  :root[data-stijl=klei] .keus{gap:.35rem}
+  :root[data-stijl=klei] .keus button{padding:0 .6rem}
+}
+@media (max-width:46rem){
+  svg text{font-size:21px}
+  h1{font-size:min(1.8rem,6.6vw);-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}.begin h1{font-size:2.1rem}
+  :root[data-stijl=strak] h1{font-size:min(1.7rem,6.2vw)}
+  .inhoud{grid-template-columns:minmax(0,1fr)}
+  .keuze{display:block;border-top:0}
+  .keuze .kk{display:none}
+  .keuze .rk{border-top:2px solid var(--inkt);margin-top:1.5rem;padding-top:.6rem}
+  .keuze .mob{display:block;color:var(--zacht)}
+}
+@media (prefers-reduced-motion:no-preference){.keus button,.zij a{transition:background-color .12s}}
+@media print{
+  @page{size:A4;margin:16mm 15mm}
+  :root:root:root{color-scheme:light!important;--vlak:#fff;--vlak2:#f1f1ee;--inkt:#222;--zacht:#555;--steun:#2C5A43;--lijn:#AAA;--maat:10.5pt}
+  body{background:none!important}
+  .zij,.balk,.instel,.verder,.keus,.dicht,.oordeel{display:none!important}
+  .nr[data-stand]::before{display:none}
+  .blad{display:block}main{padding:0}.kolom,.keuze{max-width:none}
+  h2{margin-top:1.6rem}h3{margin-top:1.1rem;break-after:avoid}h2{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+  .keuze{display:grid;break-inside:avoid}
+  table{break-inside:avoid}
+}
+
+/* Safari voor 14.1 kent geen tussenruimte in flex-rijen */
+@supports not (inset:0){
+  .keus>*,.oordeel>*,.bedien>*,.wis .rijtje>*{margin-right:1.4rem}
+  :root[data-stijl=linnen] .keus>*,:root[data-stijl=zeemist] .keus>*,:root[data-stijl=klei] .keus>*{margin:0 .5rem .5rem 0}
+  .zij li a>*+*,.instel label>input{margin-right:.7rem}
+  .zij li a>span:first-child{margin-right:.6rem}
+  .balk div>*+*{margin-left:.75rem}
+}
+</style>
+</head>
+<body>
+<div class="balk"><a href="#begin">Kansrekening</a><div><button type="button" class="open-instel" aria-expanded="false" aria-controls="instel" aria-label="Instellingen" title="Instellingen"></button><button type="button" id="menu" aria-expanded="false" aria-controls="zij">Inhoud</button></div></div>
+<div class="instel" id="instel" role="dialog" aria-label="Instellingen" hidden></div>
+<div class="blad">
+  <nav class="zij" id="zij" aria-label="Inhoud"></nav>
+  <main id="blad"></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+// Gemaakt door bron/bouw.py. Pas de teksten in bron/ aan, niet dit bestand.
+window.INHOUD = [
+ {
+  "id": "stochasten",
+  "t": "Verwachtingswaarde en rekenregels",
+  "blok": "Voorkennis",
+  "kern": "Rekenen met E, Var en σ",
+  "ref": "H6 opgave 1 t/m 4, werkblad opgave 1",
+  "uitleg": "Een stochast is een variabele waarvan de uitkomst van het toeval afhangt. De verwachtingswaarde $\\E(X)$ is het gemiddelde dat je op den duur verwacht. De standaardafwijking $\\sigma(X)$ zegt hoe ver de uitkomsten daar meestal vanaf liggen. De variantie is het kwadraat daarvan: $\\Var(X) = \\sigma(X)^2$.\nBij een kansverdeling in een tabel bereken je ze zo:\n$$\\E(X) = \\sum x \\cdot P(X = x) \\qquad \\Var(X) = \\E(X^2) - \\E(X)^2$$\nVermenigvuldig je een stochast met $a$ en tel je er $b$ bij op, dan schuift het gemiddelde mee. De spreiding verandert alleen door $a$, want alles even ver opschuiven maakt de verdeling niet breder.\nBij twee onafhankelijke stochasten tel je varianties op, nooit standaardafwijkingen. Dat geldt ook bij een verschil: $\\Var(X - Y) = \\Var(X) + \\Var(Y)$.",
+  "v": "$X$ en $Y$ zijn onafhankelijk, met $\\E(X) = 10$, $\\sigma(X) = 2$, $\\E(Y) = 4$ en $\\sigma(Y) = 1$. Bereken $\\E(3X - Y)$ en $\\sigma(3X - Y)$.",
+  "u": "$\\E(3X - Y) = 3 \\cdot 10 - 4 = 26$\n$\\Var(3X - Y) = 3^2 \\cdot \\Var(X) + (-1)^2 \\cdot \\Var(Y) = 9 \\cdot 4 + 1 \\cdot 1 = 37$\n$\\sigma(3X - Y) = \\sqrt{37} \\approx 6,08$",
+  "fig": "schuif",
+  "op": [
+   {
+    "q": "$\\E(X) = 5$. Bereken $\\E(3X + 2)$.",
+    "h": "De verwachtingswaarde doet alles mee: eerst vermenigvuldigen, dan optellen.",
+    "a": "17",
+    "u": "$\\E(3X + 2) = 3 \\cdot \\E(X) + 2 = 3 \\cdot 5 + 2 = 17$"
+   },
+   {
+    "q": "$\\sigma(X) = 4$. Bereken $\\sigma(3X + 2)$.",
+    "h": "Verandert de spreiding als je overal 2 bij optelt?",
+    "a": "12",
+    "u": "De $+2$ verschuift alles en verandert de spreiding niet.\n$\\sigma(3X + 2) = |3| \\cdot \\sigma(X) = 3 \\cdot 4 = 12$"
+   },
+   {
+    "q": "$\\sigma(X) = 4$. Bereken $\\Var(X)$ en $\\Var(3X + 2)$.",
+    "h": "Bij de variantie komt het getal vóór $X$ in het kwadraat te staan.",
+    "a": "$\\Var(X) = 16$ en $\\Var(3X + 2) = 144$",
+    "u": "$\\Var(X) = 4^2 = 16$\n$\\Var(3X + 2) = 3^2 \\cdot 16 = 144$\nControle met de vorige opdracht: $12^2 = 144$."
+   },
+   {
+    "q": "Gegeven is de kansverdeling van $X$. Bereken $\\E(X)$.\n| $x$ | 0 | 1 | 2 | 3 |\n| $P(X=x)$ | 0,1 | 0,3 | 0,4 | 0,2 |",
+    "h": "Vermenigvuldig elke uitkomst met zijn kans en tel alles op.",
+    "a": "1,7",
+    "u": "$\\E(X) = 0 \\cdot 0,1 + 1 \\cdot 0,3 + 2 \\cdot 0,4 + 3 \\cdot 0,2 = 1,7$"
+   },
+   {
+    "q": "Neem de kansverdeling uit opdracht 4, met $\\E(X) = 1,7$. Bereken $\\Var(X)$ en $\\sigma(X)$.",
+    "h": "Bereken eerst $\\E(X^2)$: kwadrateer de uitkomsten en laat de kansen staan.",
+    "a": "$\\Var(X) = 0,81$ en $\\sigma(X) = 0,9$",
+    "u": "$\\E(X^2) = 0^2 \\cdot 0,1 + 1^2 \\cdot 0,3 + 2^2 \\cdot 0,4 + 3^2 \\cdot 0,2 = 3,7$\n$\\Var(X) = \\E(X^2) - \\E(X)^2 = 3,7 - 1,7^2 = 0,81$\n$\\sigma(X) = \\sqrt{0,81} = 0,9$"
+   },
+   {
+    "q": "$X$ en $Y$ zijn onafhankelijk, met $\\E(X) = 10$, $\\sigma(X) = 3$, $\\E(Y) = 6$ en $\\sigma(Y) = 4$. Bereken $\\E(X - Y)$ en $\\sigma(X - Y)$.",
+    "h": "Ook bij een verschil tel je de varianties op.",
+    "a": "$\\E(X - Y) = 4$ en $\\sigma(X - Y) = 5$",
+    "u": "$\\E(X - Y) = 10 - 6 = 4$\n$\\Var(X - Y) = 3^2 + 4^2 = 25$\n$\\sigma(X - Y) = \\sqrt{25} = 5$"
+   },
+   {
+    "q": "$X$, $Y$ en $Z$ zijn onafhankelijk, met $\\E(X) = 2$, $\\sigma(X) = 1$, $\\E(Y) = 5$, $\\Var(Y) = 4$, $\\E(Z) = 1$ en $\\sigma(Z) = 3$.\nBereken $\\E(2X - Y + 3Z)$ en $\\sigma(2X - Y + 3Z)$.",
+    "h": "Let op wat er gegeven is: bij $Y$ heb je de variantie al, bij $X$ en $Z$ de standaardafwijking.",
+    "a": "$\\E = 2$ en $\\sigma \\approx 9,43$",
+    "u": "$\\E(2X - Y + 3Z) = 2 \\cdot 2 - 5 + 3 \\cdot 1 = 2$\n$\\Var = 2^2 \\cdot 1^2 + (-1)^2 \\cdot 4 + 3^2 \\cdot 3^2 = 4 + 4 + 81 = 89$\n$\\sigma = \\sqrt{89} \\approx 9,43$"
+   },
+   {
+    "q": "$\\E(Y) = 5$ en $\\Var(Y) = 4$. Bereken $\\E(3Y^2 - 2)$.",
+    "h": "$\\E(Y^2)$ is niet hetzelfde als $\\E(Y)^2$. Schrijf de formule voor de variantie om.",
+    "a": "85",
+    "u": "Uit $\\Var(Y) = \\E(Y^2) - \\E(Y)^2$ volgt $\\E(Y^2) = \\Var(Y) + \\E(Y)^2 = 4 + 25 = 29$.\n$\\E(3Y^2 - 2) = 3 \\cdot 29 - 2 = 85$"
+   },
+   {
+    "q": "Voor een discrete stochast geldt $P(X = x) = k \\cdot (x + 1)$ voor $x = 0, 1, 2, 3$. Voor alle andere $x$ is de kans 0.\na) Bereken $k$.\nb) Bereken $\\E(X)$.\nc) Bereken $\\Var(X)$.",
+    "h": "Alle kansen samen zijn 1. Daarmee vind je $k$.",
+    "a": "a) $k = \\frac{1}{10}$\nb) $\\E(X) = 2$\nc) $\\Var(X) = 1$",
+    "u": "a) $k + 2k + 3k + 4k = 10k = 1$, dus $k = \\frac{1}{10}$.\nb) $\\E(X) = 0 \\cdot \\frac{1}{10} + 1 \\cdot \\frac{2}{10} + 2 \\cdot \\frac{3}{10} + 3 \\cdot \\frac{4}{10} = \\frac{20}{10} = 2$\nc) $\\E(X^2) = 1 \\cdot \\frac{2}{10} + 4 \\cdot \\frac{3}{10} + 9 \\cdot \\frac{4}{10} = \\frac{50}{10} = 5$\n$\\Var(X) = 5 - 2^2 = 1$"
+   },
+   {
+    "q": "$X$ en $Y$ zijn onafhankelijk, met $\\Var(X) = 4$ en $\\Var(Y) = 1$. Bekijk $T = aX + (1 - a)Y$.\nVoor welke $a$ is $\\Var(T)$ zo klein mogelijk, en hoe groot is $\\Var(T)$ dan?",
+    "h": "Schrijf $\\Var(T)$ als functie van $a$. Je krijgt een dalparabool, dus zoek de top.",
+    "a": "$a = \\frac{1}{5}$ en $\\Var(T) = 0,8$",
+    "u": "$\\Var(T) = a^2 \\cdot 4 + (1 - a)^2 \\cdot 1 = 5a^2 - 2a + 1$\nDe afgeleide is $10a - 2$. Die is nul bij $a = \\frac{1}{5}$.\n$\\Var(T) = 5 \\cdot \\frac{1}{25} - \\frac{2}{5} + 1 = 0,8$\nDat is kleiner dan de variantie van $X$ en ook kleiner dan die van $Y$. Combineren loont dus, ook met een onnauwkeurige meting."
+   }
+  ],
+  "sam": "$$\\E(aX + b) = a \\cdot \\E(X) + b \\qquad \\Var(aX + b) = a^2 \\cdot \\Var(X) \\qquad \\sigma(aX + b) = |a| \\cdot \\sigma(X)$$\n$$\\E(X + Y) = \\E(X) + \\E(Y) \\qquad \\Var(X \\pm Y) = \\Var(X) + \\Var(Y) \\text{ (onafhankelijk)}$$\n- Handig om te onthouden: $\\E(X^2) = \\Var(X) + \\E(X)^2$.\n- Let op: tel nooit standaardafwijkingen op. Ga eerst naar varianties en trek aan het eind de wortel."
+ },
+ {
+  "id": "binomiaal",
+  "t": "De binomiale verdeling",
+  "blok": "Voorkennis",
+  "kern": "Tellen hoe vaak iets lukt",
+  "ref": "H6 opgave 5 en 6",
+  "uitleg": "Je herhaalt $n$ keer hetzelfde experiment. Elke keer is er succes of geen succes, de kans op succes $p$ blijft gelijk en de herhalingen zijn onafhankelijk. Dan is het aantal successen $X$ binomiaal verdeeld: $X \\sim \\Bin(n, p)$.\n$$\\E(X) = n \\cdot p \\qquad \\sigma(X) = \\sqrt{n \\cdot p \\cdot (1 - p)}$$\nOp de GR gebruik je `binompdf(n, p, k)` voor precies $k$ successen en `binomcdf(n, p, k)` voor hoogstens $k$ successen. Andere kansen schrijf je eerst om naar \"hoogstens\".\n- $P(X \\ge k) = 1 - P(X \\le k - 1)$\n- $P(X > k) = 1 - P(X \\le k)$\n- $P(X < k) = P(X \\le k - 1)$",
+  "v": "$X \\sim \\Bin(20;\\ 0,3)$. Bereken $P(X \\ge 8)$.",
+  "u": "Schrijf om naar \"hoogstens\": het tegenovergestelde van 8 of meer is 7 of minder.\n$P(X \\ge 8) = 1 - P(X \\le 7)$\n$=$ `1 - binomcdf(20, 0.3, 7)` $\\approx 0,2277$",
+  "fig": "binstaaf",
+  "op": [
+   {
+    "q": "Je gooit 10 keer met een zuivere dobbelsteen. $X$ is het aantal zessen. Welke verdeling heeft $X$?",
+    "h": "Hoe vaak herhaal je het experiment, en hoe groot is de kans op succes per worp?",
+    "a": "$X \\sim \\Bin(10;\\ \\frac{1}{6})$",
+    "u": "Er zijn $n = 10$ onafhankelijke worpen. Elke worp is een zes of geen zes, met steeds $p = \\frac{1}{6}$. Dus $X \\sim \\Bin(10;\\ \\frac{1}{6})$."
+   },
+   {
+    "q": "$X \\sim \\Bin(10;\\ 0,5)$. Bereken $P(X = 4)$ in vier decimalen.",
+    "h": "Precies 4, dus de pdf en niet de cdf.",
+    "a": "0,2051",
+    "u": "$P(X = 4) =$ `binompdf(10, 0.5, 4)` $\\approx 0,2051$"
+   },
+   {
+    "q": "$X \\sim \\Bin(10;\\ 0,5)$. Bereken $P(X \\le 4)$ in vier decimalen.",
+    "h": "Hoogstens 4, dus alle kansen van 0 tot en met 4 samen.",
+    "a": "0,3770",
+    "u": "$P(X \\le 4) =$ `binomcdf(10, 0.5, 4)` $\\approx 0,3770$"
+   },
+   {
+    "q": "$X \\sim \\Bin(10;\\ 0,5)$. Bereken $P(X \\ge 4)$ in vier decimalen.",
+    "h": "Welke uitkomsten horen er niet bij? Trek die kans van 1 af.",
+    "a": "0,8281",
+    "u": "$P(X \\ge 4) = 1 - P(X \\le 3)$\n$=$ `1 - binomcdf(10, 0.5, 3)` $\\approx 0,8281$"
+   },
+   {
+    "q": "$X \\sim \\Bin(10;\\ 0,5)$. Bereken $P(3 < X \\le 8)$ in vier decimalen.",
+    "h": "Schrijf eerst op welke uitkomsten meetellen. Hoort de 3 erbij?",
+    "a": "0,8174",
+    "u": "Het gaat om 4 tot en met 8. Dat is alles tot en met 8, min alles tot en met 3.\n$P(3 < X \\le 8) = P(X \\le 8) - P(X \\le 3)$\n$=$ `binomcdf(10, 0.5, 8) - binomcdf(10, 0.5, 3)` $\\approx 0,8174$"
+   },
+   {
+    "q": "$X \\sim \\Bin(40;\\ 0,2)$. Bereken $\\E(X)$ en $\\sigma(X)$.",
+    "h": "Je hebt hier de GR-verdelingen niet nodig, alleen de twee formules.",
+    "a": "$\\E(X) = 8$ en $\\sigma(X) \\approx 2,53$",
+    "u": "$\\E(X) = 40 \\cdot 0,2 = 8$\n$\\sigma(X) = \\sqrt{40 \\cdot 0,2 \\cdot 0,8} = \\sqrt{6,4} \\approx 2,53$"
+   },
+   {
+    "q": "Op een school komt 35% van de leerlingen met het openbaar vervoer. In een klas zitten 28 leerlingen. Bereken de kans dat meer dan 12 van hen met het openbaar vervoer komen. Neem aan dat de klas een aselecte steekproef is.",
+    "h": "Meer dan 12 is 13 of meer.",
+    "a": "0,1428",
+    "u": "$X$ = aantal leerlingen dat met het ov komt, $X \\sim \\Bin(28;\\ 0,35)$.\n$P(X > 12) = 1 - P(X \\le 12)$\n$=$ `1 - binomcdf(28, 0.35, 12)` $\\approx 0,1428$"
+   },
+   {
+    "q": "Een toets heeft 30 meerkeuzevragen met elk 4 antwoorden. Sam gokt alles.\na) Hoeveel vragen verwacht je dat Sam goed heeft?\nb) Bereken de kans dat Sam minstens de helft goed heeft.",
+    "h": "Minstens de helft is minstens 15 vragen.",
+    "a": "a) 7,5\nb) 0,0027",
+    "u": "$X$ = aantal goede antwoorden, $X \\sim \\Bin(30;\\ 0,25)$.\na) $\\E(X) = 30 \\cdot 0,25 = 7,5$\nb) $P(X \\ge 15) = 1 - P(X \\le 14) =$ `1 - binomcdf(30, 0.25, 14)` $\\approx 0,0027$"
+   },
+   {
+    "q": "In een partij heeft 8% van de lampen een defect. Hoeveel lampen moet je minstens controleren om met een kans van minstens 95% ten minste één kapotte lamp te vinden?",
+    "h": "Bereken de kans op ten minste één via de kans op nul.",
+    "a": "36 lampen",
+    "u": "$P(X \\ge 1) = 1 - P(X = 0) = 1 - 0,92^n$\nLos op: $1 - 0,92^n \\ge 0,95$, dus $0,92^n \\le 0,05$.\nVoor $n = 35$ is $0,92^{35} \\approx 0,0540$ en dat is te groot. Voor $n = 36$ is $0,92^{36} \\approx 0,0497$.\nJe hebt dus minstens 36 lampen nodig."
+   },
+   {
+    "q": "Een stochast $X$ is binomiaal verdeeld met $\\E(X) = 12$ en $\\sigma(X) = 3$. Bereken $n$ en $p$, en daarna $P(X = 12)$.",
+    "h": "Deel de variantie door de verwachtingswaarde. Wat blijft er over?",
+    "a": "$n = 48$, $p = 0,25$ en $P(X = 12) \\approx 0,1320$",
+    "u": "$\\E(X) = np = 12$ en $\\Var(X) = np(1 - p) = 9$.\n$1 - p = \\frac{np(1-p)}{np} = \\frac{9}{12} = 0,75$, dus $p = 0,25$.\n$n = \\frac{12}{0,25} = 48$\n$P(X = 12) =$ `binompdf(48, 0.25, 12)` $\\approx 0,1320$\nOok de meest waarschijnlijke uitkomst heeft dus maar een kleine kans."
+   }
+  ],
+  "sam": "$$X \\sim \\Bin(n, p): \\quad \\E(X) = np \\qquad \\sigma(X) = \\sqrt{np(1-p)}$$\n- Precies $k$: `binompdf(n, p, k)`. Hoogstens $k$: `binomcdf(n, p, k)`.\n- Minstens $k$: $P(X \\ge k) = 1 - P(X \\le k - 1)$.\n- Let op: controleer bij elke ongelijkheid of de grens zelf meetelt."
+ },
+ {
+  "id": "dichtheid",
+  "t": "Dichtheidsfuncties",
+  "blok": "Voorkennis",
+  "kern": "Kans als oppervlakte",
+  "ref": "H5 opgave 1 t/m 9",
+  "uitleg": "Een continue stochast kan elke waarde in een interval aannemen, zoals een lengte of een tijd. De kans op één precieze waarde is dan 0. Je rekent daarom altijd met intervallen: de kans is de oppervlakte onder de grafiek van de dichtheidsfunctie $f$.\n$$P(a \\le X \\le b) = \\int_a^b f(x)\\,dx$$\nEen functie is een dichtheidsfunctie als aan twee voorwaarden is voldaan:\n- $f(x) \\ge 0$ voor alle $x$ in het domein;\n- de totale oppervlakte onder de grafiek is 1.\nVerder werkt alles als bij een discrete stochast, met een integraal in plaats van een som:\n$$\\E(X) = \\int x \\cdot f(x)\\,dx \\qquad \\Var(X) = \\int x^2 \\cdot f(x)\\,dx - \\E(X)^2$$\nBestaat de grafiek uit rechte lijnen, reken dan met driehoeken en rechthoeken. Anders primitiveer je of gebruik je de optie voor integralen op de GR.",
+  "v": "$f(x) = \\frac{1}{2}x$ op $[0, 2]$. Toon aan dat $f$ een dichtheidsfunctie is en bereken $P(X \\le 1)$.",
+  "u": "$f(x) \\ge 0$ op $[0, 2]$. De grafiek vormt een driehoek met basis 2 en hoogte 1, dus de oppervlakte is $\\frac{1}{2} \\cdot 2 \\cdot 1 = 1$.\n$P(X \\le 1)$ is de driehoek met basis 1 en hoogte $f(1) = \\frac{1}{2}$: $\\frac{1}{2} \\cdot 1 \\cdot \\frac{1}{2} = \\frac{1}{4}$.",
+  "fig": "driehoek",
+  "op": [
+   {
+    "q": "$f(x) = \\frac{1}{4}$ op $[0, 4]$. Bereken $P(1 \\le X \\le 3)$.",
+    "h": "Teken de grafiek. Welke vorm heeft het gebied tussen 1 en 3?",
+    "a": "$\\frac{1}{2}$",
+    "u": "Het gebied is een rechthoek met breedte 2 en hoogte $\\frac{1}{4}$.\n$P(1 \\le X \\le 3) = 2 \\cdot \\frac{1}{4} = \\frac{1}{2}$"
+   },
+   {
+    "q": "$f(x) = \\frac{1}{8}x$ op $[0, 4]$. Toon aan dat $f$ een dichtheidsfunctie is.",
+    "h": "Er zijn twee voorwaarden. Voor de tweede heb je de oppervlakte van een driehoek nodig.",
+    "a": "$f(x) \\ge 0$ en de oppervlakte is 1.",
+    "u": "Op $[0, 4]$ is $f(x) \\ge 0$.\nDe grafiek vormt een driehoek met basis 4 en hoogte $f(4) = \\frac{1}{2}$. De oppervlakte is $\\frac{1}{2} \\cdot 4 \\cdot \\frac{1}{2} = 1$.\nAan beide voorwaarden is voldaan."
+   },
+   {
+    "q": "$f(x) = \\frac{1}{8}x$ op $[0, 4]$. Bereken $P(X \\le 2)$.",
+    "h": "Het is weer een driehoek, maar een kleinere.",
+    "a": "$\\frac{1}{4}$",
+    "u": "De driehoek heeft basis 2 en hoogte $f(2) = \\frac{1}{4}$.\n$P(X \\le 2) = \\frac{1}{2} \\cdot 2 \\cdot \\frac{1}{4} = \\frac{1}{4}$"
+   },
+   {
+    "q": "$f(x) = kx$ op $[0, 6]$ is een dichtheidsfunctie. Bereken $k$.",
+    "h": "Druk de oppervlakte van de driehoek uit in $k$ en stel die gelijk aan 1.",
+    "a": "$k = \\frac{1}{18}$",
+    "u": "De driehoek heeft basis 6 en hoogte $6k$. De oppervlakte is $\\frac{1}{2} \\cdot 6 \\cdot 6k = 18k$.\n$18k = 1$ geeft $k = \\frac{1}{18}$."
+   },
+   {
+    "q": "$f(x) = \\frac{3}{8}x^2$ op $[0, 2]$ is een dichtheidsfunctie. Bereken $P(X > 1)$.",
+    "h": "De grafiek is krom, dus je moet primitiveren. Een primitieve van $x^2$ is $\\frac{1}{3}x^3$.",
+    "a": "$\\frac{7}{8}$",
+    "u": "$P(X > 1) = \\int_1^2 \\frac{3}{8}x^2\\,dx = \\left[\\frac{1}{8}x^3\\right]_1^2 = \\frac{8}{8} - \\frac{1}{8} = \\frac{7}{8}$"
+   },
+   {
+    "q": "$f(x) = \\frac{3}{8}x^2$ op $[0, 2]$. Bereken $\\E(X)$.",
+    "h": "Vermenigvuldig $f(x)$ eerst met $x$ en integreer daarna.",
+    "a": "1,5",
+    "u": "$\\E(X) = \\int_0^2 x \\cdot \\frac{3}{8}x^2\\,dx = \\int_0^2 \\frac{3}{8}x^3\\,dx = \\left[\\frac{3}{32}x^4\\right]_0^2 = \\frac{48}{32} = 1,5$"
+   },
+   {
+    "q": "$f(x) = \\frac{3}{8}x^2$ op $[0, 2]$ met $\\E(X) = 1,5$. Bereken $\\sigma(X)$ in drie decimalen.",
+    "h": "Bereken eerst $\\E(X^2)$ en daarna de variantie.",
+    "a": "0,387",
+    "u": "$\\E(X^2) = \\int_0^2 \\frac{3}{8}x^4\\,dx = \\left[\\frac{3}{40}x^5\\right]_0^2 = \\frac{96}{40} = 2,4$\n$\\Var(X) = 2,4 - 1,5^2 = 0,15$\n$\\sigma(X) = \\sqrt{0,15} \\approx 0,387$"
+   },
+   {
+    "q": "Gegeven is $f(x) = \\frac{1}{4}x$ op $[0, 2]$, $f(x) = 1 - \\frac{1}{4}x$ op $\\langle 2, 4]$ en $f(x) = 0$ voor alle andere $x$.\na) Toon aan dat $f$ een dichtheidsfunctie is.\nb) Bereken $P(1 \\le X \\le 3)$.\nc) Hoe groot is $\\E(X)$?",
+    "h": "Schets de grafiek. Waar ligt de symmetrieas?",
+    "a": "a) $f(x) \\ge 0$ en de oppervlakte is 1.\nb) $\\frac{3}{4}$\nc) 2",
+    "u": "a) $f(x) \\ge 0$ op $[0, 4]$. De grafiek is een driehoek met basis 4 en top $f(2) = \\frac{1}{2}$, dus de oppervlakte is $\\frac{1}{2} \\cdot 4 \\cdot \\frac{1}{2} = 1$.\nb) Haal de twee hoekjes eraf. Elk hoekje is een driehoek met basis 1 en hoogte $\\frac{1}{4}$, dus $\\frac{1}{8}$.\n$P(1 \\le X \\le 3) = 1 - 2 \\cdot \\frac{1}{8} = \\frac{3}{4}$\nc) De grafiek is symmetrisch in $x = 2$, dus $\\E(X) = 2$."
+   },
+   {
+    "q": "$f(x) = k(1 - x^2)$ op $[-1, 1]$ is een dichtheidsfunctie.\na) Bereken $k$.\nb) Bereken $P(X > \\frac{1}{2})$ exact.\nc) Bereken $\\Var(X)$.",
+    "h": "Gebruik de symmetrie: de helft van de oppervlakte ligt rechts van 0. Bij c) hoef je $\\E(X)$ niet uit te rekenen.",
+    "a": "a) $k = \\frac{3}{4}$\nb) $\\frac{5}{32}$\nc) $\\frac{1}{5}$",
+    "u": "a) $\\int_{-1}^1 (1 - x^2)\\,dx = \\left[x - \\frac{1}{3}x^3\\right]_{-1}^1 = \\frac{4}{3}$, dus $k = \\frac{3}{4}$.\nb) $P(X > \\frac{1}{2}) = \\frac{3}{4}\\left[x - \\frac{1}{3}x^3\\right]_{1/2}^1 = \\frac{3}{4}\\left(\\frac{2}{3} - \\frac{11}{24}\\right) = \\frac{3}{4} \\cdot \\frac{5}{24} = \\frac{5}{32}$\nc) Door de symmetrie is $\\E(X) = 0$, dus $\\Var(X) = \\E(X^2)$.\n$\\E(X^2) = \\frac{3}{4}\\int_{-1}^1 (x^2 - x^4)\\,dx = \\frac{3}{4} \\cdot 2 \\cdot \\left(\\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{3}{4} \\cdot \\frac{4}{15} = \\frac{1}{5}$"
+   },
+   {
+    "q": "$f(x) = \\frac{1}{8}x$ op $[0, 4]$. De mediaan $m$ is de waarde waarvoor $P(X \\le m) = \\frac{1}{2}$.\na) Bereken $m$ exact.\nb) Bereken $\\E(X)$ en leg uit waarom de mediaan hier groter is dan de verwachtingswaarde.",
+    "h": "Druk de oppervlakte links van $m$ uit in $m$.",
+    "a": "a) $m = 2\\sqrt{2} \\approx 2,83$\nb) $\\E(X) = \\frac{8}{3} \\approx 2,67$. De verdeling is scheef met een staart naar links.",
+    "u": "a) De driehoek links van $m$ heeft oppervlakte $\\frac{1}{2} \\cdot m \\cdot \\frac{1}{8}m = \\frac{1}{16}m^2$.\n$\\frac{1}{16}m^2 = \\frac{1}{2}$ geeft $m^2 = 8$, dus $m = 2\\sqrt{2} \\approx 2,83$.\nb) $\\E(X) = \\int_0^4 \\frac{1}{8}x^2\\,dx = \\left[\\frac{1}{24}x^3\\right]_0^4 = \\frac{64}{24} = \\frac{8}{3}$\nDe meeste kans ligt rechts. De kleine waarden links trekken het gemiddelde naar beneden, maar op de mediaan hebben ze minder invloed."
+   }
+  ],
+  "sam": "$$P(a \\le X \\le b) = \\int_a^b f(x)\\,dx \\qquad \\E(X) = \\int x f(x)\\,dx \\qquad \\Var(X) = \\E(X^2) - \\E(X)^2$$\n- Dichtheidsfunctie: $f(x) \\ge 0$ en totale oppervlakte 1. Met die 1 vind je ook een onbekende $k$.\n- $P(X = a) = 0$, dus $\\le$ en $<$ geven bij een continue stochast dezelfde kans."
+ },
+ {
+  "id": "normaal",
+  "t": "De normale verdeling",
+  "blok": "Voorkennis",
+  "kern": "Kansen, grenzen en standaardiseren",
+  "ref": "H5 opgave 21 t/m 28, H6 opgave 7",
+  "uitleg": "Een normaal verdeelde stochast $X \\sim \\Norm(\\mu, \\sigma)$ heeft een klokvormige, symmetrische grafiek rond $\\mu$. Hoe groter $\\sigma$, hoe breder en lager de klok.\nDe vuistregels geven snel een schatting: 68% ligt tussen $\\mu - \\sigma$ en $\\mu + \\sigma$, en 95% tussen $\\mu - 2\\sigma$ en $\\mu + 2\\sigma$.\nVoor andere kansen gebruik je de GR. Begin altijd met een schets waarin je $\\mu$, de grens en het gevraagde gebied aangeeft.\n- Van grens naar kans: `normalcdf(links, rechts, μ, σ)`. Gebruik `-1E99` of `1E99` als er aan één kant geen grens is.\n- Van kans naar grens: `invNorm(oppervlakte links, μ, σ)`.\nBij standaardiseren reken je uit hoeveel standaardafwijkingen een waarde van het gemiddelde af ligt. Dan hoort er altijd dezelfde verdeling bij, $Z \\sim \\Norm(0, 1)$:\n$$Z = \\frac{X - \\mu}{\\sigma}$$\nDat heb je nodig als $\\mu$ of $\\sigma$ onbekend is, en later bij de intervallen en toetsen.",
+  "v": "Het gewicht van een reep is normaal verdeeld met $\\mu = 103$ g en $\\sigma = 2$ g. Hoe zwaar is een reep minstens als hij bij de zwaarste 19% hoort?",
+  "u": "Rechts van de grens ligt 0,19. Links ligt dus $1 - 0,19 = 0,81$.\ngrens $=$ `invNorm(0.81, 103, 2)` $\\approx 104,8$ gram",
+  "fig": "normaalgebied",
+  "op": [
+   {
+    "q": "Het gewicht van een broodje is normaal verdeeld met $\\mu = 80$ g en $\\sigma = 5$ g. Hoeveel procent van de broodjes weegt tussen 75 en 85 gram? Gebruik een vuistregel.",
+    "h": "Hoeveel standaardafwijkingen liggen 75 en 85 van het gemiddelde af?",
+    "a": "68%",
+    "u": "$75 = \\mu - \\sigma$ en $85 = \\mu + \\sigma$. Tussen die grenzen ligt volgens de vuistregel 68%."
+   },
+   {
+    "q": "Zelfde broodjes ($\\mu = 80$, $\\sigma = 5$). Hoeveel procent weegt meer dan 90 gram? Gebruik een vuistregel.",
+    "h": "Tussen 70 en 90 ligt 95%. Hoe is de rest verdeeld?",
+    "a": "2,5%",
+    "u": "$90 = \\mu + 2\\sigma$. Buiten 70 en 90 ligt $100 - 95 = 5\\%$. Door de symmetrie ligt daarvan de helft rechts: 2,5%."
+   },
+   {
+    "q": "Zelfde broodjes ($\\mu = 80$, $\\sigma = 5$). Hoeveel procent weegt tussen 70 en 85 gram? Gebruik de vuistregels.",
+    "h": "Splits het gebied bij 80.",
+    "a": "81,5%",
+    "u": "Van 70 tot 80 is de helft van 95%, dus 47,5%.\nVan 80 tot 85 is de helft van 68%, dus 34%.\nSamen: $47,5 + 34 = 81,5\\%$."
+   },
+   {
+    "q": "Zelfde broodjes ($\\mu = 80$, $\\sigma = 5$). Bereken de kans dat een broodje minder dan 83 gram weegt, in vier decimalen.",
+    "h": "83 ligt niet op een vuistregelgrens. Links is er geen grens.",
+    "a": "0,7257",
+    "u": "$P(X < 83) =$ `normalcdf(-1E99, 83, 80, 5)` $\\approx 0,7257$"
+   },
+   {
+    "q": "Zelfde broodjes ($\\mu = 80$, $\\sigma = 5$). Bereken de z-waarde van 83 gram. Bereken daarna $P(X < 83)$ met de standaardnormale verdeling.",
+    "h": "Hoeveel standaardafwijkingen ligt 83 boven het gemiddelde?",
+    "a": "$z = 0,6$ en de kans is 0,7257",
+    "u": "$z = \\frac{83 - 80}{5} = 0,6$\n$P(X < 83) = P(Z < 0,6) =$ `normalcdf(-1E99, 0.6, 0, 1)` $\\approx 0,7257$\nDat is dezelfde kans als in opdracht 4."
+   },
+   {
+    "q": "Zelfde broodjes ($\\mu = 80$, $\\sigma = 5$). De lichtste 10% wordt apart gelegd. Tot welk gewicht is dat? Rond af op één decimaal.",
+    "h": "Nu is de kans bekend en zoek je de grens.",
+    "a": "tot 73,6 gram",
+    "u": "De oppervlakte links van de grens is 0,10.\ngrens $=$ `invNorm(0.10, 80, 5)` $\\approx 73,6$ gram"
+   },
+   {
+    "q": "De looptijd van een wandelroute is normaal verdeeld met $\\mu = 95$ minuten en $\\sigma = 12$ minuten.\na) Hoeveel procent van de wandelaars doet er langer dan 2 uur over?\nb) De langzaamste 15% krijgt een tip over een kortere route. Vanaf welke looptijd is dat, in hele minuten?",
+    "h": "Zet eerst alles in minuten. Bedenk bij b) hoeveel er links van de grens ligt.",
+    "a": "a) 1,9%\nb) vanaf ongeveer 107 minuten",
+    "u": "a) $P(X > 120) =$ `normalcdf(120, 1E99, 95, 12)` $\\approx 0,0186$, dus 1,9%.\nb) Links van de grens ligt $1 - 0,15 = 0,85$.\ngrens $=$ `invNorm(0.85, 95, 12)` $\\approx 107,4$, dus vanaf ongeveer 107 minuten."
+   },
+   {
+    "q": "Een machine vult zakken met gemiddeld $\\mu = 500$ g. De gewichten zijn normaal verdeeld en 4% van de zakken weegt minder dan 490 g. Bereken $\\sigma$ in twee decimalen.",
+    "h": "Zoek eerst de z-waarde waar 4% links van ligt.",
+    "a": "$\\sigma \\approx 5,71$ g",
+    "u": "$z =$ `invNorm(0.04, 0, 1)` $\\approx -1,7507$\n$\\frac{490 - 500}{\\sigma} = -1,7507$\n$\\sigma = \\frac{-10}{-1,7507} \\approx 5,71$ g"
+   },
+   {
+    "q": "De inhoud van een blikje is normaal verdeeld met $\\sigma = 6$ ml. Hoogstens 2% van de blikjes mag minder dan 330 ml bevatten. Op welk gemiddelde moet de machine minstens worden ingesteld? Rond af op hele ml.",
+    "h": "Nu is $\\mu$ onbekend. Standaardiseer de grens van 330 ml.",
+    "a": "343 ml",
+    "u": "$z =$ `invNorm(0.02, 0, 1)` $\\approx -2,0537$\n$\\frac{330 - \\mu}{6} = -2,0537$ geeft $\\mu = 330 + 6 \\cdot 2,0537 \\approx 342,3$\nEen lager gemiddelde geeft te veel lichte blikjes, dus rond naar boven af: 343 ml."
+   },
+   {
+    "q": "Een stochast $X$ is normaal verdeeld. Er geldt $P(X < 12) = 0,10$ en $P(X > 20) = 0,05$. Bereken $\\mu$ en $\\sigma$ in twee decimalen.",
+    "h": "Elke grens geeft een vergelijking met $\\mu$ en $\\sigma$. Je hebt er dus twee.",
+    "a": "$\\mu \\approx 15,50$ en $\\sigma \\approx 2,73$",
+    "u": "`invNorm(0.10, 0, 1)` $\\approx -1,2816$ en `invNorm(0.95, 0, 1)` $\\approx 1,6449$\nDus $12 = \\mu -1,2816\\sigma$ en $20 = \\mu + 1,6449\\sigma$.\nTrek de vergelijkingen van elkaar af: $8 = 2,9264\\sigma$, dus $\\sigma \\approx 2,73$.\n$\\mu = 12 + 1,2816 \\cdot 2,7337 \\approx 15,50$"
+   }
+  ],
+  "sam": "$$X \\sim \\Norm(\\mu, \\sigma) \\qquad Z = \\frac{X - \\mu}{\\sigma} \\sim \\Norm(0, 1)$$\n- Vuistregels: 68% binnen $\\mu \\pm \\sigma$ en 95% binnen $\\mu \\pm 2\\sigma$.\n- Kans gevraagd: `normalcdf(links, rechts, μ, σ)`. Grens gevraagd: `invNorm(oppervlakte links, μ, σ)`.\n- $\\mu$ of $\\sigma$ onbekend: zoek de z-waarde met `invNorm(..., 0, 1)` en los $z = \\frac{x - \\mu}{\\sigma}$ op.\n- Let op: `invNorm` wil altijd de oppervlakte links van de grens."
+ },
+ {
+  "id": "wortel-n",
+  "t": "De √n-wet",
+  "blok": "H5 Normale verdeling",
+  "kern": "Som en gemiddelde van een steekproef",
+  "ref": "H5 opgave 29 t/m 32",
+  "uitleg": "Je neemt $n$ onafhankelijke waarnemingen uit dezelfde verdeling, met verwachtingswaarde $\\mu$ en standaardafwijking $\\sigma$. Je kunt dan naar het totaal $T$ kijken of naar het gemiddelde $G$.\n$$T = X_1 + \\dots + X_n: \\quad \\E(T) = n \\cdot \\mu \\qquad \\sigma(T) = \\sqrt{n} \\cdot \\sigma$$\n$$G = \\frac{X_1 + \\dots + X_n}{n}: \\quad \\E(G) = \\mu \\qquad \\sigma(G) = \\frac{\\sigma}{\\sqrt{n}}$$\nBij een gemiddelde vallen uitschieters naar boven en naar beneden deels tegen elkaar weg. Daarom schommelt $G$ minder dan één waarneming. De factor is $\\sqrt{n}$ en niet $n$, omdat je varianties optelt: $\\Var(T) = n \\cdot \\sigma^2$.\nZijn de waarnemingen normaal verdeeld, dan zijn $T$ en $G$ dat ook. Is de verdeling onbekend, dan zegt de centrale limietstelling dat $G$ bij grote $n$ toch bij benadering normaal verdeeld is. In de praktijk is $n \\ge 30$ genoeg.",
+  "v": "Een zuurtje weegt gemiddeld 8 g met $\\sigma = 0,4$ g, normaal verdeeld. In een zak zitten 16 zuurtjes. Bereken de kans dat het gemiddelde gewicht in de zak minder dan 7,9 g is.",
+  "u": "$G \\sim \\Norm\\left(8;\\ \\frac{0,4}{\\sqrt{16}}\\right) = \\Norm(8;\\ 0,1)$\n$P(G < 7,9) =$ `normalcdf(-1E99, 7.9, 8, 0.1)` $\\approx 0,1587$",
+  "fig": "wortel",
+  "op": [
+   {
+    "q": "Het gewicht van een appel is normaal verdeeld met $\\mu = 160$ g en $\\sigma = 20$ g. Je pakt 25 appels. $T$ is het totale gewicht en $G$ het gemiddelde gewicht. Bereken $\\E(T)$ en $\\E(G)$.",
+    "h": "Hoeveel verwacht je dat 25 appels samen wegen?",
+    "a": "$\\E(T) = 4000$ g en $\\E(G) = 160$ g",
+    "u": "$\\E(T) = 25 \\cdot 160 = 4000$ g\n$\\E(G) = \\mu = 160$ g. Het gemiddelde verwacht je even groot als bij één appel."
+   },
+   {
+    "q": "Zelfde appels ($\\mu = 160$, $\\sigma = 20$, $n = 25$). Bereken $\\sigma(T)$.",
+    "h": "Vermenigvuldig niet met 25, maar met de wortel daarvan.",
+    "a": "100 g",
+    "u": "$\\sigma(T) = \\sqrt{25} \\cdot 20 = 5 \\cdot 20 = 100$ g"
+   },
+   {
+    "q": "Zelfde appels ($\\mu = 160$, $\\sigma = 20$, $n = 25$). Bereken $\\sigma(G)$.",
+    "h": "Bij het gemiddelde deel je door $\\sqrt{n}$.",
+    "a": "4 g",
+    "u": "$\\sigma(G) = \\frac{20}{\\sqrt{25}} = \\frac{20}{5} = 4$ g"
+   },
+   {
+    "q": "Zelfde appels ($\\mu = 160$, $\\sigma = 20$). Bereken de kans dat één appel minder dan 155 g weegt.",
+    "h": "Het gaat om één appel, dus de √n-wet heb je hier niet nodig.",
+    "a": "0,4013",
+    "u": "$P(X < 155) =$ `normalcdf(-1E99, 155, 160, 20)` $\\approx 0,4013$"
+   },
+   {
+    "q": "Zelfde appels. Bereken de kans dat het gemiddelde gewicht van 25 appels minder dan 155 g is. Waarom is deze kans zoveel kleiner dan bij één appel?",
+    "h": "Welke standaardafwijking hoort bij $G$?",
+    "a": "0,1056. Een gemiddelde schommelt veel minder dan één appel.",
+    "u": "$G \\sim \\Norm(160;\\ 4)$\n$P(G < 155) =$ `normalcdf(-1E99, 155, 160, 4)` $\\approx 0,1056$\nVoor één appel is 155 g heel gewoon: een kwart standaardafwijking onder het gemiddelde. Voor $G$ is het 1,25 standaardafwijking, omdat zware en lichte appels elkaar deels opheffen."
+   },
+   {
+    "q": "Zelfde appels. Bereken de kans dat 25 appels samen meer dan 4150 g wegen.",
+    "h": "Het gaat nu om het totaal. Gebruik $\\E(T)$ en $\\sigma(T)$.",
+    "a": "0,0668",
+    "u": "$T \\sim \\Norm(4000;\\ 100)$\n$P(T > 4150) =$ `normalcdf(4150, 1E99, 4000, 100)` $\\approx 0,0668$"
+   },
+   {
+    "q": "In een lift mag hoogstens 1000 kg. Het gewicht van een volwassene is normaal verdeeld met $\\mu = 78$ kg en $\\sigma = 12$ kg. Er stappen 12 volwassenen in. Bereken de kans dat de lift overbelast is.",
+    "h": "Moet je hier met een gemiddelde of met een totaal rekenen?",
+    "a": "0,0618",
+    "u": "$\\E(T) = 12 \\cdot 78 = 936$ kg en $\\sigma(T) = \\sqrt{12} \\cdot 12 \\approx 41,57$ kg\n$P(T > 1000) =$ `normalcdf(1000, 1E99, 936, 12*√(12))` $\\approx 0,0618$"
+   },
+   {
+    "q": "Een leeg kistje weegt gemiddeld 500 g met een standaardafwijking van 20 g. Er gaan 25 appels in ($\\mu = 160$ g, $\\sigma = 20$ g). Alle gewichten zijn normaal verdeeld en onafhankelijk. Bereken de kans dat een gevuld kistje meer dan 4700 g weegt.",
+    "h": "Het kistje is een extra stochast met een eigen variantie. Tel varianties op.",
+    "a": "0,0249",
+    "u": "$\\E(\\text{totaal}) = 500 + 4000 = 4500$ g\n$\\sigma(\\text{totaal}) = \\sqrt{20^2 + 100^2} = \\sqrt{10400} \\approx 101,98$ g\n$P(\\text{totaal} > 4700) =$ `normalcdf(4700, 1E99, 4500, √(10400))` $\\approx 0,0249$"
+   },
+   {
+    "q": "Voor één appel geldt $\\mu = 160$ g en $\\sigma = 20$ g. Hoeveel appels moeten er minstens in een zak, zodat de kans dat het gemiddelde gewicht onder 155 g komt hoogstens 1% is?",
+    "h": "Bereken eerst welke $\\sigma(G)$ er hoort bij een kans van precies 1%.",
+    "a": "87 appels",
+    "u": "`invNorm(0.01, 0, 1)` $\\approx -2,3263$\nEr moet gelden $\\frac{155 - 160}{20/\\sqrt{n}} \\le -2,3263$, dus $\\frac{5\\sqrt{n}}{20} \\ge 2,3263$.\n$\\sqrt{n} \\ge 9,3054$, dus $n \\ge 86,59$.\nJe hebt minstens 87 appels nodig."
+   },
+   {
+    "q": "Appels van teler A wegen gemiddeld 160 g ($\\sigma = 20$ g) en appels van teler B gemiddeld 150 g ($\\sigma = 15$ g). Alles is normaal verdeeld en onafhankelijk. Je pakt van beide telers 25 appels. Bereken de kans dat het gemiddelde van A toch lager uitvalt dan dat van B.",
+    "h": "Bekijk het verschil $V = G_A - G_B$. Wanneer is het gemiddelde van A lager?",
+    "a": "0,0228",
+    "u": "$\\sigma(G_A) = \\frac{20}{5} = 4$ en $\\sigma(G_B) = \\frac{15}{5} = 3$\n$\\E(V) = 160 - 150 = 10$ en $\\sigma(V) = \\sqrt{4^2 + 3^2} = 5$\nEen verschil van twee onafhankelijke normaal verdeelde stochasten is ook normaal verdeeld, dus $V \\sim \\Norm(10;\\ 5)$.\n$P(V < 0) =$ `normalcdf(-1E99, 0, 10, 5)` $\\approx 0,0228$"
+   }
+  ],
+  "sam": "$$\\sigma(T) = \\sqrt{n} \\cdot \\sigma \\qquad \\sigma(G) = \\frac{\\sigma}{\\sqrt{n}}$$\n- $T$ is het totaal, met $\\E(T) = n\\mu$. $G$ is het gemiddelde, met $\\E(G) = \\mu$.\n- Zijn de waarnemingen normaal verdeeld, dan $T$ en $G$ ook. Anders geldt het bij benadering vanaf $n \\ge 30$ (centrale limietstelling).\n- Let op: gaat de vraag over één exemplaar, dan gebruik je gewoon $\\sigma$."
+ },
+ {
+  "id": "benaderen",
+  "t": "Binomiaal benaderen met normaal",
+  "blok": "H5 Normale verdeling",
+  "kern": "De continuïteitscorrectie",
+  "ref": "H5 opgave 33 t/m 37 en 42",
+  "uitleg": "Bij een grote $n$ lijkt het staafdiagram van een binomiale verdeling sterk op een normale kromme. Je mag dan een binomiaal verdeelde $X$ benaderen met een normaal verdeelde $Y$. De voorwaarde is:\n$$n \\cdot p > 5 \\quad \\text{en} \\quad n \\cdot (1 - p) > 5$$\nJe neemt dezelfde verwachtingswaarde en standaardafwijking: $\\mu = np$ en $\\sigma = \\sqrt{np(1-p)}$.\nJe gaat van losse staven naar een doorlopende kromme. De staaf bij 8 loopt van 7,5 tot 8,5. Wil je die staaf helemaal meetellen, dan moet de grens een half opschuiven. Dat is de continuïteitscorrectie:\n- $P(X \\le k) \\approx P(Y \\le k + 0,5)$\n- $P(X \\ge k) \\approx P(Y \\ge k - 0,5)$\nSchrijf $<$ en $>$ daarom eerst om naar $\\le$ en $\\ge$.",
+  "v": "$X \\sim \\Bin(100;\\ 0,5)$. Benader $P(X < 46)$ met een normale verdeling.",
+  "u": "$np = 50 > 5$ en $n(1 - p) = 50 > 5$, dus het mag.\n$\\mu = 50$ en $\\sigma = \\sqrt{100 \\cdot 0,5 \\cdot 0,5} = 5$\n$P(X < 46) = P(X \\le 45) \\approx P(Y \\le 45,5) =$ `normalcdf(-1E99, 45.5, 50, 5)` $\\approx 0,1841$\nPrecies is het `binomcdf(100, 0.5, 45)` $\\approx 0,1841$.",
+  "fig": "benader",
+  "op": [
+   {
+    "q": "Mag je de verdeling benaderen met een normale verdeling?\na) $X \\sim \\Bin(100;\\ 0,4)$\nb) $X \\sim \\Bin(30;\\ 0,1)$",
+    "h": "Controleer beide voorwaarden: $np$ en $n(1 - p)$.",
+    "a": "a) ja\nb) nee",
+    "u": "a) $np = 40 > 5$ en $n(1 - p) = 60 > 5$, dus het mag.\nb) $np = 3$. Dat is niet groter dan 5, dus het mag niet."
+   },
+   {
+    "q": "$X \\sim \\Bin(100;\\ 0,4)$. Bereken $\\mu$ en $\\sigma$ van de normale verdeling waarmee je $X$ benadert.",
+    "h": "Het zijn gewoon de verwachtingswaarde en standaardafwijking van $X$ zelf.",
+    "a": "$\\mu = 40$ en $\\sigma \\approx 4,90$",
+    "u": "$\\mu = 100 \\cdot 0,4 = 40$\n$\\sigma = \\sqrt{100 \\cdot 0,4 \\cdot 0,6} = \\sqrt{24} \\approx 4,90$"
+   },
+   {
+    "q": "Schrijf met de continuïteitscorrectie om naar een kans met $Y$. Rekenen hoeft nog niet.\na) $P(X \\le 35)$\nb) $P(X < 35)$\nc) $P(X \\ge 45)$\nd) $P(X > 45)$",
+    "h": "Bedenk welke staaf de laatste is die meetelt. Die moet er helemaal in.",
+    "a": "a) $P(Y \\le 35,5)$\nb) $P(Y \\le 34,5)$\nc) $P(Y \\ge 44,5)$\nd) $P(Y \\ge 45,5)$",
+    "u": "a) De staaf van 35 telt mee en loopt tot 35,5.\nb) $X < 35$ betekent $X \\le 34$, dus tot 34,5.\nc) De staaf van 45 telt mee en begint bij 44,5.\nd) $X > 45$ betekent $X \\ge 46$, dus vanaf 45,5."
+   },
+   {
+    "q": "$X \\sim \\Bin(100;\\ 0,4)$. Benader $P(X \\le 35)$ met een normale verdeling en vergelijk met de precieze waarde.",
+    "h": "Gebruik $\\mu = 40$, $\\sigma = \\sqrt{24}$ en de grens uit opdracht 3a.",
+    "a": "benadering 0,1792, precies 0,1795",
+    "u": "$P(X \\le 35) \\approx P(Y \\le 35,5) =$ `normalcdf(-1E99, 35.5, 40, √(24))` $\\approx 0,1792$\nPrecies: `binomcdf(100, 0.4, 35)` $\\approx 0,1795$. Dat ligt er heel dichtbij."
+   },
+   {
+    "q": "$X \\sim \\Bin(100;\\ 0,4)$. Benader $P(X \\ge 45)$ met een normale verdeling.",
+    "h": "Bij \"minstens\" schuift de grens de andere kant op.",
+    "a": "0,1792",
+    "u": "$P(X \\ge 45) \\approx P(Y \\ge 44,5) =$ `normalcdf(44.5, 1E99, 40, √(24))` $\\approx 0,1792$"
+   },
+   {
+    "q": "$X \\sim \\Bin(100;\\ 0,4)$. Benader $P(35 \\le X \\le 45)$ met een normale verdeling.",
+    "h": "Er zijn twee grenzen. Ze schuiven allebei naar buiten.",
+    "a": "0,7384",
+    "u": "De staven van 35 en 45 tellen allebei mee.\n$P(35 \\le X \\le 45) \\approx P(34,5 \\le Y \\le 45,5) =$ `normalcdf(34.5, 45.5, 40, √(24))` $\\approx 0,7384$"
+   },
+   {
+    "q": "$X \\sim \\Bin(100;\\ 0,4)$. Benader $P(X = 40)$ met een normale verdeling. Waarom krijg je 0 als je de continuïteitscorrectie vergeet?",
+    "h": "Van waar tot waar loopt de staaf van 40?",
+    "a": "0,0813. Zonder correctie heeft het gebied geen breedte.",
+    "u": "$P(X = 40) \\approx P(39,5 \\le Y \\le 40,5) =$ `normalcdf(39.5, 40.5, 40, √(24))` $\\approx 0,0813$\nZonder correctie staat er $P(Y = 40)$. Bij een continue verdeling is de kans op één waarde 0."
+   },
+   {
+    "q": "Van de reizigers met een ticket komt 92% opdagen. Een vliegtuig heeft 300 stoelen en de maatschappij verkoopt 320 tickets. Benader met een normale verdeling de kans dat er te weinig stoelen zijn.",
+    "h": "Te weinig stoelen betekent dat er minstens 301 reizigers komen.",
+    "a": "0,1044",
+    "u": "$X$ = aantal reizigers dat komt, $X \\sim \\Bin(320;\\ 0,92)$.\n$np = 294,4 > 5$ en $n(1 - p) = 25,6 > 5$, dus benaderen mag.\n$\\sigma = \\sqrt{320 \\cdot 0,92 \\cdot 0,08} \\approx 4,85$\n$P(X \\ge 301) \\approx P(Y \\ge 300,5) =$ `normalcdf(300.5, 1E99, 294.4, √(320*0.92*0.08))` $\\approx 0,1044$"
+   },
+   {
+    "q": "Je gooit 400 keer met een zuivere munt. $X$ is het aantal keer kop. Bereken met een normale benadering het kleinste gehele getal $k$ waarvoor $P(X \\ge k) \\le 0,05$.",
+    "h": "Zoek eerst de grens van $Y$ waar 5% rechts van ligt. Denk daarna aan de halve.",
+    "a": "$k = 217$",
+    "u": "$\\mu = 200$ en $\\sigma = \\sqrt{400 \\cdot 0,5 \\cdot 0,5} = 10$\n$P(X \\ge k) \\approx P(Y \\ge k - 0,5)$\nDe grens van $Y$ is `invNorm(0.95, 200, 10)` $\\approx 216,45$, dus $k - 0,5 \\ge 216,45$.\n$k \\ge 216,95$, dus $k = 217$.\nZo'n grenswaarde kom je bij hypothesen toetsen weer tegen."
+   },
+   {
+    "q": "Van de reizigers met een ticket komt 92% opdagen en een vliegtuig heeft 300 stoelen. Hoeveel tickets mag de maatschappij hoogstens verkopen, zodat de kans op te weinig stoelen hoogstens 5% is? Gebruik een normale benadering.",
+    "h": "Stel een ongelijkheid op met $n$ in $\\mu$ én in $\\sigma$. Een tabel op de GR is genoeg.",
+    "a": "317 tickets",
+    "u": "$X \\sim \\Bin(n;\\ 0,92)$ en er moet gelden $P(X \\ge 301) \\approx P(Y \\ge 300,5) \\le 0,05$.\nVoer in: `Y1 = normalcdf(300.5, 1E99, 0.92X, √(X*0.92*0.08))` en bekijk de tabel.\n$n = 317$ geeft 0,0333 en $n = 318$ geeft 0,0504.\nDe maatschappij mag dus hoogstens 317 tickets verkopen."
+   }
+  ],
+  "sam": "$$X \\sim \\Bin(n, p) \\;\\approx\\; Y \\sim \\Norm\\left(np;\\ \\sqrt{np(1-p)}\\right) \\quad \\text{als } np > 5 \\text{ en } n(1-p) > 5$$\n- $P(X \\le k) \\approx P(Y \\le k + 0,5)$ en $P(X \\ge k) \\approx P(Y \\ge k - 0,5)$.\n- Let op: schrijf $<$ en $>$ eerst om naar $\\le$ en $\\ge$. De laatste staaf die meetelt, moet er helemaal in."
+ },
+ {
+  "id": "schatters",
+  "t": "Zuivere schatters",
+  "blok": "H6 Schatten",
+  "kern": "Eén getal als schatting",
+  "ref": "H6 opgave 9 t/m 14, 18 en 19, werkblad opgave 2",
+  "uitleg": "Je wilt iets weten over een hele populatie, bijvoorbeeld het gemiddelde $\\mu$ of de fractie $p$. Je onderzoekt alleen een steekproef en berekent daaruit een schatting. De formule waarmee je dat doet heet een puntschatter en krijgt een dakje: $\\hat{\\theta}$ schat $\\theta$.\nEen schatter is zuiver als hij gemiddeld goed zit:\n$$\\E(\\hat{\\theta}) = \\theta$$\nDe standaardfout is de standaardafwijking van de schatter, dus $\\sigma(\\hat{\\theta})$. Van twee zuivere schatters is die met de kleinste variantie de beste.\n- Voor $\\mu$ gebruik je het steekproefgemiddelde $\\bar{X}$, met standaardfout $\\frac{\\sigma}{\\sqrt{n}}$.\n- Voor $p$ gebruik je de steekproeffractie $\\hat{p} = \\frac{X}{n}$, met standaardfout $\\sqrt{\\frac{p(1-p)}{n}}$.\n- Voor $\\sigma^2$ gebruik je de steekproefvariantie $S^2$. Daarbij deel je door $n - 1$, want delen door $n$ geeft gemiddeld een te kleine waarde.\n$$S^2 = \\frac{1}{n - 1} \\sum_{i=1}^{n} (X_i - \\bar{X})^2$$",
+  "v": "$X_1$ en $X_2$ komen onafhankelijk uit een verdeling met verwachtingswaarde $\\mu$ en standaardafwijking $\\sigma$. Is $T = \\frac{2X_1 + 3X_2}{5}$ een zuivere schatter voor $\\mu$? Bereken ook $\\Var(T)$.",
+  "u": "$\\E(T) = \\frac{1}{5}(2\\mu + 3\\mu) = \\frac{5\\mu}{5} = \\mu$, dus $T$ is zuiver.\n$\\Var(T) = \\frac{1}{25}(4\\sigma^2 + 9\\sigma^2) = \\frac{13}{25}\\sigma^2$",
+  "fig": "roos",
+  "op": [
+   {
+    "q": "In een steekproef van 150 leerlingen hebben er 45 een bijbaan. Geef een schatting voor de fractie leerlingen met een bijbaan.",
+    "h": "Deel het aantal successen door de steekproefomvang.",
+    "a": "$\\hat{p} = 0,3$",
+    "u": "$\\hat{p} = \\frac{45}{150} = 0,3$"
+   },
+   {
+    "q": "Een steekproef geeft de waarden 4, 6, 7 en 3. Bereken het steekproefgemiddelde $\\bar{x}$.",
+    "h": "Tel op en deel door het aantal waarden.",
+    "a": "5",
+    "u": "$\\bar{x} = \\frac{4 + 6 + 7 + 3}{4} = \\frac{20}{4} = 5$"
+   },
+   {
+    "q": "Zelfde steekproef: 4, 6, 7 en 3, met $\\bar{x} = 5$. Bereken $s^2$ en $s$.",
+    "h": "Tel de gekwadrateerde afwijkingen van 5 op. Waardoor deel je bij een steekproef?",
+    "a": "$s^2 = \\frac{10}{3} \\approx 3,33$ en $s \\approx 1,83$",
+    "u": "Afwijkingen: $-1$, $1$, $2$ en $-2$. Gekwadrateerd en opgeteld: $1 + 1 + 4 + 4 = 10$.\n$s^2 = \\frac{10}{4 - 1} = \\frac{10}{3} \\approx 3,33$\n$s = \\sqrt{\\frac{10}{3}} \\approx 1,83$"
+   },
+   {
+    "q": "$X_1$ en $X_2$ komen uit een verdeling met verwachtingswaarde $\\mu$. Welke van deze schatters is zuiver voor $\\mu$?\na) $T_1 = 0,4X_1 + 0,6X_2$\nb) $T_2 = 0,4X_1 + 0,5X_2$",
+    "h": "Bereken van allebei de verwachtingswaarde. Komt er precies $\\mu$ uit?",
+    "a": "$T_1$ wel, $T_2$ niet",
+    "u": "a) $\\E(T_1) = 0,4\\mu + 0,6\\mu = \\mu$, dus zuiver.\nb) $\\E(T_2) = 0,4\\mu + 0,5\\mu = 0,9\\mu$. Dat is niet $\\mu$, dus $T_2$ is niet zuiver.\nDe getallen voor de $X$'en moeten samen 1 zijn."
+   },
+   {
+    "q": "$X_1$ en $X_2$ zijn onafhankelijk met standaardafwijking $\\sigma$. Bereken de variantie en de standaardfout van $T = \\frac{X_1 + X_2}{2}$.",
+    "h": "Haal $\\frac{1}{2}$ naar voren. Bij de variantie wordt dat een kwadraat.",
+    "a": "$\\Var(T) = \\frac{1}{2}\\sigma^2$ en $\\sigma(T) = \\frac{\\sigma}{\\sqrt{2}}$",
+    "u": "$\\Var(T) = \\frac{1}{4}(\\sigma^2 + \\sigma^2) = \\frac{1}{2}\\sigma^2$\n$\\sigma(T) = \\sqrt{\\frac{1}{2}\\sigma^2} = \\frac{\\sigma}{\\sqrt{2}}$\nDit is de √n-wet met $n = 2$."
+   },
+   {
+    "q": "$X_1$ en $X_2$ zijn onafhankelijk met variantie $\\sigma^2$. Welke zuivere schatter voor $\\mu$ is de beste: $T = 0,5X_1 + 0,5X_2$ of $U = 0,4X_1 + 0,6X_2$?",
+    "h": "Vergelijk de varianties.",
+    "a": "$T$ is de beste.",
+    "u": "$\\Var(T) = 0,25\\sigma^2 + 0,25\\sigma^2 = 0,5\\sigma^2$\n$\\Var(U) = 0,16\\sigma^2 + 0,36\\sigma^2 = 0,52\\sigma^2$\n$T$ heeft de kleinste variantie en is dus de beste."
+   },
+   {
+    "q": "$X_1$, $X_2$ en $X_3$ komen uit een verdeling met verwachtingswaarde $\\mu$. Bereken $k$ zodat $T = kX_1 + 3kX_2 + \\frac{1}{5}X_3$ een zuivere schatter is voor $\\mu$.",
+    "h": "De drie getallen voor de $X$'en moeten samen 1 zijn.",
+    "a": "$k = \\frac{1}{5}$",
+    "u": "$\\E(T) = k\\mu + 3k\\mu + \\frac{1}{5}\\mu = \\left(4k + \\frac{1}{5}\\right)\\mu$\nEr moet gelden $4k + \\frac{1}{5} = 1$, dus $4k = \\frac{4}{5}$ en $k = \\frac{1}{5}$."
+   },
+   {
+    "q": "$X \\sim \\Bin(n, p)$ en $\\hat{p} = \\frac{X}{n}$.\na) Toon aan dat $\\hat{p}$ een zuivere schatter is voor $p$.\nb) Leid de formule voor de standaardfout af.\nc) Bereken de standaardfout voor $n = 400$ en $p = 0,2$.",
+    "h": "Je kent $\\E(X)$ en $\\Var(X)$ van de binomiale verdeling. Haal $\\frac{1}{n}$ naar voren.",
+    "a": "a) $\\E(\\hat{p}) = p$\nb) $\\sqrt{\\frac{p(1-p)}{n}}$\nc) 0,02",
+    "u": "a) $\\E(\\hat{p}) = \\frac{1}{n}\\E(X) = \\frac{1}{n} \\cdot np = p$\nb) $\\Var(\\hat{p}) = \\frac{1}{n^2}\\Var(X) = \\frac{np(1-p)}{n^2} = \\frac{p(1-p)}{n}$\nDus $\\sigma(\\hat{p}) = \\sqrt{\\frac{p(1-p)}{n}}$.\nc) $\\sqrt{\\frac{0,2 \\cdot 0,8}{400}} = \\sqrt{0,0004} = 0,02$"
+   },
+   {
+    "q": "$X_1$, $X_2$ en $X_3$ zijn onafhankelijk, met verwachtingswaarde $\\mu$ en variantie $\\sigma^2$. Bekijk:\n$A = \\frac{X_1 + X_2 + X_3}{3}$, $\\quad B = \\frac{1}{2}X_1 + \\frac{1}{4}X_2 + \\frac{1}{4}X_3$, $\\quad C = \\frac{X_1 + X_2 + X_3}{2}$\na) Welke schatters zijn zuiver voor $\\mu$?\nb) Welke van de zuivere schatters is de beste?",
+    "h": "Controleer eerst de zuiverheid. Een kleine variantie telt pas als de schatter zuiver is.",
+    "a": "a) $A$ en $B$\nb) $A$",
+    "u": "a) $\\E(A) = \\frac{3\\mu}{3} = \\mu$, $\\E(B) = \\left(\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{4}\\right)\\mu = \\mu$ en $\\E(C) = \\frac{3}{2}\\mu$. Alleen $A$ en $B$ zijn zuiver.\nb) $\\Var(A) = \\frac{1}{9} \\cdot 3\\sigma^2 = \\frac{1}{3}\\sigma^2$\n$\\Var(B) = \\left(\\frac{1}{4} + \\frac{1}{16} + \\frac{1}{16}\\right)\\sigma^2 = \\frac{3}{8}\\sigma^2$\n$\\frac{1}{3} < \\frac{3}{8}$, dus $A$ is de beste."
+   },
+   {
+    "q": "Neem $n = 2$, met $X_1$ en $X_2$ onafhankelijk, verwachtingswaarde $\\mu$ en variantie $\\sigma^2$.\na) Toon aan dat $S^2 = \\frac{1}{2}(X_1 - X_2)^2$.\nb) Toon aan dat $S^2$ een zuivere schatter is voor $\\sigma^2$.\nc) Wat is de verwachtingswaarde als je door $n$ deelt in plaats van door $n - 1$?",
+    "h": "Bij a): hoe ver liggen $X_1$ en $X_2$ allebei van hun gemiddelde? Bij b): gebruik $\\E(V^2) = \\Var(V) + \\E(V)^2$ met $V = X_1 - X_2$.",
+    "a": "a) Zie de uitwerking.\nb) $\\E(S^2) = \\sigma^2$\nc) $\\frac{1}{2}\\sigma^2$, dus de helft te klein",
+    "u": "a) $X_1 - \\bar{X} = X_1 - \\frac{X_1 + X_2}{2} = \\frac{X_1 - X_2}{2}$ en $X_2 - \\bar{X} = \\frac{X_2 - X_1}{2}$.\n$S^2 = \\frac{1}{2 - 1}\\left(\\frac{(X_1 - X_2)^2}{4} + \\frac{(X_1 - X_2)^2}{4}\\right) = \\frac{1}{2}(X_1 - X_2)^2$\nb) $V = X_1 - X_2$ heeft $\\E(V) = 0$ en $\\Var(V) = 2\\sigma^2$, dus $\\E(V^2) = 2\\sigma^2$.\n$\\E(S^2) = \\frac{1}{2} \\cdot 2\\sigma^2 = \\sigma^2$\nc) Dan staat er $\\frac{1}{4}(X_1 - X_2)^2$ en dat geeft $\\frac{1}{4} \\cdot 2\\sigma^2 = \\frac{1}{2}\\sigma^2$."
+   }
+  ],
+  "sam": "- Zuiver: $\\E(\\hat{\\theta}) = \\theta$. Bij $aX_1 + bX_2 + \\dots$ als schatter voor $\\mu$ moeten de getallen samen 1 zijn.\n- Beste zuivere schatter: die met de kleinste variantie.\n- Standaardfout: $\\sigma(\\bar{X}) = \\frac{\\sigma}{\\sqrt{n}}$ en $\\sigma(\\hat{p}) = \\sqrt{\\frac{p(1-p)}{n}}$.\n- Steekproefvariantie: deel door $n - 1$, dan is $S^2$ zuiver voor $\\sigma^2$."
+ },
+ {
+  "id": "bi-z",
+  "t": "Betrouwbaarheidsinterval voor μ, σ bekend",
+  "blok": "H6 Schatten",
+  "kern": "Met de z-waarde",
+  "ref": "H6 opgave 22 t/m 25, 27a en 27b",
+  "uitleg": "Eén schatting is bijna nooit precies raak. Daarom geef je een interval rond $\\bar{x}$. Als $\\sigma$ bekend is, gebruik je:\n$$\\bar{x} - z \\cdot \\frac{\\sigma}{\\sqrt{n}} \\le \\mu \\le \\bar{x} + z \\cdot \\frac{\\sigma}{\\sqrt{n}}$$\nHet stuk $z \\cdot \\frac{\\sigma}{\\sqrt{n}}$ heet de foutmarge. De waarde van $z$ hangt af van de betrouwbaarheid:\n| betrouwbaarheid | 90% | 95% | 98% | 99% |\n| $z$ | 1,645 | 1,96 | 2,326 | 2,576 |\nJe vindt $z$ met `invNorm`. Bij 95% ligt aan elke kant 2,5%, dus $z =$ `invNorm(0.975, 0, 1)`.\nWat betekent 95%? Niet dat $\\mu$ met kans 95% in jouw interval ligt, want $\\mu$ is een vast getal. Het betekent dat van alle intervallen die je zo maakt, naar verwachting 95% de echte $\\mu$ bevat.\n- Hogere betrouwbaarheid: breder interval.\n- Grotere steekproef: smaller interval.\n- Grotere $\\sigma$: breder interval.",
+  "v": "De slaapduur van een persoon is normaal verdeeld met $\\sigma = 0,9$ uur. Een steekproef van 45 personen geeft $\\bar{x} = 7,5$ uur. Bereken een 95%-betrouwbaarheidsinterval voor $\\mu$ in één decimaal.",
+  "u": "foutmarge $= 1,96 \\cdot \\frac{0,9}{\\sqrt{45}} \\approx 0,263$\nHet interval loopt van $7,5 - 0,263$ tot $7,5 + 0,263$.\nAfgerond: $[7,2;\\ 7,8]$ uur.",
+  "fig": "intervallen",
+  "op": [
+   {
+    "q": "Welke $z$ hoort bij een betrouwbaarheid van 90%? Rond af op drie decimalen.",
+    "h": "Aan elke kant valt de helft van de overige 10% buiten het interval.",
+    "a": "$z = 1,645$",
+    "u": "Aan elke kant ligt 5%, dus links van $z$ ligt 95%.\n$z =$ `invNorm(0.95, 0, 1)` $\\approx 1,645$"
+   },
+   {
+    "q": "Van een normaal verdeelde stochast is $\\sigma = 6$. Een steekproef van 36 geeft $\\bar{x} = 50$. Bereken de foutmarge bij 95% betrouwbaarheid.",
+    "h": "De wortel van 36 komt mooi uit.",
+    "a": "1,96",
+    "u": "foutmarge $= 1,96 \\cdot \\frac{6}{\\sqrt{36}} = 1,96 \\cdot 1 = 1,96$"
+   },
+   {
+    "q": "Zelfde gegevens ($\\sigma = 6$, $n = 36$, $\\bar{x} = 50$). Geef het 95%-betrouwbaarheidsinterval voor $\\mu$.",
+    "h": "Ga de foutmarge van opdracht 2 naar links en naar rechts.",
+    "a": "$[48,04;\\ 51,96]$",
+    "u": "$50 - 1,96 = 48,04$ en $50 + 1,96 = 51,96$\nHet interval is $[48,04;\\ 51,96]$."
+   },
+   {
+    "q": "Zelfde gegevens ($\\sigma = 6$, $n = 36$, $\\bar{x} = 50$). Geef nu het 99%-betrouwbaarheidsinterval. Is het breder of smaller dan bij 95%?",
+    "h": "Alleen $z$ verandert.",
+    "a": "$[47,42;\\ 52,58]$, breder",
+    "u": "Bij 99% hoort $z = 2,576$. De foutmarge is $2,576 \\cdot \\frac{6}{\\sqrt{36}} = 2,576$.\nHet interval is $[47,42;\\ 52,58]$. Wil je meer zekerheid, dan moet het interval ruimer zijn."
+   },
+   {
+    "q": "Weer $\\sigma = 6$ en $\\bar{x} = 50$, maar nu met $n = 144$. Geef het 95%-betrouwbaarheidsinterval. Wat gebeurt er met de breedte vergeleken met $n = 36$?",
+    "h": "De steekproef is 4 keer zo groot. Wat doet $\\sqrt{n}$?",
+    "a": "$[49,02;\\ 50,98]$, twee keer zo smal",
+    "u": "foutmarge $= 1,96 \\cdot \\frac{6}{\\sqrt{144}} = 1,96 \\cdot 0,5 = 0,98$\nHet interval is $[49,02;\\ 50,98]$.\nDe breedte gaat van 3,92 naar 1,96. Vier keer zoveel metingen maakt het interval dus maar twee keer zo smal."
+   },
+   {
+    "q": "Van een 95%-betrouwbaarheidsinterval voor de gemiddelde lengte zegt iemand: \"95% van de mensen heeft een lengte in dit interval.\" Klopt dat? Leg uit.",
+    "h": "Gaat het interval over één persoon of over het gemiddelde?",
+    "a": "Nee. Het interval zegt iets over het gemiddelde $\\mu$, niet over losse personen.",
+    "u": "Het interval is een schatting van $\\mu$. Losse personen schommelen met $\\sigma$, het interval is gemaakt met $\\frac{\\sigma}{\\sqrt{n}}$. Dat is veel smaller.\nGoed is: als je heel vaak zo'n steekproef neemt en telkens een interval maakt, dan bevat naar verwachting 95% van die intervallen de echte $\\mu$."
+   },
+   {
+    "q": "Een koffieautomaat vult bekers. De inhoud is normaal verdeeld met $\\sigma = 4$ ml. Bij 50 bekers is de gemiddelde inhoud 147,8 ml.\na) Bereken een 95%-betrouwbaarheidsinterval voor $\\mu$ in twee decimalen.\nb) De leverancier zegt dat de automaat op 150 ml staat ingesteld. Is dat verdedigbaar?",
+    "h": "Kijk bij b) of 150 in het interval ligt.",
+    "a": "a) $[146,69;\\ 148,91]$\nb) Nee, 150 ligt buiten het interval.",
+    "u": "a) foutmarge $= 1,96 \\cdot \\frac{4}{\\sqrt{50}} \\approx 1,109$\nHet interval is $[146,69;\\ 148,91]$.\nb) 150 ligt buiten het interval. Op grond van deze steekproef is een instelling op 150 ml niet verdedigbaar."
+   },
+   {
+    "q": "Een laborant meet acht keer de pH van een oplossing. De metingen zijn normaal verdeeld met $\\sigma = 0,3$. De uitkomsten zijn:\n7,1 — 6,8 — 7,4 — 7,0 — 6,9 — 7,3 — 7,2 — 6,7\nBereken een 98%-betrouwbaarheidsinterval voor de gemiddelde pH in twee decimalen.",
+    "h": "Bereken eerst $\\bar{x}$. De standaardafwijking is gegeven, dus $s$ heb je niet nodig.",
+    "a": "$[6,80;\\ 7,30]$",
+    "u": "$\\bar{x} = \\frac{56,4}{8} = 7,05$\nBij 98% hoort $z =$ `invNorm(0.99, 0, 1)` $\\approx 2,326$.\nfoutmarge $= 2,326 \\cdot \\frac{0,3}{\\sqrt{8}} \\approx 0,247$\nHet interval is $[6,80;\\ 7,30]$."
+   },
+   {
+    "q": "Een 95%-betrouwbaarheidsinterval voor $\\mu$ is $[23,6;\\ 26,4]$. De standaardafwijking is bekend: $\\sigma = 5$. Bereken $\\bar{x}$ en de steekproefomvang $n$.",
+    "h": "$\\bar{x}$ ligt in het midden. De foutmarge is de halve breedte.",
+    "a": "$\\bar{x} = 25$ en $n = 49$",
+    "u": "$\\bar{x} = \\frac{23,6 + 26,4}{2} = 25$\nDe foutmarge is $26,4 - 25 = 1,4$.\n$1,96 \\cdot \\frac{5}{\\sqrt{n}} = 1,4$ geeft $\\sqrt{n} = \\frac{9,8}{1,4} = 7$, dus $n = 49$."
+   },
+   {
+    "q": "Een 95%-betrouwbaarheidsinterval voor $\\mu$ is $[23,6;\\ 26,4]$. Verder weet je alleen dat $\\sigma$ bekend was.\na) Bereken uit dezelfde steekproef het 99%-betrouwbaarheidsinterval in twee decimalen.\nb) Hoe groot is de betrouwbaarheid van het interval $[24;\\ 26]$ uit dezelfde steekproef? Rond af op hele procenten.",
+    "h": "Je hebt $\\sigma$ en $n$ niet los nodig. Uit de foutmarge vind je $\\frac{\\sigma}{\\sqrt{n}}$.",
+    "a": "a) $[23,16;\\ 26,84]$\nb) ongeveer 84%",
+    "u": "De foutmarge is 1,4, dus $\\frac{\\sigma}{\\sqrt{n}} = \\frac{1,4}{1,96} \\approx 0,7143$.\na) foutmarge $= 2,576 \\cdot 0,7143 = 1,84$, dus $[23,16;\\ 26,84]$.\nb) De foutmarge is nu 1, dus $z = \\frac{1}{0,7143} = 1,4$.\nDe betrouwbaarheid is $P(-1,4 \\le Z \\le 1,4) =$ `normalcdf(-1.4, 1.4, 0, 1)` $\\approx 0,8385$, dus ongeveer 84%."
+   }
+  ],
+  "sam": "$$\\left[\\bar{x} - z \\cdot \\frac{\\sigma}{\\sqrt{n}};\\ \\bar{x} + z \\cdot \\frac{\\sigma}{\\sqrt{n}}\\right]$$\n| betrouwbaarheid | 90% | 95% | 98% | 99% |\n| $z$ | 1,645 | 1,96 | 2,326 | 2,576 |\n- Gebruik dit als $\\sigma$ van de populatie bekend is.\n- Betekenis van 95%: van alle zo gemaakte intervallen bevat naar verwachting 95% de echte $\\mu$.\n- Breder door een hogere betrouwbaarheid of een grotere $\\sigma$. Smaller door een grotere $n$."
+ },
+ {
+  "id": "bi-t",
+  "t": "Betrouwbaarheidsinterval voor μ, σ onbekend",
+  "blok": "H6 Schatten",
+  "kern": "Met de t-verdeling",
+  "ref": "H6 opgave 28, 29 en 38a",
+  "uitleg": "Meestal ken je de standaardafwijking van de populatie niet. Je gebruikt dan de steekproefstandaarddeviatie $s$. Die is zelf ook een schatting, dus er komt onzekerheid bij. Daarom gebruik je in plaats van $z$ een iets grotere waarde $t$, uit de t-verdeling met $n - 1$ vrijheidsgraden:\n$$\\bar{x} - t \\cdot \\frac{s}{\\sqrt{n}} \\le \\mu \\le \\bar{x} + t \\cdot \\frac{s}{\\sqrt{n}}$$\nDe t-verdeling lijkt op de standaardnormale verdeling, maar heeft dikkere staarten. Hoe groter $n$, hoe kleiner het verschil.\nOp de GR: $t =$ `invT(oppervlakte links, n - 1)`. Bij 95% en $n = 30$ is dat `invT(0.975, 29)` $\\approx 2,045$.",
+  "v": "Een steekproef van 9 metingen uit een normale verdeling geeft $\\bar{x} = 86$ en $s = 4,2$. Bereken een 99%-betrouwbaarheidsinterval voor $\\mu$ in één decimaal.",
+  "u": "$\\sigma$ is onbekend, dus gebruik de t-verdeling met $9 - 1 = 8$ vrijheidsgraden.\n$t =$ `invT(0.995, 8)` $\\approx 3,355$\nfoutmarge $= 3,355 \\cdot \\frac{4,2}{\\sqrt{9}} \\approx 4,70$\nHet interval is $[81,3;\\ 90,7]$.",
+  "fig": "tz",
+  "op": [
+   {
+    "q": "Een steekproef van 16 metingen geeft $\\bar{x} = 20$ en $s = 4$. De populatiestandaardafwijking is onbekend. Welke verdeling gebruik je voor het interval, en met hoeveel vrijheidsgraden?",
+    "h": "Is $\\sigma$ gegeven of alleen $s$?",
+    "a": "de t-verdeling met 15 vrijheidsgraden",
+    "u": "Alleen $s$ is bekend, dus je gebruikt de t-verdeling. Het aantal vrijheidsgraden is $n - 1 = 15$."
+   },
+   {
+    "q": "Zelfde steekproef ($n = 16$). Welke $t$ hoort bij 95% betrouwbaarheid? Rond af op drie decimalen.",
+    "h": "Aan elke kant ligt 2,5%. Hoeveel ligt er dan links van $t$?",
+    "a": "$t \\approx 2,131$",
+    "u": "$t =$ `invT(0.975, 15)` $\\approx 2,131$"
+   },
+   {
+    "q": "Zelfde steekproef ($n = 16$, $\\bar{x} = 20$, $s = 4$). Geef het 95%-betrouwbaarheidsinterval in twee decimalen.",
+    "h": "Bereken eerst $\\frac{s}{\\sqrt{n}}$.",
+    "a": "$[17,87;\\ 22,13]$",
+    "u": "$\\frac{s}{\\sqrt{n}} = \\frac{4}{4} = 1$, dus de foutmarge is $2,131 \\cdot 1 = 2,131$.\nHet interval is $[17,87;\\ 22,13]$."
+   },
+   {
+    "q": "Zelfde steekproef ($n = 16$, $\\bar{x} = 20$, $s = 4$). Geef het 99%-betrouwbaarheidsinterval in twee decimalen.",
+    "h": "Alleen $t$ verandert. Aan elke kant ligt nu 0,5%.",
+    "a": "$[17,05;\\ 22,95]$",
+    "u": "$t =$ `invT(0.995, 15)` $\\approx 2,947$\nHet interval is $[17,05;\\ 22,95]$."
+   },
+   {
+    "q": "Iemand gebruikt bij deze steekproef ($n = 16$, $\\bar{x} = 20$, $s = 4$) per ongeluk $z = 1,96$ in plaats van $t$. Wordt het interval te smal of te breed? Leg uit waarom $t$ hier hoort.",
+    "h": "Vergelijk 1,96 met de $t$ uit opdracht 2.",
+    "a": "te smal",
+    "u": "$1,96 < 2,131$, dus de foutmarge wordt te klein en het interval te smal.\nJe kent $\\sigma$ niet en schat die met $s$. Die extra onzekerheid zit in de t-verdeling, en daarom is $t$ groter dan $z$."
+   },
+   {
+    "q": "Vijf metingen uit een normale verdeling zijn 12, 15, 11, 14 en 13.\na) Bereken $\\bar{x}$ en $s$.\nb) Geef het 95%-betrouwbaarheidsinterval voor $\\mu$ in twee decimalen.",
+    "h": "Deel bij $s$ door $n - 1 = 4$. Dat zijn ook de vrijheidsgraden.",
+    "a": "a) $\\bar{x} = 13$ en $s \\approx 1,58$\nb) $[11,04;\\ 14,96]$",
+    "u": "a) $\\bar{x} = \\frac{65}{5} = 13$. De gekwadrateerde afwijkingen zijn samen $1 + 4 + 4 + 1 + 0 = 10$.\n$s = \\sqrt{\\frac{10}{4}} \\approx 1,5811$\nb) $t =$ `invT(0.975, 4)` $\\approx 2,776$\nfoutmarge $= 2,776 \\cdot \\frac{1,5811}{\\sqrt{5}} \\approx 1,963$\nHet interval is $[11,04;\\ 14,96]$."
+   },
+   {
+    "q": "Van 25 brugklassers is het gewicht van de schooltas gemeten. Het gemiddelde is 6,8 kg met een steekproefstandaarddeviatie van 1,9 kg. Neem aan dat de gewichten normaal verdeeld zijn.\na) Bereken een 90%-betrouwbaarheidsinterval voor het gemiddelde gewicht in twee decimalen.\nb) De school zegt dat een tas gemiddeld 6 kg weegt. Past dat bij deze steekproef?",
+    "h": "Bij 90% ligt links van $t$ een oppervlakte van 0,95.",
+    "a": "a) $[6,15;\\ 7,45]$\nb) Nee, 6 ligt buiten het interval.",
+    "u": "a) $t =$ `invT(0.95, 24)` $\\approx 1,711$\nfoutmarge $= 1,711 \\cdot \\frac{1,9}{\\sqrt{25}} \\approx 0,650$\nHet interval is $[6,15;\\ 7,45]$.\nb) 6 kg ligt onder de ondergrens. De bewering van de school past niet bij deze steekproef."
+   },
+   {
+    "q": "Tien studenten vullen een enquête in. De invultijden in seconden zijn normaal verdeeld:\n61 — 72 — 68 — 75 — 64 — 70 — 66 — 73 — 69 — 72\na) Toon aan dat $\\bar{x} = 69$ en bereken $s$ in drie decimalen.\nb) Geef exact een 98%-betrouwbaarheidsinterval voor de verwachte invultijd in één decimaal.",
+    "h": "\"Exact\" betekent hier: met de formule en `invT`, niet met het TEST-menu.",
+    "a": "a) $s \\approx 4,346$\nb) $[65,1;\\ 72,9]$",
+    "u": "a) De som is 690, dus $\\bar{x} = \\frac{690}{10} = 69$.\nDe gekwadrateerde afwijkingen zijn samen 170, dus $s = \\sqrt{\\frac{170}{9}} \\approx 4,346$.\nb) $t =$ `invT(0.99, 9)` $\\approx 2,821$\nfoutmarge $= 2,821 \\cdot \\frac{4,346}{\\sqrt{10}} \\approx 3,88$\nHet interval is $[65,1;\\ 72,9]$ seconden."
+   },
+   {
+    "q": "Een consumentenbond test 12 koelkasten. Het jaarverbruik is normaal verdeeld. De steekproef geeft $\\bar{x} = 164$ kWh en $s = 9$ kWh.\na) Geef exact een 95%-betrouwbaarheidsinterval voor $\\mu$ in één decimaal.\nb) De fabrikant belooft een gemiddeld verbruik van 160 kWh. Kun je dat met dit interval weerleggen?\nc) Iemand zegt: \"Het gemiddelde ligt met een kans van 95% in dit interval.\" Wat is er mis met die zin?",
+    "h": "Bij c): wat is hier toevallig, $\\mu$ of het interval?",
+    "a": "a) $[158,3;\\ 169,7]$\nb) Nee, 160 ligt in het interval.\nc) $\\mu$ is een vast getal. Het toeval zit in het interval.",
+    "u": "a) $t =$ `invT(0.975, 11)` $\\approx 2,201$\nfoutmarge $= 2,201 \\cdot \\frac{9}{\\sqrt{12}} \\approx 5,72$\nHet interval is $[158,3;\\ 169,7]$.\nb) 160 ligt in het interval, dus de belofte is met deze steekproef niet te weerleggen. Bewezen is de belofte daarmee ook niet.\nc) $\\mu$ is vast en onbekend. Het ligt wel of niet in het interval. De 95% gaat over de methode: van alle zo gemaakte intervallen bevat naar verwachting 95% de echte $\\mu$."
+   },
+   {
+    "q": "Uit een steekproef van 10 metingen is een 95%-betrouwbaarheidsinterval gemaakt met de t-verdeling: $[18,2;\\ 21,8]$.\na) Bereken $s$ in twee decimalen.\nb) Geef het 99%-betrouwbaarheidsinterval uit dezelfde steekproef in één decimaal.",
+    "h": "Werk terug vanuit de foutmarge. De vrijheidsgraden weet je.",
+    "a": "a) $s \\approx 2,52$\nb) $[17,4;\\ 22,6]$",
+    "u": "a) Het midden is 20 en de foutmarge is 1,8. Verder is $t =$ `invT(0.975, 9)` $\\approx 2,262$.\n$2,262 \\cdot \\frac{s}{\\sqrt{10}} = 1,8$ geeft $\\frac{s}{\\sqrt{10}} \\approx 0,7957$, dus $s \\approx 2,52$.\nb) $t =$ `invT(0.995, 9)` $\\approx 3,250$\nfoutmarge $= 3,250 \\cdot 0,7957 \\approx 2,59$\nHet interval is $[17,4;\\ 22,6]$."
+   }
+  ],
+  "sam": "$$\\left[\\bar{x} - t \\cdot \\frac{s}{\\sqrt{n}};\\ \\bar{x} + t \\cdot \\frac{s}{\\sqrt{n}}\\right] \\qquad t = \\text{invT}(\\text{oppervlakte links},\\ n - 1)$$\n- Gebruik dit als $\\sigma$ onbekend is en je $s$ uit de steekproef hebt.\n- Oppervlakte links: 0,95 bij 90%, 0,975 bij 95%, 0,99 bij 98% en 0,995 bij 99%.\n- Let op: deel bij $s$ door $n - 1$. Dat zijn ook de vrijheidsgraden."
+ },
+ {
+  "id": "bi-p",
+  "t": "Betrouwbaarheidsinterval voor p",
+  "blok": "H6 Schatten",
+  "kern": "Fracties en percentages",
+  "ref": "H6 opgave 31, 32, 34a, 39 en 40a",
+  "uitleg": "Gaat het om een fractie of percentage, dan tel je het aantal successen $X$ in een steekproef van $n$. De schatting is $\\hat{p} = \\frac{X}{n}$.\nBij een grote steekproef is $\\hat{p}$ bij benadering normaal verdeeld. In het dictaat is de voorwaarde $n > 200$. In de standaardfout staat de onbekende $p$. Die vervang je door $\\hat{p}$:\n$$\\hat{p} - z \\cdot \\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n}} < p < \\hat{p} + z \\cdot \\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n}}$$\nDe z-waarden zijn dezelfde als bij $\\mu$. De t-verdeling speelt hier geen rol, want er is geen $s$.",
+  "v": "Van 260 auto's rijden er 154 te hard. Geef een 98%-betrouwbaarheidsinterval voor de fractie snelheidsovertreders in twee decimalen.",
+  "u": "$\\hat{p} = \\frac{154}{260} \\approx 0,5923$ en $z = 2,326$\nfoutmarge $= 2,326 \\cdot \\sqrt{\\frac{0,5923 \\cdot 0,4077}{260}} \\approx 0,0709$\nHet interval is $[0,52;\\ 0,66]$.",
+  "fig": "foutmarge",
+  "op": [
+   {
+    "q": "Van 400 ondervraagden hebben er 120 een abonnement op een krant. Bereken $\\hat{p}$.",
+    "h": "Deel het aantal met een abonnement door het totaal.",
+    "a": "0,3",
+    "u": "$\\hat{p} = \\frac{120}{400} = 0,3$"
+   },
+   {
+    "q": "Zelfde steekproef ($\\hat{p} = 0,3$, $n = 400$). Schat de standaardfout van $\\hat{p}$ in vier decimalen.",
+    "h": "Vul $\\hat{p}$ in op de plek van $p$.",
+    "a": "0,0229",
+    "u": "$\\sqrt{\\frac{0,3 \\cdot 0,7}{400}} = \\sqrt{0,000525} \\approx 0,0229$"
+   },
+   {
+    "q": "Zelfde steekproef ($\\hat{p} = 0,3$, $n = 400$). Geef het 95%-betrouwbaarheidsinterval voor $p$ in drie decimalen.",
+    "h": "De foutmarge is $z$ keer de standaardfout.",
+    "a": "$[0,255;\\ 0,345]$",
+    "u": "foutmarge $= 1,96 \\cdot 0,0229 \\approx 0,0449$\nHet interval is $[0,255;\\ 0,345]$."
+   },
+   {
+    "q": "Zelfde steekproef ($\\hat{p} = 0,3$, $n = 400$). Geef het 99%-betrouwbaarheidsinterval in drie decimalen.",
+    "h": "Welke $z$ hoort bij 99%?",
+    "a": "$[0,241;\\ 0,359]$",
+    "u": "foutmarge $= 2,576 \\cdot 0,0229 \\approx 0,0590$\nHet interval is $[0,241;\\ 0,359]$."
+   },
+   {
+    "q": "Een andere enquête geeft ook $\\hat{p} = 0,3$, maar met $n = 1600$. Geef het 95%-betrouwbaarheidsinterval in drie decimalen en vergelijk de breedte met die bij $n = 400$.",
+    "h": "Hoeveel keer zo groot is $\\sqrt{n}$ geworden?",
+    "a": "$[0,278;\\ 0,322]$, half zo breed",
+    "u": "foutmarge $= 1,96 \\cdot \\sqrt{\\frac{0,3 \\cdot 0,7}{1600}} \\approx 0,0225$\nHet interval is $[0,278;\\ 0,322]$.\n$n$ is 4 keer zo groot, dus $\\sqrt{n}$ is 2 keer zo groot en het interval half zo breed."
+   },
+   {
+    "q": "Van 40 gasten in een restaurant kiezen er 8 een vegetarisch gerecht. Iemand berekent hiermee een betrouwbaarheidsinterval voor $p$ met de formule. Waarom is dat volgens het dictaat niet verantwoord?",
+    "h": "Wat wordt er benaderd, en wanneer mag dat?",
+    "a": "$n = 40$ is te klein. De voorwaarde is $n > 200$.",
+    "u": "De formule gaat ervan uit dat $\\hat{p}$ bij benadering normaal verdeeld is en dat je $p$ mag vervangen door $\\hat{p}$. Het dictaat eist daarvoor $n > 200$. Hier is $n = 40$, dus de foutmarge is niet betrouwbaar."
+   },
+   {
+    "q": "Van 1250 treinreizigers zijn er 775 tevreden over de reis.\na) Geef exact een 98%-betrouwbaarheidsinterval voor de fractie tevreden reizigers in drie decimalen.\nb) Is een 95%-interval bij dezelfde gegevens breder of smaller? Leg uit zonder het te berekenen.",
+    "h": "Kijk bij b) welk deel van de formule verandert.",
+    "a": "a) $[0,588;\\ 0,652]$\nb) smaller",
+    "u": "a) $\\hat{p} = \\frac{775}{1250} = 0,62$ en $z =$ `invNorm(0.99, 0, 1)` $\\approx 2,326$\nfoutmarge $= 2,326 \\cdot \\sqrt{\\frac{0,62 \\cdot 0,38}{1250}} \\approx 0,0319$\nHet interval is $[0,588;\\ 0,652]$.\nb) Bij 95% hoort een kleinere $z$. De rest van de foutmarge blijft gelijk, dus het interval wordt smaller."
+   },
+   {
+    "q": "Een krant schrijft: \"Meer dan 60% van de reizigers is tevreden.\" In een steekproef van 1250 reizigers waren er 775 tevreden, met als 98%-betrouwbaarheidsinterval $[0,588;\\ 0,652]$. Is de kop van de krant hiermee voldoende onderbouwd?",
+    "h": "Welke waarden van $p$ zijn volgens het interval nog aannemelijk?",
+    "a": "Nee, het interval bevat ook waarden onder 0,60.",
+    "u": "In de steekproef was 62% tevreden, dus meer dan 60%. Het interval begint bij 0,588. Een populatiefractie van bijvoorbeeld 0,59 past dus ook bij deze steekproef. Je kunt niet uitsluiten dat het 60% of minder is."
+   },
+   {
+    "q": "Een 95%-betrouwbaarheidsinterval voor een fractie is $[0,44;\\ 0,52]$. Bereken $\\hat{p}$ en schat hoeveel mensen er zijn ondervraagd.",
+    "h": "Lees $\\hat{p}$ en de foutmarge af uit het interval. Los daarna $n$ op.",
+    "a": "$\\hat{p} = 0,48$ en ongeveer 599 mensen",
+    "u": "$\\hat{p} = \\frac{0,44 + 0,52}{2} = 0,48$ en de foutmarge is 0,04.\n$1,96 \\cdot \\sqrt{\\frac{0,48 \\cdot 0,52}{n}} = 0,04$\n$n = \\frac{1,96^2 \\cdot 0,2496}{0,04^2} \\approx 599,3$, dus ongeveer 599 mensen. Omdat de grenzen zijn afgerond, is dit een schatting."
+   },
+   {
+    "q": "In een peiling onder 1000 kiezers is 52% voor een plan.\na) Laat met een 95%-betrouwbaarheidsinterval zien dat je niet kunt zeggen dat een meerderheid voor is.\nb) Stel dat $\\hat{p}$ steeds 0,52 blijft. Hoe groot moet de peiling minstens zijn om dat wel te kunnen zeggen?",
+    "h": "Bij b) moet de ondergrens van het interval boven 0,50 liggen.",
+    "a": "a) Het interval $[0,489;\\ 0,551]$ bevat waarden onder 0,50.\nb) minstens 2398 kiezers",
+    "u": "a) foutmarge $= 1,96 \\cdot \\sqrt{\\frac{0,52 \\cdot 0,48}{1000}} \\approx 0,0310$\nDe ondergrens 0,489 ligt onder 0,50, dus een minderheid is ook nog mogelijk.\nb) De foutmarge moet kleiner zijn dan 0,02:\n$n > \\frac{1,96^2 \\cdot 0,52 \\cdot 0,48}{0,02^2} \\approx 2397,2$, dus minstens 2398 kiezers."
+   }
+  ],
+  "sam": "$$\\left[\\hat{p} - z\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}};\\ \\hat{p} + z\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}\\right] \\qquad \\hat{p} = \\frac{X}{n}$$\n- Gebruik dit bij een fractie, proportie of percentage, met $n > 200$.\n- Altijd met $z$, nooit met $t$."
+ },
+ {
+  "id": "omvang",
+  "t": "De steekproefomvang berekenen",
+  "blok": "H6 Schatten",
+  "kern": "Hoeveel metingen heb je nodig?",
+  "ref": "H6 opgave 26, 27c, 33, 34b, 35, 36 en 40c",
+  "uitleg": "Voordat je gaat meten, wil je weten hoe groot je steekproef moet zijn. Je kiest een betrouwbaarheid en een maximale foutmarge $a$. Die $a$ is de halve breedte van het interval.\nUit $z \\cdot \\frac{\\sigma}{\\sqrt{n}} \\le a$ volgt voor een gemiddelde:\n$$n \\ge \\frac{z^2 \\cdot \\sigma^2}{a^2}$$\nEn voor een fractie:\n$$n \\ge \\frac{z^2 \\cdot \\hat{p}(1 - \\hat{p})}{a^2}$$\nDie $\\hat{p}$ haal je uit eerder onderzoek. Heb je geen schatting, neem dan $\\hat{p} = 0,5$. Dan is $\\hat{p}(1 - \\hat{p})$ het grootst, namelijk 0,25, en zit je altijd veilig.\nRond de uitkomst altijd naar boven af.",
+  "v": "Je wilt een fractie schatten met een 99%-betrouwbaarheidsinterval van hoogstens 2% breed. Over $p$ is niets bekend. Hoe groot moet de steekproef zijn?",
+  "u": "De breedte is hoogstens 0,02, dus $a = 0,01$. Neem $\\hat{p}(1 - \\hat{p}) = 0,25$ en $z = 2,576$.\n$n \\ge \\frac{2,576^2 \\cdot 0,25}{0,01^2} \\approx 16589,4$, dus minstens 16590 mensen.",
+  "fig": "omvang",
+  "op": [
+   {
+    "q": "Een betrouwbaarheidsinterval mag hoogstens 4 cm breed zijn. Hoe groot is de maximale foutmarge $a$?",
+    "h": "Het interval ligt aan twee kanten van $\\bar{x}$.",
+    "a": "$a = 2$ cm",
+    "u": "De foutmarge is de halve breedte: $a = \\frac{4}{2} = 2$ cm."
+   },
+   {
+    "q": "$\\sigma = 10$. Je wilt een 95%-betrouwbaarheidsinterval met foutmarge $a = 2$. Hoe groot moet $n$ minstens zijn?",
+    "h": "Vul de formule voor een gemiddelde in en rond naar boven af.",
+    "a": "97",
+    "u": "$n \\ge \\frac{1,96^2 \\cdot 10^2}{2^2} = 96,04$\nMet 96 metingen is de foutmarge net te groot, dus $n = 97$."
+   },
+   {
+    "q": "Weer $\\sigma = 10$ en 95%, maar nu met foutmarge $a = 1$. Hoe groot moet $n$ minstens zijn? Vergelijk met opdracht 2.",
+    "h": "In de formule staat $a^2$.",
+    "a": "385, ongeveer 4 keer zoveel",
+    "u": "$n \\ge \\frac{1,96^2 \\cdot 10^2}{1^2} = 384,16$, dus $n = 385$.\nTwee keer zo nauwkeurig kost vier keer zoveel metingen."
+   },
+   {
+    "q": "Weer $\\sigma = 10$ en $a = 2$, maar nu met 99% betrouwbaarheid. Hoe groot moet $n$ minstens zijn?",
+    "h": "Alleen $z$ verandert vergeleken met opdracht 2.",
+    "a": "166",
+    "u": "$n \\ge \\frac{2,576^2 \\cdot 10^2}{2^2} \\approx 165,89$, dus $n = 166$."
+   },
+   {
+    "q": "Uit eerder onderzoek is bekend dat ongeveer 30% van de leerlingen een bijbaan heeft. Je wilt die fractie opnieuw schatten met een 95%-betrouwbaarheidsinterval en foutmarge $a = 0,04$. Hoe groot moet $n$ minstens zijn?",
+    "h": "Gebruik de formule voor een fractie met $\\hat{p} = 0,3$.",
+    "a": "505",
+    "u": "$n \\ge \\frac{1,96^2 \\cdot 0,3 \\cdot 0,7}{0,04^2} \\approx 504,21$, dus $n = 505$."
+   },
+   {
+    "q": "Zelfde vraag (95%, $a = 0,04$), maar er is geen eerder onderzoek. Hoe groot moet $n$ minstens zijn?",
+    "h": "Welke $\\hat{p}$ geeft de grootste steekproef?",
+    "a": "601",
+    "u": "Neem $\\hat{p} = 0,5$, want dan is $\\hat{p}(1 - \\hat{p}) = 0,25$ maximaal.\n$n \\ge \\frac{1,96^2 \\cdot 0,25}{0,04^2} \\approx 600,25$, dus $n = 601$."
+   },
+   {
+    "q": "Uit een steekproef blijkt dat 775 van de 1250 treinreizigers tevreden zijn. Bereken de steekproefomvang waarbij het 98%-betrouwbaarheidsinterval voor deze fractie hoogstens 0,04 breed is.",
+    "h": "Pas op: 0,04 is hier de hele breedte.",
+    "a": "3187",
+    "u": "$\\hat{p} = 0,62$, $z = 2,326$ en $a = \\frac{0,04}{2} = 0,02$\n$n \\ge \\frac{2,326^2 \\cdot 0,62 \\cdot 0,38}{0,02^2} \\approx 3186,7$, dus $n = 3187$."
+   },
+   {
+    "q": "De bezorgtijd van een maaltijd is normaal verdeeld met $\\sigma = 6$ minuten. Hoeveel bezorgingen moet je minstens meten voor een 90%-betrouwbaarheidsinterval van hoogstens 1,5 minuut breed?",
+    "h": "Bepaal eerst $a$ en daarna de juiste $z$.",
+    "a": "174",
+    "u": "$a = \\frac{1,5}{2} = 0,75$ en $z = 1,645$\n$n \\ge \\frac{1,645^2 \\cdot 6^2}{0,75^2} \\approx 173,19$, dus $n = 174$."
+   },
+   {
+    "q": "Met één enquête wil je twee dingen schatten, allebei met 95% betrouwbaarheid:\n- de gemiddelde leeftijd ($\\sigma = 14$ jaar), met een interval van hoogstens 3 jaar breed;\n- de fractie vrouwen, met een interval van hoogstens 0,08 breed. Daarover is niets bekend.\nHoeveel mensen moet je minstens ondervragen?",
+    "h": "Reken beide eisen apart uit. Aan welke moet je voldoen?",
+    "a": "601",
+    "u": "Leeftijd: $a = 1,5$, dus $n \\ge \\frac{1,96^2 \\cdot 14^2}{1,5^2} \\approx 334,6$, dus 335 mensen.\nFractie: $a = 0,04$ en $\\hat{p} = 0,5$, dus $n \\ge \\frac{1,96^2 \\cdot 0,25}{0,04^2} \\approx 600,2$, dus 601 mensen.\nJe moet aan beide eisen voldoen, dus neem de grootste: 601."
+   },
+   {
+    "q": "Je wilt een onbekende fractie schatten met 95% betrouwbaarheid. Ervaring leert dat 35% van de mensen niet op een enquête reageert.\na) Hoeveel enquêtes moet je minstens versturen voor een verwachte respons waarmee de foutmarge hoogstens 0,04 is?\nb) Je hebt geld voor 1000 enquêtes. Hoe breed wordt het interval dan hoogstens? Rond af op drie decimalen.",
+    "h": "Reken eerst met het aantal mensen dat wel antwoord geeft.",
+    "a": "a) 925 enquêtes\nb) 0,077",
+    "u": "a) Er zijn 601 antwoorden nodig (zie opdracht 6). Van de verstuurde enquêtes komt naar verwachting 65% terug.\n$\\frac{601}{0,65} \\approx 924,6$, dus minstens 925 enquêtes.\nb) Je verwacht $0,65 \\cdot 1000 = 650$ antwoorden.\n$a = 1,96 \\cdot \\sqrt{\\frac{0,25}{650}} \\approx 0,0384$, dus de breedte is hoogstens $2a \\approx 0,077$.\nEr blijft nog wel een probleem: mensen die niet reageren kunnen anders denken dan mensen die dat wel doen. Een grotere steekproef lost dat niet op."
+   }
+  ],
+  "sam": "$$\\text{gemiddelde: } n \\ge \\frac{z^2 \\sigma^2}{a^2} \\qquad \\text{fractie: } n \\ge \\frac{z^2\\, \\hat{p}(1 - \\hat{p})}{a^2}$$\n- $a$ is de halve breedte van het interval.\n- Geen idee van $p$? Neem $\\hat{p} = 0,5$.\n- Rond altijd naar boven af. Een twee keer zo kleine foutmarge kost vier keer zoveel metingen."
+ },
+ {
+  "id": "fouten",
+  "t": "Hypothesen en twee soorten fouten",
+  "blok": "H7 Toetsen",
+  "kern": "Wie krijgt er gelijk?",
+  "ref": "H7 opgave 1 t/m 9, tentamen 2017 opgave 2",
+  "uitleg": "Bij een hypothesetoets staan twee beweringen tegenover elkaar. De nulhypothese $H_0$ is meestal de bestaande bewering. De alternatieve hypothese $H_1$ is wat iemand daartegenover stelt. Op grond van een steekproef beslis je wie gelijk krijgt. Je zegt bewust niet \"wie gelijk heeft\", want je kunt je vergissen.\nJe spreekt vooraf een beslissingsvoorschrift af, bijvoorbeeld: verwerp $H_0$ als $X \\ge g$. Daarbij kunnen twee dingen misgaan:\n- fout van de eerste soort: $H_0$ is waar, maar je verwerpt hem. De kans is $\\alpha = P(H_1 \\text{ krijgt gelijk} \\mid H_0 \\text{ is waar})$.\n- fout van de tweede soort: $H_1$ is waar, maar je houdt $H_0$ aan. De kans is $\\beta = P(H_0 \\text{ krijgt gelijk} \\mid H_1 \\text{ is waar})$.\nDe kans op een onjuiste beslissing is in het dictaat $\\alpha + \\beta$. Maak je de ene fout kleiner, dan wordt de andere groter. De beste grens $g$ is die waarbij $\\alpha + \\beta$ zo klein mogelijk is. Die zoek je met een tabel op de GR.",
+  "v": "$H_0: p = 0,6$ en $H_1: p = 0,3$, met $n = 20$. Voorschrift: verwerp $H_0$ als $X \\le 10$. Bereken de kans op een onjuiste beslissing.",
+  "u": "$\\alpha = P(X \\le 10 \\mid p = 0,6) =$ `binomcdf(20, 0.6, 10)` $\\approx 0,2447$\n$\\beta = P(X \\ge 11 \\mid p = 0,3) =$ `1 - binomcdf(20, 0.3, 10)` $\\approx 0,0171$\nSamen: $\\alpha + \\beta \\approx 0,2618$",
+  "fig": "tweebin",
+  "op": [
+   {
+    "q": "Volgens een krant eet 30% van de studenten minstens drie dagen per week vegetarisch. Een onderzoeker denkt dat het er meer zijn. Formuleer $H_0$ en $H_1$.",
+    "h": "Welke bewering bestond al? Welk teken past bij \"meer\"?",
+    "a": "$H_0: p = 0,3$ en $H_1: p > 0,3$",
+    "u": "De krant is de bestaande bewering: $H_0: p = 0,3$.\nDe onderzoeker denkt dat de fractie groter is: $H_1: p > 0,3$.\nHierbij is $p$ de fractie studenten die minstens drie dagen per week vegetarisch eet."
+   },
+   {
+    "q": "Een rookmelder \"toetst\" $H_0$: er is geen brand, tegen $H_1$: er is brand. Beschrijf in gewone woorden de fout van de eerste soort en de fout van de tweede soort.",
+    "h": "Bij de eerste soort is $H_0$ waar en gaat het toch mis.",
+    "a": "Eerste soort: het alarm gaat af terwijl er geen brand is.\nTweede soort: er is brand, maar het alarm blijft stil.",
+    "u": "Eerste soort: $H_0$ is waar (geen brand), maar wordt verworpen (alarm). Dat is vals alarm.\nTweede soort: $H_1$ is waar (brand), maar $H_0$ wordt aangehouden (geen alarm)."
+   },
+   {
+    "q": "$H_0: p = 0,2$ en $H_1: p = 0,5$, met $n = 20$. $X$ is het aantal successen.\na) Welk aantal verwacht je onder $H_0$ en welk aantal onder $H_1$?\nb) Verwerp je $H_0$ bij grote of bij kleine waarden van $X$?",
+    "h": "De verwachtingswaarde is $np$.",
+    "a": "a) 4 en 10\nb) bij grote waarden",
+    "u": "a) Onder $H_0$: $20 \\cdot 0,2 = 4$. Onder $H_1$: $20 \\cdot 0,5 = 10$.\nb) Grote waarden passen beter bij $H_1$. Het voorschrift wordt dus: verwerp $H_0$ als $X \\ge g$."
+   },
+   {
+    "q": "$H_0: p = 0,2$ en $H_1: p = 0,5$, met $n = 20$. Voorschrift: verwerp $H_0$ als $X \\ge 8$. Bereken de kans op een fout van de eerste soort.",
+    "h": "$H_0$ is waar, dus reken met $p = 0,2$. Wanneer verwerp je?",
+    "a": "$\\alpha \\approx 0,0321$",
+    "u": "$\\alpha = P(X \\ge 8 \\mid p = 0,2) = 1 - P(X \\le 7)$\n$=$ `1 - binomcdf(20, 0.2, 7)` $\\approx 0,0321$"
+   },
+   {
+    "q": "Zelfde toets, met voorschrift: verwerp $H_0$ als $X \\ge 8$. Bereken de kans op een fout van de tweede soort.",
+    "h": "Nu is $H_1$ waar, dus reken met $p = 0,5$. Wanneer krijgt $H_0$ toch gelijk?",
+    "a": "$\\beta \\approx 0,1316$",
+    "u": "$\\beta = P(X \\le 7 \\mid p = 0,5) =$ `binomcdf(20, 0.5, 7)` $\\approx 0,1316$"
+   },
+   {
+    "q": "Zelfde toets ($H_0: p = 0,2$, $H_1: p = 0,5$, $n = 20$). Vergelijk de kans op een onjuiste beslissing bij $X \\ge 8$ en bij $X \\ge 7$. Welk voorschrift is beter?",
+    "h": "Tel in beide gevallen $\\alpha$ en $\\beta$ op.",
+    "a": "0,1637 bij $X \\ge 8$ en 0,1444 bij $X \\ge 7$. Het voorschrift $X \\ge 7$ is beter.",
+    "u": "Bij $X \\ge 8$: $0,0321 + 0,1316 \\approx 0,1637$\nBij $X \\ge 7$: $\\alpha =$ `1 - binomcdf(20, 0.2, 6)` $\\approx 0,0867$ en $\\beta =$ `binomcdf(20, 0.5, 6)` $\\approx 0,0577$, samen 0,1444.\nDe som is bij $X \\ge 7$ kleiner, dus dat voorschrift is beter. Wel is $\\alpha$ groter geworden en $\\beta$ kleiner."
+   },
+   {
+    "q": "$H_0: p = 0,6$ en $H_1: p = 0,35$, met $n = 40$.\na) Geef de vorm van het beslissingsvoorschrift.\nb) Voor welke $g$ is de kans op een onjuiste beslissing zo klein mogelijk? Hoe groot is die kans?",
+    "h": "Onder welke hypothese verwacht je de kleinste aantallen? Maak daarna één formule voor $\\alpha + \\beta$ met X als grens en bekijk de tabel.",
+    "a": "a) Verwerp $H_0$ als $X \\le g$.\nb) $g = 18$, met kans 0,1091",
+    "u": "a) Onder $H_0$ verwacht je $40 \\cdot 0,6 = 24$ en onder $H_1$ $40 \\cdot 0,35 = 14$. Kleine waarden passen bij $H_1$, dus verwerp $H_0$ als $X \\le g$.\nb) Voer in: `Y1 = binomcdf(40, 0.6, X) + 1 - binomcdf(40, 0.35, X)`\nDe tabel geeft 0,1428 bij $g = 17$, 0,1091 bij $g = 18$ en 0,1106 bij $g = 19$.\nDe kleinste kans hoort bij $g = 18$: verwerp $H_0$ als $X \\le 18$."
+   },
+   {
+    "q": "Volgens het CBS leest 25% van de jongeren elke week een boek. Een onderzoeker denkt dat het 20% is. Er komt een steekproef van 1000 jongeren.\na) Bij welk beslissingsvoorschrift is de kans op een onjuiste beslissing zo klein mogelijk?\nb) In de steekproef lezen 221 jongeren elke week een boek. Wie krijgt er gelijk?",
+    "h": "De beste grens ligt ongeveer tussen de twee verwachtingswaarden. Zoek daar in de tabel.",
+    "a": "a) Verwerp $H_0$ als $X \\le 224$.\nb) de onderzoeker",
+    "u": "$H_0: p = 0,25$ (CBS) en $H_1: p = 0,20$ (onderzoeker). $X$ = aantal jongeren dat elke week een boek leest.\nOnder $H_0$ verwacht je er 250 en onder $H_1$ 200. Het voorschrift is dus: verwerp $H_0$ als $X \\le g$.\na) `Y1 = binomcdf(1000, 0.25, X) + 1 - binomcdf(1000, 0.20, X)`\nDe tabel rond 225 geeft de kleinste waarde bij $g = 224$, namelijk 0,0578.\nb) $221 \\le 224$, dus $H_0$ wordt verworpen. De onderzoeker krijgt gelijk."
+   },
+   {
+    "q": "Een snoepfabriek beweert dat 40% van de snoepjes in een zak rood is. Een klant telt er weinig en denkt dat het 25% is. In een zak zitten 60 snoepjes.\na) De klant stelt voor: verwerp $H_0$ als het aantal rode snoepjes hoogstens 21 is. Bereken $\\alpha$ en $\\beta$.\nb) Voor wie is dit voorschrift gunstig, voor de fabriek of voor de klant?",
+    "h": "Vergelijk bij b) de twee kansen. Wie loopt het meeste risico op een onterechte uitslag?",
+    "a": "a) $\\alpha \\approx 0,2568$ en $\\beta \\approx 0,0298$\nb) voor de klant",
+    "u": "$H_0: p = 0,4$ (fabriek) en $H_1: p = 0,25$ (klant). $X$ = aantal rode snoepjes.\na) $\\alpha = P(X \\le 21 \\mid p = 0,4) =$ `binomcdf(60, 0.4, 21)` $\\approx 0,2568$\n$\\beta = P(X \\ge 22 \\mid p = 0,25) =$ `1 - binomcdf(60, 0.25, 21)` $\\approx 0,0298$\nb) Als de fabriek gelijk heeft, krijgt de klant toch met kans 0,26 gelijk. Andersom is dat maar 0,03. Het voorschrift is dus gunstig voor de klant."
+   },
+   {
+    "q": "$H_0: p = 0,2$ en $H_1: p = 0,5$. Je mag $n$ zelf kiezen. Bij elke $n$ neem je de beste grens $g$. Wat is de kleinste $n$ waarbij de kans op een onjuiste beslissing hoogstens 0,05 is, en welke $g$ hoort daarbij?",
+    "h": "Kies een $n$, zoek in de tabel de kleinste $\\alpha + \\beta$ en maak $n$ groter of kleiner. Begin bijvoorbeeld bij $n = 40$.",
+    "a": "$n = 37$ met $g = 13$",
+    "u": "Verwerp $H_0$ als $X \\ge g$. De kans op een onjuiste beslissing is dan\n`1 - binomcdf(n, 0.2, X-1) + binomcdf(n, 0.5, X-1)`\nBij $n = 40$ is de kleinste waarde 0,0386. Dat is al onder 0,05, dus $n$ mag waarschijnlijk kleiner.\nBij $n = 36$ is de kleinste waarde 0,0508 en dat is net te groot. Bij $n = 37$ en $g = 13$ is het 0,0466.\nAlleen met een grotere steekproef worden beide fouten tegelijk kleiner."
+   }
+  ],
+  "sam": "- Eerste soort: $H_0$ is waar, maar wordt verworpen. Kans $\\alpha$.\n- Tweede soort: $H_1$ is waar, maar $H_0$ blijft staan. Kans $\\beta$.\n- Onjuiste beslissing: $\\alpha + \\beta$. Zoek met een tabel de $g$ waarbij die som het kleinst is.\n- Let op: reken $\\alpha$ uit met de $p$ van $H_0$ en $\\beta$ met de $p$ van $H_1$."
+ },
+ {
+  "id": "eenzijdig",
+  "t": "Eenzijdig toetsen",
+  "blok": "H7 Toetsen",
+  "kern": "Een fractie toetsen aan één kant",
+  "ref": "H7 opgave 11 t/m 17",
+  "uitleg": "Vaak weet je bij $H_1$ geen precieze waarde, alleen een richting: $p < p_0$ of $p > p_0$. Je kiest dan een significantieniveau $\\alpha$, meestal 1%, 5% of 10%. Dat is de kans die je accepteert op het onterecht verwerpen van $H_0$.\nHet stappenplan:\n- Stap 1: formuleer $H_0$ en $H_1$ en zeg wat $X$ telt.\n- Stap 2: geef het beslissingsvoorschrift. Linkszijdig ($H_1: p < p_0$): verwerp $H_0$ als $X \\le g$. Rechtszijdig ($H_1: p > p_0$): verwerp $H_0$ als $X \\ge g$.\n- Stap 3: bepaal het kritieke gebied. Dat zijn de uitkomsten waarbij je $H_0$ verwerpt. Zoek de $g$ waarvoor de kans net niet groter is dan $\\alpha$.\n- Stap 4: vergelijk met de steekproef en trek je conclusie.\nJe kunt stap 3 ook doen met de overschrijdingskans. Dat is de kans op de gevonden uitkomst of een nog extremere, als $H_0$ waar is. Is die kans kleiner dan $\\alpha$, dan verwerp je $H_0$.",
+  "v": "Volgens de regionale pers rijdt 25% van de dieselrijders op P-power. Een pomphouder denkt dat het minder is. Van 200 auto's tanken er 37 P-power. Toets met $\\alpha = 0,10$ via het kritieke gebied.",
+  "u": "Stap 1: $H_0: p = 0,25$ en $H_1: p < 0,25$. $X$ = aantal auto's met P-power. Onder $H_0$ is $X \\sim \\Bin(200;\\ 0,25)$.\nStap 2: verwerp $H_0$ als $X \\le g$.\nStap 3: $P(X \\le g) \\le 0,10$. De tabel van `binomcdf(200, 0.25, X)` geeft 0,0804 bij 41 en 0,1089 bij 42. Het kritieke gebied is $X \\le 41$.\nStap 4: $37 \\le 41$, dus $H_0$ wordt verworpen. De pomphouder krijgt gelijk.",
+  "fig": "linkszijdig",
+  "op": [
+   {
+    "q": "Je toetst $H_0: p = 0,4$ tegen $H_1: p < 0,4$. Is de toets linkszijdig of rechtszijdig? Geef de vorm van het beslissingsvoorschrift.",
+    "h": "Bij welke uitkomsten ga je aan $H_0$ twijfelen: bij weinig of bij veel successen?",
+    "a": "linkszijdig: verwerp $H_0$ als $X \\le g$",
+    "u": "$H_1$ zegt dat $p$ kleiner is. Kleine waarden van $X$ passen daarbij, dus verwerp je $H_0$ als $X \\le g$."
+   },
+   {
+    "q": "$H_0: p = 0,4$ tegen $H_1: p < 0,4$, met $n = 50$ en $\\alpha = 0,05$. Bepaal het kritieke gebied.",
+    "h": "Zoek in de tabel van `binomcdf(50, 0.4, X)` de laatste waarde die niet groter is dan 0,05.",
+    "a": "$X \\le 13$",
+    "u": "Onder $H_0$ is $X \\sim \\Bin(50;\\ 0,4)$ met $\\E(X) = 20$. Er moet gelden $P(X \\le g) \\le 0,05$.\n`binomcdf(50, 0.4, X)` geeft 0,0280 bij 13 en 0,0540 bij 14.\nHet kritieke gebied is $X \\le 13$."
+   },
+   {
+    "q": "Zelfde toets, met kritiek gebied $X \\le 13$. In de steekproef is $X = 15$. Wat is de conclusie?",
+    "h": "Ligt 15 in het kritieke gebied?",
+    "a": "$H_0$ wordt niet verworpen.",
+    "u": "$15 > 13$, dus 15 ligt niet in het kritieke gebied. $H_0$ wordt niet verworpen.\nDat bewijst niet dat $p = 0,4$. Er is alleen te weinig reden om eraan te twijfelen."
+   },
+   {
+    "q": "Nu $H_0: p = 0,4$ tegen $H_1: p > 0,4$, met $n = 50$ en $\\alpha = 0,05$. Bepaal het kritieke gebied.",
+    "h": "Nu ligt het gebied rechts. Schrijf $P(X \\ge g)$ om naar een binomcdf.",
+    "a": "$X \\ge 27$",
+    "u": "Er moet gelden $P(X \\ge g) = 1 - P(X \\le g - 1) \\le 0,05$.\n`1 - binomcdf(50, 0.4, X-1)` geeft 0,0573 bij 26 en 0,0314 bij 27.\nHet kritieke gebied is $X \\ge 27$."
+   },
+   {
+    "q": "$H_0: p = 0,4$ tegen $H_1: p > 0,4$, met $n = 50$. In de steekproef is $X = 28$. Bereken de overschrijdingskans en trek een conclusie bij $\\alpha = 0,05$.",
+    "h": "Bereken de kans op 28 of nog meer.",
+    "a": "0,0160, dus $H_0$ wordt verworpen",
+    "u": "$P(X \\ge 28) = 1 - P(X \\le 27) =$ `1 - binomcdf(50, 0.4, 27)` $\\approx 0,0160$\n$0,0160 < 0,05$, dus $H_0$ wordt verworpen."
+   },
+   {
+    "q": "Zelfde steekproef als in opdracht 5, met overschrijdingskans 0,0160. Wat is de conclusie bij $\\alpha = 0,01$?",
+    "h": "De overschrijdingskans verandert niet, alleen de grens waarmee je vergelijkt.",
+    "a": "$H_0$ wordt niet verworpen.",
+    "u": "$0,0160 > 0,01$, dus $H_0$ wordt niet verworpen. Bij een kleinere $\\alpha$ heb je sterker bewijs nodig."
+   },
+   {
+    "q": "Een bezorgdienst beweert dat minstens 90% van de pakjes op tijd komt. Een webwinkel denkt dat het minder is. Van 200 pakjes zijn er 171 op tijd. Toets met $\\alpha = 0,05$ met de overschrijdingskans.",
+    "h": "Stap 1 en 2 schrijf je ook op als je met de overschrijdingskans werkt.",
+    "a": "overschrijdingskans 0,0271, dus $H_0$ wordt verworpen: de webwinkel krijgt gelijk",
+    "u": "Stap 1: $H_0: p \\ge 0,9$ en $H_1: p < 0,9$. $X$ = aantal pakjes op tijd. Bij $p = 0,9$ is $X \\sim \\Bin(200;\\ 0,9)$ en $\\E(X) = 180$.\nStap 2: verwerp $H_0$ als $X \\le g$.\nStap 3: $P(X \\le 171) =$ `binomcdf(200, 0.9, 171)` $\\approx 0,0271$\nStap 4: $0,0271 < 0,05$, dus $H_0$ wordt verworpen. De webwinkel krijgt gelijk."
+   },
+   {
+    "q": "In een gemeente scheidde 22% van de huishoudens het afval volledig. Na een campagne doen 104 van de 400 ondervraagde huishoudens dat. Toets met $\\alpha = 0,05$ via het kritieke gebied of de campagne heeft geholpen.",
+    "h": "\"Geholpen\" betekent dat de fractie groter is geworden.",
+    "a": "kritiek gebied $X \\ge 103$, dus $H_0$ wordt verworpen: de campagne heeft significant geholpen",
+    "u": "Stap 1: $H_0: p = 0,22$ en $H_1: p > 0,22$. $X$ = aantal huishoudens dat alles scheidt. Onder $H_0$ is $X \\sim \\Bin(400;\\ 0,22)$ en $\\E(X) = 88$.\nStap 2: verwerp $H_0$ als $X \\ge g$.\nStap 3: `1 - binomcdf(400, 0.22, X-1)` geeft 0,0534 bij 102 en 0,0419 bij 103. Kritiek gebied: $X \\ge 103$.\nStap 4: $104 \\ge 103$, dus $H_0$ wordt verworpen. De campagne heeft significant geholpen."
+   },
+   {
+    "q": "Volgens een landelijk onderzoek heeft 35% van de jongeren een krantenapp. Een redacteur denkt dat het in de eigen regio minder is. Van 600 jongeren in de regio hebben er 180 zo'n app.\na) Toets met $\\alpha = 0,01$ aan de hand van het kritieke gebied.\nb) Omschrijf in eigen woorden wat het kritieke gebied is.",
+    "h": "Onder $H_0$ verwacht je er 210. Begin met de tabel een stuk daaronder.",
+    "a": "a) kritiek gebied $X \\le 182$, dus $H_0$ wordt verworpen: de redacteur krijgt gelijk\nb) alle uitkomsten waarbij je $H_0$ verwerpt",
+    "u": "a) Stap 1: $H_0: p = 0,35$ en $H_1: p < 0,35$. $X$ = aantal jongeren met een krantenapp. Onder $H_0$ is $X \\sim \\Bin(600;\\ 0,35)$.\nStap 2: verwerp $H_0$ als $X \\le g$.\nStap 3: `binomcdf(600, 0.35, X)` geeft 0,0088 bij 182 en 0,0111 bij 183. Kritiek gebied: $X \\le 182$.\nStap 4: $180 \\le 182$, dus $H_0$ wordt verworpen. De redacteur krijgt gelijk.\nb) Het zijn alle uitkomsten die onder $H_0$ zo onwaarschijnlijk zijn dat je $H_0$ verwerpt. De kans om daar toch in terecht te komen als $H_0$ waar is, is hoogstens $\\alpha$."
+   },
+   {
+    "q": "Neem de toets uit opdracht 8: $H_0: p = 0,22$ tegen $H_1: p > 0,22$, met $n = 400$ en kritiek gebied $X \\ge 103$. Stel dat in werkelijkheid $p = 0,28$ is.\na) Bereken de kans dat de toets dat niet opmerkt.\nb) Hoe heet die fout?",
+    "h": "Reken nu met $p = 0,28$. Bij welke uitkomsten blijft $H_0$ staan?",
+    "a": "a) 0,1448\nb) een fout van de tweede soort",
+    "u": "a) $H_0$ blijft staan als $X \\le 102$.\n$P(X \\le 102 \\mid p = 0,28) =$ `binomcdf(400, 0.28, 102)` $\\approx 0,1448$\nb) $H_1$ is waar, maar $H_0$ krijgt gelijk. Dat is een fout van de tweede soort.\nDe toets mist zo'n verschil dus in ongeveer 14% van de gevallen. Niet verwerpen is daarom geen bewijs dat $H_0$ klopt."
+   }
+  ],
+  "sam": "- Stap 1: $H_0$, $H_1$ en de betekenis van $X$. Stap 2: beslissingsvoorschrift. Stap 3: kritiek gebied of overschrijdingskans. Stap 4: conclusie.\n- $H_1: p < p_0$: verwerp als $X \\le g$, met `binomcdf(n, p0, g)` $\\le \\alpha$.\n- $H_1: p > p_0$: verwerp als $X \\ge g$, met `1 - binomcdf(n, p0, g-1)` $\\le \\alpha$.\n- Overschrijdingskans kleiner dan $\\alpha$: verwerp $H_0$."
+ },
+ {
+  "id": "tweezijdig",
+  "t": "Tweezijdig toetsen",
+  "blok": "H7 Toetsen",
+  "kern": "Een afwijking naar beide kanten",
+  "ref": "H7 opgave 18, 20 en 21",
+  "uitleg": "Soms beweert iemand alleen dat $p$ niet klopt, zonder te zeggen of hij groter of kleiner is. Dan is $H_1: p \\neq p_0$. Je verwerpt $H_0$ bij veel te kleine én bij veel te grote uitkomsten.\nHet significantieniveau verdeel je over beide kanten. Bij $\\alpha = 0,05$ krijgt elke kant hoogstens 0,025:\n$$P(X \\le g_1) \\le \\tfrac{1}{2}\\alpha \\quad \\text{en} \\quad P(X \\ge g_2) \\le \\tfrac{1}{2}\\alpha$$\nMet de overschrijdingskans kijk je eerst aan welke kant van $np_0$ de uitkomst ligt. Je berekent alleen aan die kant de kans en vergelijkt die met $\\frac{1}{2}\\alpha$.",
+  "v": "Karel gooit 100 keer met een munt. Bij welke aantallen keer kop concludeer je met $\\alpha = 0,05$ dat de munt niet zuiver is?",
+  "u": "$H_0: p = 0,5$ en $H_1: p \\neq 0,5$. $K$ = aantal keer kop, onder $H_0$ is $K \\sim \\Bin(100;\\ 0,5)$.\nLinks: `binomcdf(100, 0.5, X)` $\\le 0,025$ geeft $g_1 = 39$.\nRechts: `1 - binomcdf(100, 0.5, X-1)` $\\le 0,025$ geeft $g_2 = 61$.\nBij $K \\le 39$ of $K \\ge 61$ verwerp je $H_0$ en noem je de munt niet zuiver.",
+  "fig": "tweezijdig",
+  "op": [
+   {
+    "q": "Iemand twijfelt of een munt eerlijk is, maar weet niet welke kant vaker valt. Formuleer $H_0$ en $H_1$.",
+    "h": "Welk teken gebruik je als je geen richting noemt?",
+    "a": "$H_0: p = 0,5$ en $H_1: p \\neq 0,5$",
+    "u": "$p$ is de kans op kop. Eerlijk betekent $p = 0,5$, dus dat is $H_0$. Er is geen richting genoemd, dus $H_1: p \\neq 0,5$."
+   },
+   {
+    "q": "Je toetst tweezijdig met $\\alpha = 0,05$. Hoe groot mag de kans aan de linkerkant hoogstens zijn?",
+    "h": "Het significantieniveau wordt eerlijk verdeeld.",
+    "a": "0,025",
+    "u": "Elke kant krijgt de helft: $\\frac{0,05}{2} = 0,025$."
+   },
+   {
+    "q": "Je gooit 50 keer met de munt en toetst $H_0: p = 0,5$ tegen $H_1: p \\neq 0,5$ met $\\alpha = 0,05$. Bepaal het kritieke gebied.",
+    "h": "Zoek eerst $g_1$. Omdat $p = 0,5$ is de verdeling symmetrisch, dus $g_2$ volgt daaruit.",
+    "a": "$X \\le 17$ of $X \\ge 33$",
+    "u": "Links: `binomcdf(50, 0.5, X)` geeft 0,0164 bij 17 en 0,0325 bij 18. Dus $g_1 = 17$.\nRechts, door de symmetrie rond 25: $g_2 = 50 - 17 = 33$."
+   },
+   {
+    "q": "Bij deze toets ($n = 50$, $\\alpha = 0,05$) valt er 32 keer kop. Wat is de conclusie?",
+    "h": "Vergelijk met het kritieke gebied uit opdracht 3.",
+    "a": "$H_0$ wordt niet verworpen.",
+    "u": "32 is kleiner dan 33 en groter dan 17, dus het ligt niet in het kritieke gebied. Er is niet genoeg reden om de munt oneerlijk te noemen."
+   },
+   {
+    "q": "Zelfde munt met 32 keer kop, maar nu met $\\alpha = 0,10$. Bepaal het kritieke gebied en trek een conclusie.",
+    "h": "Elke kant krijgt nu 0,05.",
+    "a": "$X \\le 18$ of $X \\ge 32$, dus $H_0$ wordt verworpen",
+    "u": "`binomcdf(50, 0.5, X)` geeft 0,0325 bij 18 en 0,0595 bij 19, dus $g_1 = 18$ en $g_2 = 32$.\n32 ligt in het kritieke gebied, dus $H_0$ wordt verworpen."
+   },
+   {
+    "q": "Je toetst $H_0: p = 0,3$ tegen $H_1: p \\neq 0,3$, met $n = 80$ en $\\alpha = 0,05$. Bepaal het kritieke gebied.",
+    "h": "De verdeling is nu niet symmetrisch. Bereken beide grenzen apart.",
+    "a": "$X \\le 15$ of $X \\ge 33$",
+    "u": "Onder $H_0$ is $X \\sim \\Bin(80;\\ 0,3)$ met $\\E(X) = 24$.\nLinks: `binomcdf(80, 0.3, X)` geeft 0,0161 bij 15 en 0,0302 bij 16, dus $g_1 = 15$.\nRechts: `1 - binomcdf(80, 0.3, X-1)` geeft 0,0360 bij 32 en 0,0211 bij 33, dus $g_2 = 33$."
+   },
+   {
+    "q": "Je gooit 300 keer met een dobbelsteen en krijgt 65 zessen. Toets met de overschrijdingskans en $\\alpha = 0,05$ of de dobbelsteen zuiver is.",
+    "h": "Je verwacht 50 zessen. Aan welke kant ligt 65?",
+    "a": "overschrijdingskans 0,0144, dus $H_0$ wordt verworpen: de dobbelsteen is niet zuiver",
+    "u": "$H_0: p = \\frac{1}{6}$ en $H_1: p \\neq \\frac{1}{6}$. $X$ = aantal zessen, onder $H_0$ is $X \\sim \\Bin(300;\\ \\frac{1}{6})$ en $\\E(X) = 50$.\nVerwerp $H_0$ als $X \\le g_1$ of $X \\ge g_2$.\n65 ligt rechts van 50: $P(X \\ge 65) =$ `1 - binomcdf(300, 1/6, 64)` $\\approx 0,0144$\n$0,0144 < 0,025$, dus $H_0$ wordt verworpen."
+   },
+   {
+    "q": "Een wethouder schat dat 45% van de huishoudens een abonnement op de bibliotheek heeft. Een raadslid gelooft dat niet. Van 500 huishoudens hebben er 198 een abonnement. Toets met $\\alpha = 0,05$ via het kritieke gebied.",
+    "h": "Het raadslid noemt geen richting, ook al ligt de uitkomst onder de verwachting.",
+    "a": "$X \\le 202$ of $X \\ge 248$, dus $H_0$ wordt verworpen: het raadslid krijgt gelijk",
+    "u": "Stap 1: $H_0: p = 0,45$ en $H_1: p \\neq 0,45$. $X$ = aantal huishoudens met een abonnement, onder $H_0$ is $X \\sim \\Bin(500;\\ 0,45)$ en $\\E(X) = 225$.\nStap 2: verwerp $H_0$ als $X \\le g_1$ of $X \\ge g_2$.\nStap 3: `binomcdf(500, 0.45, X)` $\\le 0,025$ geeft $g_1 = 202$ en `1 - binomcdf(500, 0.45, X-1)` $\\le 0,025$ geeft $g_2 = 248$.\nStap 4: $198 \\le 202$, dus $H_0$ wordt verworpen. Het raadslid krijgt gelijk."
+   },
+   {
+    "q": "Een studievereniging beweert dat een op de vier studenten een eigen auto heeft. De roostermaker is het daar niet mee eens en mailt 250 studenten. Er komen 38 geen antwoord. Van de rest hebben 41 een auto.\na) Toets met de overschrijdingskans en $\\alpha = 0,10$.\nb) Verandert de conclusie bij $\\alpha = 0,05$?",
+    "h": "Hoe groot is de steekproef als je alleen de antwoorden meetelt?",
+    "a": "a) overschrijdingskans 0,0315, dus $H_0$ wordt verworpen: de roostermaker krijgt gelijk\nb) ja, dan wordt $H_0$ niet verworpen",
+    "u": "De steekproefomvang is $250 - 38 = 212$.\n$H_0: p = 0,25$ en $H_1: p \\neq 0,25$. $X$ = aantal studenten met een auto, onder $H_0$ is $X \\sim \\Bin(212;\\ 0,25)$ en $\\E(X) = 53$.\n41 ligt links van 53: $P(X \\le 41) =$ `binomcdf(212, 0.25, 41)` $\\approx 0,0315$\na) $0,0315 < 0,05$, dus $H_0$ wordt verworpen.\nb) $0,0315 > 0,025$, dus nu wordt $H_0$ niet verworpen."
+   },
+   {
+    "q": "Iemand gooit 100 keer met een munt en krijgt 59 keer kop. Neem $\\alpha = 0,05$.\na) Toets eenzijdig met $H_1: p > 0,5$.\nb) Toets tweezijdig met $H_1: p \\neq 0,5$.\nc) Waarom moet je $H_1$ kiezen voordat je de uitkomst ziet?",
+    "h": "De overschrijdingskans is in beide gevallen dezelfde. Waar vergelijk je hem mee?",
+    "a": "a) $H_0$ wordt verworpen.\nb) $H_0$ wordt niet verworpen.\nc) Anders kies je achteraf de kant die goed uitkomt, en is de kans op een fout groter dan $\\alpha$.",
+    "u": "$P(X \\ge 59) =$ `1 - binomcdf(100, 0.5, 58)` $\\approx 0,0443$\na) $0,0443 < 0,05$, dus verwerpen.\nb) $0,0443 > 0,025$, dus niet verwerpen.\nc) Kies je de richting pas na het zien van de uitkomst, dan had je bij 59 keer munt ook verworpen. In werkelijkheid toets je dan aan twee kanten met elk hoogstens 5%. De kans dat je $H_0$ onterecht verwerpt, is dan $2 \\cdot 0,0443 \\approx 0,09$ in plaats van hoogstens 0,05."
+   }
+  ],
+  "sam": "- $H_1: p \\neq p_0$: verwerp als $X \\le g_1$ of $X \\ge g_2$.\n- Elke kant krijgt $\\frac{1}{2}\\alpha$. Bereken beide grenzen apart, behalve bij $p_0 = 0,5$ (symmetrie).\n- Met de overschrijdingskans: reken aan de kant waar de uitkomst ligt en vergelijk met $\\frac{1}{2}\\alpha$.\n- Woorden als \"is veranderd\", \"klopt niet\" of \"wijkt af\" wijzen op tweezijdig."
+ },
+ {
+  "id": "z-toets",
+  "t": "De z-toets",
+  "blok": "H7 Toetsen",
+  "kern": "Een gemiddelde toetsen, σ bekend",
+  "ref": "H7 opgave 25 t/m 28 en 34",
+  "uitleg": "Je toetst nu een bewering over een gemiddelde $\\mu$, met een normaal verdeelde stochast waarvan $\\sigma$ bekend is. De toetsingsgrootheid is het steekproefgemiddelde $G$. Volgens de √n-wet geldt onder $H_0$:\n$$G \\sim \\Norm\\left(\\mu_0;\\ \\frac{\\sigma}{\\sqrt{n}}\\right)$$\nDe stappen zijn hetzelfde als bij een fractie. De normale verdeling is continu, dus je kunt $\\alpha$ nu precies halen: de grens vind je met `invNorm`.\n- Kritiek gebied links: $g =$ `invNorm(α, μ0, σ/√(n))`. Rechts: gebruik $1 - \\alpha$.\n- Overschrijdingskans: `normalcdf` vanaf de gevonden waarde naar de buitenkant.\nJe mag ook standaardiseren en met $Z$ werken. Dat geeft altijd dezelfde conclusie:\n$$Z = \\frac{G - \\mu_0}{\\sigma / \\sqrt{n}}$$",
+  "v": "Een pak koffie weegt volgens de fabrikant gemiddeld 500 g, normaal verdeeld met $\\sigma = 4$ g. Een consument denkt dat het minder is en vindt bij 10 pakken een gemiddelde van 494 g. Toets met $\\alpha = 0,05$.",
+  "u": "Stap 1: $H_0: \\mu = 500$ en $H_1: \\mu < 500$. $G$ = gemiddeld gewicht van 10 pakken. Onder $H_0$ is $G \\sim \\Norm\\left(500;\\ \\frac{4}{\\sqrt{10}}\\right)$.\nStap 2: verwerp $H_0$ als $G \\le g$.\nStap 3: $g =$ `invNorm(0.05, 500, 4/√(10))` $\\approx 497,9$\nStap 4: $494 \\le 497,9$, dus $H_0$ wordt verworpen. De consument krijgt gelijk.",
+  "fig": "zlinks",
+  "op": [
+   {
+    "q": "Een pak rijst weegt volgens de fabrikant gemiddeld 1000 g, normaal verdeeld met $\\sigma = 8$ g. Je weegt 16 pakken. Welke verdeling heeft het gemiddelde $G$ als de fabrikant gelijk heeft?",
+    "h": "Gebruik de √n-wet.",
+    "a": "$G \\sim \\Norm(1000;\\ 2)$",
+    "u": "$\\E(G) = 1000$ en $\\sigma(G) = \\frac{8}{\\sqrt{16}} = 2$, dus $G \\sim \\Norm(1000;\\ 2)$."
+   },
+   {
+    "q": "Een consument denkt dat de pakken rijst te licht zijn. Formuleer $H_0$, $H_1$ en het beslissingsvoorschrift.",
+    "h": "De hypothesen gaan over $\\mu$, het voorschrift over $G$.",
+    "a": "$H_0: \\mu = 1000$, $H_1: \\mu < 1000$. Verwerp $H_0$ als $G \\le g$.",
+    "u": "De fabrikant is de bestaande bewering: $H_0: \\mu = 1000$. \"Te licht\" betekent $H_1: \\mu < 1000$.\nKleine waarden van $G$ passen bij $H_1$, dus verwerp $H_0$ als $G \\le g$."
+   },
+   {
+    "q": "Zelfde rijst: onder $H_0$ is $G \\sim \\Norm(1000;\\ 2)$. De 16 pakken wegen gemiddeld 997 g. Bereken de overschrijdingskans.",
+    "h": "Bereken de kans op 997 of nog minder.",
+    "a": "0,0668",
+    "u": "$P(G \\le 997) =$ `normalcdf(-1E99, 997, 1000, 2)` $\\approx 0,0668$\nBij $\\alpha = 0,05$ zou je $H_0$ niet verwerpen, want $0,0668 > 0,05$."
+   },
+   {
+    "q": "Zelfde rijst: onder $H_0$ is $G \\sim \\Norm(1000;\\ 2)$ en $H_1: \\mu < 1000$. Bepaal het kritieke gebied bij $\\alpha = 0,05$ in één decimaal en trek een conclusie bij $G = 997$.",
+    "h": "Links van de grens ligt precies 0,05.",
+    "a": "$G \\le 996,7$, dus $H_0$ wordt niet verworpen",
+    "u": "$g =$ `invNorm(0.05, 1000, 2)` $\\approx 996,7$\n$997 > 996,7$, dus $H_0$ wordt niet verworpen."
+   },
+   {
+    "q": "Zelfde toets ($\\mu_0 = 1000$, $\\sigma = 8$, $n = 16$, $G = 997$). Bereken nu $Z$ en vergelijk met de grens van de standaardnormale verdeling bij $\\alpha = 0,05$.",
+    "h": "Deel het verschil door $\\frac{\\sigma}{\\sqrt{n}}$, niet door $\\sigma$.",
+    "a": "$Z = -1,5$ en de grens is $-1,645$, dus $H_0$ wordt niet verworpen",
+    "u": "$Z = \\frac{997 - 1000}{8 / \\sqrt{16}} = \\frac{-3}{2} = -1,5$\nGrens: `invNorm(0.05, 0, 1)` $\\approx -1,645$\n$-1,5 > -1,645$, dus $H_0$ wordt niet verworpen. Dat is dezelfde conclusie als in opdracht 4."
+   },
+   {
+    "q": "Stel dat het gemiddelde van 997 g niet bij 16, maar bij 64 pakken rijst hoorde ($\\mu_0 = 1000$, $\\sigma = 8$, $\\alpha = 0,05$). Wat is dan de conclusie? Waarom maakt $n$ verschil?",
+    "h": "Bereken $\\sigma(G)$ opnieuw.",
+    "a": "overschrijdingskans 0,0013, dus $H_0$ wordt nu wel verworpen",
+    "u": "$\\sigma(G) = \\frac{8}{\\sqrt{64}} = 1$\n$P(G \\le 997) =$ `normalcdf(-1E99, 997, 1000, 1)` $\\approx 0,0013 < 0,05$, dus verwerpen.\nBij 64 pakken schommelt het gemiddelde minder. Een tekort van 3 g is dan veel moeilijker aan toeval toe te schrijven."
+   },
+   {
+    "q": "Leerlingen slapen volgens een richtlijn gemiddeld 8,1 uur, normaal verdeeld met $\\sigma = 0,9$ uur. Een school begint later en meet bij 40 leerlingen een gemiddelde van 8,35 uur. Toets met $\\alpha = 0,10$ of de leerlingen op deze school langer slapen. Gebruik het kritieke gebied.",
+    "h": "De toets is rechtszijdig. Welke oppervlakte ligt links van de grens?",
+    "a": "$G \\ge 8,28$, dus $H_0$ wordt verworpen: ze slapen significant langer",
+    "u": "Stap 1: $H_0: \\mu = 8,1$ en $H_1: \\mu > 8,1$. $G$ = gemiddelde slaapduur van 40 leerlingen. Onder $H_0$ is $G \\sim \\Norm\\left(8,1;\\ \\frac{0,9}{\\sqrt{40}}\\right)$.\nStap 2: verwerp $H_0$ als $G \\ge g$.\nStap 3: $g =$ `invNorm(0.90, 8.1, 0.9/√(40))` $\\approx 8,28$\nStap 4: $8,35 \\ge 8,28$, dus $H_0$ wordt verworpen. De leerlingen slapen significant langer."
+   },
+   {
+    "q": "Een machine maakt schroeven met een ingestelde lengte van 25 mm. De lengte is normaal verdeeld met $\\sigma = 0,2$ mm. Bij een controle van 30 schroeven is de gemiddelde lengte 24,92 mm. Toets met $\\alpha = 0,05$ of de machine nog goed is afgesteld.",
+    "h": "Te lang is net zo erg als te kort.",
+    "a": "overschrijdingskans 0,0142, dus $H_0$ wordt verworpen: de machine is niet goed afgesteld",
+    "u": "Stap 1: $H_0: \\mu = 25$ en $H_1: \\mu \\neq 25$. $G$ = gemiddelde lengte van 30 schroeven. Onder $H_0$ is $G \\sim \\Norm\\left(25;\\ \\frac{0,2}{\\sqrt{30}}\\right)$.\nStap 2: verwerp $H_0$ als $G \\le g_1$ of $G \\ge g_2$.\nStap 3: 24,92 ligt links van 25: $P(G \\le 24,92) =$ `normalcdf(-1E99, 24.92, 25, 0.2/√(30))` $\\approx 0,0142$\nStap 4: $0,0142 < 0,025$, dus $H_0$ wordt verworpen. De machine is niet goed afgesteld."
+   },
+   {
+    "q": "Een fabrikant beweert dat batterijen gemiddeld minstens 40 uur meegaan. De levensduur is normaal verdeeld met $\\sigma = 3,5$ uur. Een consumentenbond betwijfelt dit en test 25 batterijen: het gemiddelde is 38,6 uur.\na) Toets met $\\alpha = 0,01$ aan de hand van het kritieke gebied.\nb) Had de bond bij $\\alpha = 0,05$ gelijk gekregen?",
+    "h": "Bij b) is de overschrijdingskans het snelst.",
+    "a": "a) $G \\le 38,37$, dus $H_0$ wordt niet verworpen\nb) ja",
+    "u": "a) Stap 1: $H_0: \\mu \\ge 40$ en $H_1: \\mu < 40$. $G$ = gemiddelde levensduur van 25 batterijen. Bij $\\mu = 40$ is $G \\sim \\Norm\\left(40;\\ \\frac{3,5}{\\sqrt{25}}\\right) = \\Norm(40;\\ 0,7)$.\nStap 2: verwerp $H_0$ als $G \\le g$.\nStap 3: $g =$ `invNorm(0.01, 40, 0.7)` $\\approx 38,37$\nStap 4: $38,6 > 38,37$, dus $H_0$ wordt niet verworpen. De bond krijgt geen gelijk.\nb) $P(G \\le 38,6) =$ `normalcdf(-1E99, 38.6, 40, 0.7)` $\\approx 0,0228 < 0,05$, dus dan wel."
+   },
+   {
+    "q": "Zelfde batterijen: $H_0: \\mu \\ge 40$, $H_1: \\mu < 40$, $\\sigma = 3,5$ en $\\alpha = 0,01$. De bond vindt een tekort van 1 uur belangrijk. Hoeveel batterijen moeten ze minstens testen, zodat een steekproefgemiddelde van 39 uur of minder tot verwerpen leidt?",
+    "h": "De kritieke grens moet minstens op 39 liggen. Schrijf die grens als formule met $n$.",
+    "a": "67 batterijen",
+    "u": "De grens is $g = 40 - 2,326 \\cdot \\frac{3,5}{\\sqrt{n}}$, want `invNorm(0.01, 0, 1)` $\\approx -2,326$.\nEr moet gelden $g \\ge 39$, dus $2,326 \\cdot \\frac{3,5}{\\sqrt{n}} \\le 1$.\n$\\sqrt{n} \\ge 2,326 \\cdot 3,5$, dus $n \\ge 66,28$. Je hebt minstens 67 batterijen nodig."
+   }
+  ],
+  "sam": "$$G \\sim \\Norm\\left(\\mu_0;\\ \\frac{\\sigma}{\\sqrt{n}}\\right) \\qquad Z = \\frac{G - \\mu_0}{\\sigma/\\sqrt{n}} \\sim \\Norm(0, 1)$$\n- Gebruik dit voor een gemiddelde als $\\sigma$ bekend is.\n- Grens links: `invNorm(α, μ0, σ/√(n))`. Rechts: `invNorm(1-α, μ0, σ/√(n))`. Tweezijdig: aan elke kant $\\frac{1}{2}\\alpha$.\n- Let op: gebruik $\\frac{\\sigma}{\\sqrt{n}}$, niet $\\sigma$."
+ },
+ {
+  "id": "t-toets",
+  "t": "De t-toets",
+  "blok": "H7 Toetsen",
+  "kern": "Een gemiddelde toetsen, σ onbekend",
+  "ref": "H7 opgave 29, 30, 35 en 36",
+  "uitleg": "Is $\\sigma$ onbekend, dan schat je hem met de steekproefstandaarddeviatie $s$. De toetsingsgrootheid is dan niet meer normaal verdeeld, maar t-verdeeld met $n - 1$ vrijheidsgraden:\n$$T = \\frac{G - \\mu_0}{s / \\sqrt{n}} \\sim t(n - 1)$$\nJe werkt hier altijd met de gestandaardiseerde waarde $T$. Onder $H_0$ ligt het midden dus bij 0.\n- Kritieke grens links: `invT(α, n-1)`. Rechts: `invT(1-α, n-1)`.\n- Overschrijdingskans: `tcdf(links, rechts, n-1)`.\nOf je een z-toets of een t-toets nodig hebt, zie je aan de standaardafwijking. Staat er dat de populatie een bekende $\\sigma$ heeft, dan is het een z-toets. Komt de standaardafwijking uit de steekproef, dan is het een t-toets.",
+  "v": "Een pak koffie weegt volgens de fabrikant gemiddeld 500 g. Bij 10 pakken vindt een consument een gemiddelde van 494 g met $s = 3,7$ g. Neem aan dat het gewicht normaal verdeeld is. Toets met $\\alpha = 0,05$ of de pakken te licht zijn.",
+  "u": "Stap 1: $H_0: \\mu = 500$ en $H_1: \\mu < 500$. $T = \\frac{G - 500}{s/\\sqrt{10}}$ is onder $H_0$ t-verdeeld met 9 vrijheidsgraden.\nStap 2: verwerp $H_0$ als $T \\le g$.\nStap 3: $g =$ `invT(0.05, 9)` $\\approx -1,833$\nStap 4: $T = \\frac{494 - 500}{3,7/\\sqrt{10}} \\approx -5,128$. Dat is kleiner dan $-1,833$, dus $H_0$ wordt verworpen. De consument krijgt gelijk.",
+  "fig": "tlinks",
+  "op": [
+   {
+    "q": "Een steekproef van 16 metingen geeft een gemiddelde van 52 en een steekproefstandaarddeviatie van 4. Je toetst $H_0: \\mu = 50$. Gebruik je een z-toets of een t-toets, en hoeveel vrijheidsgraden zijn er?",
+    "h": "Waar komt de standaardafwijking vandaan?",
+    "a": "een t-toets met 15 vrijheidsgraden",
+    "u": "De standaardafwijking komt uit de steekproef en $\\sigma$ is onbekend, dus het is een t-toets. Vrijheidsgraden: $16 - 1 = 15$."
+   },
+   {
+    "q": "Zelfde steekproef ($n = 16$, $G = 52$, $s = 4$, $H_0: \\mu = 50$). Bereken de waarde van $T$.",
+    "h": "Deel het verschil door $\\frac{s}{\\sqrt{n}}$.",
+    "a": "2",
+    "u": "$T = \\frac{52 - 50}{4 / \\sqrt{16}} = \\frac{2}{1} = 2$"
+   },
+   {
+    "q": "Zelfde steekproef, met $T = 2$ en 15 vrijheidsgraden. Toets tegen $H_1: \\mu > 50$ met $\\alpha = 0,05$ via het kritieke gebied.",
+    "h": "Rechtszijdig: links van de grens ligt 0,95.",
+    "a": "$T \\ge 1,753$, dus $H_0$ wordt verworpen",
+    "u": "$g =$ `invT(0.95, 15)` $\\approx 1,753$\n$2 \\ge 1,753$, dus $H_0$ wordt verworpen."
+   },
+   {
+    "q": "Zelfde toets ($T = 2$, 15 vrijheidsgraden, $H_1: \\mu > 50$, $\\alpha = 0,05$). Bereken nu de overschrijdingskans.",
+    "h": "Gebruik `tcdf` vanaf 2 naar rechts.",
+    "a": "0,0320, dus $H_0$ wordt verworpen",
+    "u": "$P(T \\ge 2) =$ `tcdf(2, 1E99, 15)` $\\approx 0,0320$\n$0,0320 < 0,05$, dus $H_0$ wordt verworpen. Dat is dezelfde conclusie als in opdracht 3."
+   },
+   {
+    "q": "Zelfde steekproef ($T = 2$, 15 vrijheidsgraden), maar nu met $H_1: \\mu \\neq 50$ en $\\alpha = 0,05$. Wat is de conclusie?",
+    "h": "Aan elke kant komt nu 0,025.",
+    "a": "$T \\le -2,131$ of $T \\ge 2,131$, dus $H_0$ wordt niet verworpen",
+    "u": "De grenzen zijn `invT(0.025, 15)` $\\approx -2,131$ en `invT(0.975, 15)` $\\approx 2,131$.\n2 ligt daartussen, dus $H_0$ wordt niet verworpen."
+   },
+   {
+    "q": "Weer $H_1: \\mu > 50$ en $T = 2$ met 15 vrijheidsgraden, maar nu met $\\alpha = 0,01$. Wat is de conclusie?",
+    "h": "Vergelijk de overschrijdingskans uit opdracht 4 met de nieuwe $\\alpha$.",
+    "a": "$H_0$ wordt niet verworpen.",
+    "u": "$0,0320 > 0,01$, dus $H_0$ wordt niet verworpen.\nMet de grens: `invT(0.99, 15)` $\\approx 2,602$ en $2 < 2,602$."
+   },
+   {
+    "q": "Volgens de fabrikant gaat de accu van een laptop gemiddeld 10 uur mee. Een tijdschrift denkt dat het minder is en test 25 laptops: gemiddeld 9,6 uur met een steekproefstandaarddeviatie van 1,1 uur. Neem aan dat de accuduur normaal verdeeld is. Toets exact met $\\alpha = 0,05$ of het tijdschrift gelijk krijgt.",
+    "h": "Schrijf alle vier de stappen op. Het is een linkszijdige toets.",
+    "a": "$T \\approx -1,818$ en de grens is $-1,711$, dus $H_0$ wordt verworpen: het tijdschrift krijgt gelijk",
+    "u": "Stap 1: $H_0: \\mu = 10$ en $H_1: \\mu < 10$. $T = \\frac{G - 10}{s/\\sqrt{25}}$ is onder $H_0$ t-verdeeld met 24 vrijheidsgraden.\nStap 2: verwerp $H_0$ als $T \\le g$.\nStap 3: $g =$ `invT(0.05, 24)` $\\approx -1,711$\nStap 4: $T = \\frac{9,6 - 10}{1,1/\\sqrt{25}} \\approx -1,818$. Dat is kleiner dan $-1,711$, dus $H_0$ wordt verworpen. Het tijdschrift krijgt gelijk."
+   },
+   {
+    "q": "Op een pak soep staat 250 ml. Een klant meet de inhoud van 8 pakken (in ml):\n247 — 252 — 245 — 249 — 246 — 250 — 244 — 247\nNeem aan dat de inhoud normaal verdeeld is. Toets exact met $\\alpha = 0,05$ of de pakken gemiddeld te weinig bevatten.",
+    "h": "Bereken eerst $G$ en $s$ uit de metingen.",
+    "a": "$T \\approx -2,646$ en de grens is $-1,895$, dus $H_0$ wordt verworpen: de pakken bevatten te weinig",
+    "u": "$G = \\frac{1980}{8} = 247,5$. De gekwadrateerde afwijkingen zijn samen 50, dus $s = \\sqrt{\\frac{50}{7}} \\approx 2,673$.\nStap 1: $H_0: \\mu = 250$ en $H_1: \\mu < 250$. $T = \\frac{G - 250}{s/\\sqrt{8}}$ is onder $H_0$ t-verdeeld met 7 vrijheidsgraden.\nStap 2: verwerp $H_0$ als $T \\le g$.\nStap 3: $g =$ `invT(0.05, 7)` $\\approx -1,895$\nStap 4: $T = \\frac{247,5 - 250}{2,673/\\sqrt{8}} \\approx -2,646$. Dat is kleiner dan de grens, dus $H_0$ wordt verworpen."
+   },
+   {
+    "q": "Een weersite beweert dat de gemiddelde temperatuur in september 18 °C is. Een concurrent zegt dat dat niet klopt. Op 14 dagen meet men gemiddeld 16,9 °C met een steekproefstandaarddeviatie van 2,1 °C. Neem aan dat de temperatuur normaal verdeeld is. Toets met $\\alpha = 0,05$.",
+    "h": "Noemt de concurrent een richting?",
+    "a": "$T \\approx -1,960$ en de grenzen zijn $\\pm 2,160$, dus $H_0$ wordt niet verworpen",
+    "u": "Stap 1: $H_0: \\mu = 18$ en $H_1: \\mu \\neq 18$. $T = \\frac{G - 18}{s/\\sqrt{14}}$ is onder $H_0$ t-verdeeld met 13 vrijheidsgraden.\nStap 2: verwerp $H_0$ als $T \\le g_1$ of $T \\ge g_2$.\nStap 3: `invT(0.025, 13)` $\\approx -2,160$, dus $g_1 = -2,160$ en $g_2 = 2,160$.\nStap 4: $T = \\frac{16,9 - 18}{2,1/\\sqrt{14}} \\approx -1,960$ ligt tussen de grenzen, dus $H_0$ wordt niet verworpen. De weersite krijgt gelijk."
+   },
+   {
+    "q": "Neem de temperaturen uit opdracht 9: $n = 14$, $G = 16,9$ en $s = 2,1$.\na) Bereken het 95%-betrouwbaarheidsinterval voor $\\mu$ in twee decimalen.\nb) Voor welke waarden $\\mu_0$ wordt $H_0: \\mu = \\mu_0$ bij een tweezijdige toets met $\\alpha = 0,05$ niet verworpen? Leg uit.",
+    "h": "Vergelijk de voorwaarde \"$T$ ligt tussen de grenzen\" met de formule van het interval.",
+    "a": "a) $[15,69;\\ 18,11]$\nb) precies de waarden in dat interval",
+    "u": "a) foutmarge $= 2,160 \\cdot \\frac{2,1}{\\sqrt{14}} \\approx 1,213$, dus $[15,69;\\ 18,11]$.\nb) $H_0$ blijft staan als $-t \\le \\frac{G - \\mu_0}{s/\\sqrt{n}} \\le t$. Omschrijven geeft $G - t \\cdot \\frac{s}{\\sqrt{n}} \\le \\mu_0 \\le G + t \\cdot \\frac{s}{\\sqrt{n}}$. Dat is precies het betrouwbaarheidsinterval.\nEen tweezijdige toets met $\\alpha = 0,05$ en een 95%-interval zijn dus twee manieren om naar hetzelfde te kijken. Omdat 18 in het interval ligt, werd $H_0$ in opdracht 9 niet verworpen."
+   }
+  ],
+  "sam": "$$T = \\frac{G - \\mu_0}{s/\\sqrt{n}} \\sim t(n - 1)$$\n- Gebruik dit voor een gemiddelde als alleen $s$ uit de steekproef bekend is.\n- Grens links: `invT(α, n-1)`. Rechts: `invT(1-α, n-1)`. Kans: `tcdf(links, rechts, n-1)`.\n- Tweezijdig met $\\alpha$ hoort bij een betrouwbaarheidsinterval van $1 - \\alpha$: $H_0$ blijft staan als $\\mu_0$ in het interval ligt."
+ },
+ {
+  "id": "tekentoets",
+  "t": "De tekentoets",
+  "blok": "Extra",
+  "kern": "Twee metingen per persoon vergelijken",
+  "ref": "H7 opgave 22 t/m 24, 31 en 32",
+  "uitleg": "Dit onderwerp staat wel in het dictaat, maar niet in de planning. Zie het als extra oefening met toetsen.\nBij de tekentoets heb je gepaarde waarnemingen: van elke persoon twee getallen, bijvoorbeeld voor en na een training. Je kijkt per persoon alleen of het verschil positief (+) of negatief (−) is. Hoe groot het verschil is, telt niet mee.\nIs er geen effect, dan is een plus even waarschijnlijk als een min. Het aantal plussen $X$ is dan binomiaal verdeeld met kans 0,5:\n$$H_0: p = 0,5 \\qquad X \\sim \\Bin(n;\\ 0,5)$$\nIs een verschil precies 0, dan laat je die persoon weg en wordt $n$ kleiner.\nDe toets is verdelingsvrij: je hoeft niet te weten of de metingen normaal verdeeld zijn. Daar staat tegenover dat je informatie weggooit, omdat je de grootte van de verschillen niet gebruikt.",
+  "v": "Twaalf sporters lopen 1 km voor en na een trainingsschema. Negen worden sneller, twee langzamer en één loopt precies dezelfde tijd. Toets met $\\alpha = 0,05$ of het schema helpt.",
+  "u": "Laat de sporter zonder verschil weg: $n = 11$.\nStap 1: $X$ = aantal sporters dat sneller is geworden. $H_0: p = 0,5$ en $H_1: p > 0,5$. Onder $H_0$ is $X \\sim \\Bin(11;\\ 0,5)$.\nStap 2: verwerp $H_0$ als $X \\ge g$.\nStap 3: $P(X \\ge 9) =$ `1 - binomcdf(11, 0.5, 8)` $\\approx 0,0327$\nStap 4: $0,0327 < 0,05$, dus $H_0$ wordt verworpen. Het schema helpt significant.",
+  "fig": "tekens",
+  "op": [
+   {
+    "q": "Van 10 leerlingen is het cijfer voor en na een bijlesperiode genoteerd. De verschillen (na min voor) zijn:\n0,8 — 1,2 — −0,3 — 0 — 0,5 — 0,9 — −0,1 — 1,4 — 0,2 — 0,6\nHoeveel plussen en hoeveel minnen zijn er, en wat wordt $n$?",
+    "h": "Wat doe je met het verschil 0?",
+    "a": "7 plussen, 2 minnen en $n = 9$",
+    "u": "Positief zijn 0,8, 1,2, 0,5, 0,9, 1,4, 0,2 en 0,6. Dat zijn 7 plussen. Negatief zijn −0,3 en −0,1, dus 2 minnen.\nHet verschil 0 valt weg, dus $n = 7 + 2 = 9$."
+   },
+   {
+    "q": "Je wilt toetsen of de bijles uit opdracht 1 de cijfers verhoogt. $X$ is het aantal plussen. Formuleer $H_0$ en $H_1$ en geef de verdeling van $X$ onder $H_0$.",
+    "h": "Hoe groot is de kans op een plus als bijles niets doet?",
+    "a": "$H_0: p = 0,5$, $H_1: p > 0,5$ en $X \\sim \\Bin(9;\\ 0,5)$",
+    "u": "Zonder effect zijn plus en min even waarschijnlijk, dus $H_0: p = 0,5$. \"Verhoogt\" betekent meer plussen: $H_1: p > 0,5$. Er tellen 9 leerlingen mee, dus $X \\sim \\Bin(9;\\ 0,5)$."
+   },
+   {
+    "q": "Zelfde bijles: $X = 7$ en onder $H_0$ is $X \\sim \\Bin(9;\\ 0,5)$. Bereken de overschrijdingskans.",
+    "h": "Bereken de kans op 7 of meer plussen.",
+    "a": "0,0898",
+    "u": "$P(X \\ge 7) =$ `1 - binomcdf(9, 0.5, 6)` $\\approx 0,0898$"
+   },
+   {
+    "q": "Wat concludeer je over de bijles bij $\\alpha = 0,05$? Gebruik de overschrijdingskans 0,0898.",
+    "h": "Vergelijk de kans met $\\alpha$.",
+    "a": "$H_0$ wordt niet verworpen. Er is geen significant effect.",
+    "u": "$0,0898 > 0,05$, dus $H_0$ wordt niet verworpen. Met zo weinig leerlingen is 7 van de 9 niet overtuigend genoeg."
+   },
+   {
+    "q": "Hoeveel plussen had je bij $n = 9$ minstens nodig om $H_0$ te verwerpen bij $\\alpha = 0,05$?",
+    "h": "Zoek het rechter kritieke gebied.",
+    "a": "8 plussen",
+    "u": "$P(X \\ge 8) =$ `1 - binomcdf(9, 0.5, 7)` $\\approx 0,0195 \\le 0,05$, terwijl $P(X \\ge 7) \\approx 0,0898$ te groot is. Het kritieke gebied is $X \\ge 8$."
+   },
+   {
+    "q": "Het jaar erna doen er 30 leerlingen mee. Er zijn 20 plussen, 8 minnen en 2 leerlingen zonder verschil. Toets met $\\alpha = 0,05$ of de bijles de cijfers verhoogt.",
+    "h": "Bepaal eerst $n$.",
+    "a": "overschrijdingskans 0,0178, dus $H_0$ wordt verworpen: de bijles helpt significant",
+    "u": "$n = 30 - 2 = 28$. $H_0: p = 0,5$ en $H_1: p > 0,5$. Onder $H_0$ is $X \\sim \\Bin(28;\\ 0,5)$.\n$P(X \\ge 20) =$ `1 - binomcdf(28, 0.5, 19)` $\\approx 0,0178$\n$0,0178 < 0,05$, dus $H_0$ wordt verworpen."
+   },
+   {
+    "q": "Een bedrijf meet bij 25 werknemers de reactietijd 's ochtends en 's middags. Bij 17 is de tijd 's middags langer, bij 7 korter en bij 1 gelijk. Toets met $\\alpha = 0,05$ of er verschil is tussen ochtend en middag.",
+    "h": "Er staat \"verschil\", dus geen richting.",
+    "a": "overschrijdingskans 0,0320, dus $H_0$ wordt niet verworpen",
+    "u": "$n = 24$. $X$ = aantal werknemers met een langere tijd 's middags. $H_0: p = 0,5$ en $H_1: p \\neq 0,5$. Onder $H_0$ is $X \\sim \\Bin(24;\\ 0,5)$ en $\\E(X) = 12$.\n17 ligt rechts van 12: $P(X \\ge 17) =$ `1 - binomcdf(24, 0.5, 16)` $\\approx 0,0320$\n$0,0320 > 0,025$, dus $H_0$ wordt niet verworpen. Er is geen significant verschil."
+   },
+   {
+    "q": "Tien mensen volgen een cursus snellezen. Het aantal woorden per minuut voor en na de cursus:\n| persoon | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n| voor | 210 | 245 | 198 | 260 | 230 | 225 | 240 | 205 | 215 | 250 |\n| na | 232 | 251 | 215 | 258 | 249 | 240 | 262 | 219 | 230 | 271 |\nOnderzoek met een tekentoets en $\\alpha = 0,05$ of de cursus helpt.",
+    "h": "Maak een derde rij met plussen en minnen.",
+    "a": "9 plussen van 10, overschrijdingskans 0,0107, dus $H_0$ wordt verworpen: de cursus helpt significant",
+    "u": "Alleen persoon 4 gaat achteruit. Er zijn dus 9 plussen en 1 min, met $n = 10$.\nStap 1: $X$ = aantal plussen. $H_0: p = 0,5$ en $H_1: p > 0,5$. Onder $H_0$ is $X \\sim \\Bin(10;\\ 0,5)$.\nStap 2: verwerp $H_0$ als $X \\ge g$.\nStap 3: $P(X \\ge 9) =$ `1 - binomcdf(10, 0.5, 8)` $\\approx 0,0107$\nStap 4: $0,0107 < 0,05$, dus $H_0$ wordt verworpen. De cursus helpt significant."
+   },
+   {
+    "q": "Van 64 patiënten is de bloeddruk gemeten voor en na een behandeling. Bij 4 patiënten was er geen verschil.\na) Bepaal het kritieke gebied voor het aantal dalingen, als je met $\\alpha = 0,01$ toetst of de behandeling de bloeddruk verlaagt.\nb) Bij 38 patiënten daalde de bloeddruk. Wat is de conclusie?\nc) Waarom is een tekentoets hier een veilige keuze als je niets over de verdeling weet?",
+    "h": "Laat $X$ het aantal dalingen zijn. Dan is de toets rechtszijdig.",
+    "a": "a) $X \\ge 40$\nb) $H_0$ wordt niet verworpen.\nc) De tekentoets is verdelingsvrij.",
+    "u": "a) $n = 60$. $H_0: p = 0,5$ en $H_1: p > 0,5$, met $p$ de kans op een daling. Onder $H_0$ is $X \\sim \\Bin(60;\\ 0,5)$.\n`1 - binomcdf(60, 0.5, X-1)` geeft 0,0137 bij 39 en 0,0067 bij 40. Kritiek gebied: $X \\ge 40$.\nb) $38 < 40$, dus $H_0$ wordt niet verworpen. Bij dit niveau is er geen significante daling.\nc) Je gebruikt alleen het teken van de verschillen. Daarvoor hoef je niet aan te nemen dat de bloeddruk of de verschillen normaal verdeeld zijn."
+   },
+   {
+    "q": "Bij 8 proefpersonen zijn de verschillen (na min voor):\n6 — 7 — 5 — 8 — −1 — 6 — 7 — −2\nNeem aan dat de verschillen normaal verdeeld zijn en toets rechtszijdig met $\\alpha = 0,05$.\na) Voer de tekentoets uit.\nb) Voer een t-toets uit op de verschillen, met $H_0: \\mu = 0$.\nc) Verklaar waarom de conclusies verschillen.",
+    "h": "Bij b) zijn de acht verschillen gewoon een steekproef van acht getallen.",
+    "a": "a) overschrijdingskans 0,1445, dus niet verwerpen\nb) $T \\approx 3,33$ en de grens is 1,895, dus wel verwerpen\nc) De t-toets gebruikt ook hoe groot de verschillen zijn.",
+    "u": "a) Er zijn 6 plussen en 2 minnen. $P(X \\ge 6) =$ `1 - binomcdf(8, 0.5, 5)` $\\approx 0,1445 > 0,05$, dus $H_0$ wordt niet verworpen.\nb) $G = \\frac{36}{8} = 4,5$ en $s \\approx 3,817$.\n$T = \\frac{4,5 - 0}{3,817/\\sqrt{8}} \\approx 3,33$. De grens is `invT(0.95, 7)` $\\approx 1,895$, dus $H_0$ wordt verworpen.\nc) De plussen zijn groot en de minnen klein. De tekentoets ziet alleen 6 tegen 2 en mist dat. De t-toets gebruikt de grootte wel, maar mag alleen als de verschillen normaal verdeeld zijn."
+   }
+  ],
+  "sam": "- Voor gepaarde waarnemingen, zoals voor en na. Per paar noteer je alleen + of −.\n- $X$ = aantal plussen, $H_0: p = 0,5$ en onder $H_0$ is $X \\sim \\Bin(n;\\ 0,5)$.\n- Verschillen van 0 laat je weg, dus $n$ wordt kleiner.\n- Je hoeft niets te weten over de verdeling. Bij normaal verdeelde verschillen merkt een t-toets een effect eerder op."
+ },
+ {
+  "id": "gemengd",
+  "t": "Gemengde opdrachten",
+  "blok": "Alles door elkaar",
+  "kern": "Zelf de methode kiezen",
+  "ref": "de oefententamens van 2014 en 2017",
+  "uitleg": "Bij de vorige onderdelen wist je steeds welke methode je nodig had. Op een tentamen staat dat er niet bij. Beantwoord daarom bij elke opdracht eerst drie vragen:\n- Gaat het om een fractie of om een gemiddelde?\n- Moet je een kans berekenen, een interval maken, een steekproefomvang bepalen of een bewering toetsen?\n- Bij een gemiddelde: is $\\sigma$ bekend, of heb je alleen $s$ uit de steekproef?\nKom je er niet uit, open dan de hint. Die gaat hier steeds over het kiezen van de methode.",
+  "v": "Een bakker wil weten hoe zwaar de broden gemiddeld zijn. Bij 20 broden is het gemiddelde 805 g en de standaardafwijking van deze 20 gewichten 12 g. Welke methode past hierbij?",
+  "u": "Het gaat om een gemiddelde. De bakker wil het schatten en toetst geen bewering, dus het wordt een betrouwbaarheidsinterval.\nDe standaardafwijking komt uit de steekproef. Dat is dus $s$ en niet $\\sigma$.\nMethode: een betrouwbaarheidsinterval voor $\\mu$ met de t-verdeling en 19 vrijheidsgraden.",
+  "fig": "geen",
+  "op": [
+   {
+    "q": "Op een school fietst 60% van de leerlingen naar school. Je kiest 15 leerlingen aselect. Bereken de kans dat er precies 10 fietsen.",
+    "h": "Je telt successen in een vast aantal herhalingen. Er wordt niets getoetst.",
+    "a": "0,1859",
+    "u": "$X$ = aantal fietsers, $X \\sim \\Bin(15;\\ 0,6)$.\n$P(X = 10) =$ `binompdf(15, 0.6, 10)` $\\approx 0,1859$"
+   },
+   {
+    "q": "De reistijd van een docent is normaal verdeeld met $\\mu = 24$ minuten en $\\sigma = 3$ minuten. Bereken de kans dat een reis langer dan 28 minuten duurt.",
+    "h": "Eén reis, dus geen √n-wet.",
+    "a": "0,0912",
+    "u": "$P(X > 28) =$ `normalcdf(28, 1E99, 24, 3)` $\\approx 0,0912$"
+   },
+   {
+    "q": "Zelfde docent ($\\mu = 24$, $\\sigma = 3$). Bereken de kans dat de gemiddelde reistijd over 20 werkdagen meer dan 25 minuten is.",
+    "h": "Nu gaat het om een gemiddelde van 20 waarnemingen.",
+    "a": "0,0680",
+    "u": "$G \\sim \\Norm\\left(24;\\ \\frac{3}{\\sqrt{20}}\\right)$\n$P(G > 25) =$ `normalcdf(25, 1E99, 24, 3/√(20))` $\\approx 0,0680$"
+   },
+   {
+    "q": "Van 350 bezoekers van een museum kopen er 91 iets in de winkel. Geef een 95%-betrouwbaarheidsinterval voor de fractie bezoekers die iets koopt, in twee decimalen.",
+    "h": "Een fractie schatten, met $n > 200$.",
+    "a": "$[0,21;\\ 0,31]$",
+    "u": "$\\hat{p} = \\frac{91}{350} = 0,26$\nfoutmarge $= 1,96 \\cdot \\sqrt{\\frac{0,26 \\cdot 0,74}{350}} \\approx 0,0460$\nHet interval is $[0,21;\\ 0,31]$."
+   },
+   {
+    "q": "Een thermometerfabriek weet dat meetfouten normaal verdeeld zijn met $\\sigma = 0,15$ °C. Hoeveel metingen van dezelfde vloeistof zijn minstens nodig voor een 99%-betrouwbaarheidsinterval van hoogstens 0,1 °C breed?",
+    "h": "Een gemiddelde, $\\sigma$ bekend, en $n$ wordt gevraagd. Let op de breedte.",
+    "a": "60",
+    "u": "$a = \\frac{0,1}{2} = 0,05$ en $z = 2,576$\n$n \\ge \\frac{2,576^2 \\cdot 0,15^2}{0,05^2} \\approx 59,72$, dus minstens 60 metingen."
+   },
+   {
+    "q": "Van twaalf potten jam is de inhoud gemeten: gemiddeld 446 g met een steekproefstandaarddeviatie van 7 g. Op het etiket staat 450 g. Toets met $\\alpha = 0,05$ of de potten te weinig bevatten. De inhoud is normaal verdeeld.",
+    "h": "Een bewering over een gemiddelde, met alleen $s$ bekend.",
+    "a": "$T \\approx -1,979$ en de grens is $-1,796$, dus $H_0$ wordt verworpen: de potten bevatten te weinig",
+    "u": "Stap 1: $H_0: \\mu = 450$ en $H_1: \\mu < 450$. $T = \\frac{G - 450}{s/\\sqrt{12}}$ is onder $H_0$ t-verdeeld met 11 vrijheidsgraden.\nStap 2: verwerp $H_0$ als $T \\le g$.\nStap 3: $g =$ `invT(0.05, 11)` $\\approx -1,796$\nStap 4: $T = \\frac{446 - 450}{7/\\sqrt{12}} \\approx -1,979$ en dat is kleiner dan de grens, dus $H_0$ wordt verworpen."
+   },
+   {
+    "q": "Een energiebedrijf beweert dat 35% van de huishoudens zonnepanelen heeft. Een milieuorganisatie denkt dat het 28% is. Er komt een steekproef van 500 huishoudens.\na) Bij welk beslissingsvoorschrift is de kans op een onjuiste beslissing zo klein mogelijk, en hoe groot is die kans?\nb) In de steekproef hebben 161 huishoudens zonnepanelen. Wie krijgt er gelijk?",
+    "h": "Beide hypothesen noemen een precieze waarde. Er is geen $\\alpha$ gegeven, dus je zoekt de kleinste $\\alpha + \\beta$.",
+    "a": "a) Verwerp $H_0$ als $X \\le 157$. De kans is 0,0914.\nb) het energiebedrijf",
+    "u": "a) $H_0: p = 0,35$ en $H_1: p = 0,28$. $X$ = aantal huishoudens met zonnepanelen. Onder $H_0$ verwacht je er 175 en onder $H_1$ 140, dus verwerp $H_0$ als $X \\le g$.\n`Y1 = binomcdf(500, 0.35, X) + 1 - binomcdf(500, 0.28, X)`\nDe tabel geeft de kleinste waarde bij $g = 157$: 0,0914.\nb) $161 > 157$, dus $H_0$ wordt niet verworpen. Het energiebedrijf krijgt gelijk."
+   },
+   {
+    "q": "Een sportbond onderzoekt de hartslag in rust bij 16 topsporters. De hartslag is normaal verdeeld. De steekproef geeft gemiddeld 51,5 slagen per minuut met $s = 6,4$.\na) Geef exact een 95%-betrouwbaarheidsinterval voor de gemiddelde hartslag in één decimaal.\nb) Een arts zegt dat de gemiddelde hartslag van topsporters 55 is. Toets met $\\alpha = 0,05$ of die bewering klopt.\nc) Hoe had je het antwoord op b) uit a) kunnen halen?",
+    "h": "Bij a) en b) hoort dezelfde verdeling. \"Of het klopt\" noemt geen richting.",
+    "a": "a) $[48,1;\\ 54,9]$\nb) $T \\approx -2,188$ en de grenzen zijn $\\pm 2,131$, dus $H_0$ wordt verworpen\nc) 55 ligt buiten het interval.",
+    "u": "a) $t =$ `invT(0.975, 15)` $\\approx 2,131$ en $\\frac{s}{\\sqrt{n}} = \\frac{6,4}{4} = 1,6$\nfoutmarge $\\approx 3,41$, dus $[48,1;\\ 54,9]$.\nb) Stap 1: $H_0: \\mu = 55$ en $H_1: \\mu \\neq 55$. $T = \\frac{G - 55}{s/\\sqrt{16}}$ is onder $H_0$ t-verdeeld met 15 vrijheidsgraden.\nStap 2: verwerp $H_0$ als $T \\le g_1$ of $T \\ge g_2$.\nStap 3: $g_1 = -2,131$ en $g_2 = 2,131$\nStap 4: $T = \\frac{51,5 - 55}{1,6} \\approx -2,188 < -2,131$, dus $H_0$ wordt verworpen.\nc) Een tweezijdige toets met $\\alpha = 0,05$ verwerpt precies de waarden buiten het 95%-interval. Omdat 55 daarbuiten ligt, wordt $H_0$ verworpen."
+   },
+   {
+    "q": "Een zaadbedrijf garandeert dat minstens 80% van de zaden ontkiemt. Een tuinder zaait er 300 en 226 ontkiemen.\na) Toets met $\\alpha = 0,05$ via het kritieke gebied of de tuinder terecht klaagt.\nb) Geef een 95%-betrouwbaarheidsinterval voor de echte ontkiemingsfractie in drie decimalen.\nc) Hoeveel zaden moet je zaaien om die fractie met 95% betrouwbaarheid en een foutmarge van 0,03 te schatten? Gebruik de $\\hat{p}$ van de tuinder.",
+    "h": "Drie vragen over dezelfde fractie: toetsen, een interval en een steekproefomvang.",
+    "a": "a) $X \\le 227$, dus $H_0$ wordt verworpen: de tuinder klaagt terecht\nb) $[0,705;\\ 0,802]$\nc) 794 zaden",
+    "u": "a) $H_0: p \\ge 0,8$ en $H_1: p < 0,8$. $X$ = aantal ontkiemde zaden. Bij $p = 0,8$ is $X \\sim \\Bin(300;\\ 0,8)$. Verwerp $H_0$ als $X \\le g$.\n`binomcdf(300, 0.8, X)` geeft 0,0379 bij 227 en 0,0508 bij 228. Kritiek gebied: $X \\le 227$.\n$226 \\le 227$, dus $H_0$ wordt verworpen.\nb) $\\hat{p} = \\frac{226}{300} \\approx 0,7533$ en foutmarge $= 1,96 \\cdot \\sqrt{\\frac{0,7533 \\cdot 0,2467}{300}} \\approx 0,0488$\nHet interval is $[0,705;\\ 0,802]$.\nDe waarde 0,8 ligt net in dit interval, terwijl $H_0$ bij a) wel is verworpen. Dat kan: de toets is eenzijdig en legt de hele 5% aan één kant, het interval verdeelt die over twee kanten.\nc) $n \\ge \\frac{1,96^2 \\cdot 0,7533 \\cdot 0,2467}{0,03^2} \\approx 793,2$, dus minstens 794 zaden."
+   },
+   {
+    "q": "Een fabriek vult flessen. De inhoud is normaal verdeeld met $\\sigma = 5$ ml en het gemiddelde hoort 750 ml te zijn. Elk uur worden 9 flessen gemeten. De machine wordt stilgezet als het gemiddelde te laag is, bij $\\alpha = 0,05$.\na) Onder welk steekproefgemiddelde wordt de machine stilgezet? Rond af op één decimaal.\nb) Stel dat het echte gemiddelde naar 746 ml is gezakt. Bereken de kans dat de controle dat niet opmerkt.\nc) Hoeveel flessen moeten er per controle minstens gemeten worden, zodat die kans hoogstens 1% is?",
+    "h": "Bij b) reken je met de verdeling die hoort bij $\\mu = 746$. Bij c) moeten beide kansen kloppen met dezelfde grens.",
+    "a": "a) onder 747,3 ml\nb) 0,23\nc) 25 flessen",
+    "u": "a) $H_0: \\mu = 750$ en $H_1: \\mu < 750$. Onder $H_0$ is $G \\sim \\Norm\\left(750;\\ \\frac{5}{\\sqrt{9}}\\right)$.\n$g =$ `invNorm(0.05, 750, 5/3)` $\\approx 747,26$, dus onder 747,3 ml.\nb) Nu is $G \\sim \\Norm\\left(746;\\ \\frac{5}{3}\\right)$. Niet opgemerkt betekent $G > 747,26$.\n`normalcdf(747.26, 1E99, 746, 5/3)` $\\approx 0,23$. Dat is een fout van de tweede soort.\nc) De grens moet $1,645$ standaardafwijkingen onder 750 liggen (voor $\\alpha = 0,05$) en minstens $2,326$ standaardafwijkingen boven 746 (voor $\\beta \\le 0,01$).\nSamen moet in het verschil van 4 ml passen: $(1,645 + 2,326) \\cdot \\frac{5}{\\sqrt{n}} \\le 4$\n$\\sqrt{n} \\ge 4,964$, dus $n \\ge 24,64$. Er zijn minstens 25 flessen nodig."
+   }
+  ],
+  "sam": "- Zie het keuzeschema bij de samenvatting."
+ }
+];
+</script>
+<script>
+{
+const STOF = window.INHOUD;
+const blad = document.getElementById('blad'), zij = document.getElementById('zij'), menu = document.getElementById('menu');
+
+/* ---------- tekst en wiskunde ---------- */
+const MACROS = {'\\E':'\\mathbb{E}','\\Var':'\\operatorname{VAR}','\\Bin':'\\operatorname{Bin}','\\Norm':'\\operatorname{Norm}'};
+const veilig = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function wis(t, groot){
+  const bron = t.replace(/(\d),(?=\d)/g,'$1{,}');
+  if(!window.katex) return '<i>'+veilig(t)+'</i>';
+  return katex.renderToString(bron,{displayMode:groot,throwOnError:false,macros:{...MACROS}});
+}
+function regel(t){
+  return t.split(/(\$[^$]+\$|`[^`]+`)/).map(d =>
+    d[0]==='$' && d.length>1 ? (d.length<22?'<span class="heel">'+wis(d.slice(1,-1),false)+'</span>':wis(d.slice(1,-1),false)) :
+    d[0]==='`' && d.length>1 ? '<code>'+veilig(d.slice(1,-1))+'</code>' : veilig(d)).join('');
+}
+function tekst(t){
+  let uit='', lijst=[], tabel=[];
+  const leeg=()=>{
+    if(lijst.length) uit+='<ul>'+lijst.map(x=>'<li>'+regel(x)+'</li>').join('')+'</ul>';
+    if(tabel.length) uit+='<div class="schuif"><table>'+tabel.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+regel(c)+'</td>':'<th scope="row">'+regel(c)+'</th>').join('')+'</tr>').join('')+'</table></div>';
+    lijst=[];tabel=[];
+  };
+  for(const r of t.split('\n')){
+    if(r.startsWith('- ')){ if(tabel.length) leeg(); lijst.push(r.slice(2)); continue; }
+    if(r.startsWith('| ')){ if(lijst.length) leeg(); tabel.push(r.replace(/^\| | \|$/g,'').split(' | ')); continue; }
+    leeg();
+    if(!r.trim()) continue;
+    if(/^\$\$.+\$\$$/.test(r)) uit+=wis(r.slice(2,-2),true);
+    else uit+=(/^[a-d]\) /.test(r)?'<p class="deel">':'<p>')+regel(r)+'</p>';
+  }
+  leeg();
+  return uit;
+}
+
+/* ---------- figuren ---------- */
+const B=640;
+const norm=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI));
+const lg=n=>{let s=0;for(let i=2;i<=n;i++)s+=Math.log(i);return s};
+const bin=(n,p,k)=>Math.exp(lg(n)-lg(k)-lg(n-k)+k*Math.log(p)+(n-k)*Math.log(1-p));
+const tv=(x,c,v)=>c*(1+x*x/v)**(-(v+1)/2);
+const nl=(x,d=0)=>x.toFixed(d).replace('.',',').replace('-','−');
+function vlak(x0,x1,ymax,h){
+  const X=x=>20+(x-x0)/(x1-x0)*(B-40), Y=y=>h-34-(y/ymax)*(h-64);
+  const punten=(f,a,b)=>Array.from({length:161},(_,i)=>{const x=a+(b-a)*i/160;return X(x).toFixed(1)+','+Y(f(x)).toFixed(1)});
+  return {X,Y,h,
+    kromme:(f,k='kromme',a=x0,b=x1)=>`<polyline class="${k}" points="${punten(f,a,b).join(' ')}"/>`,
+    gebied:(f,a,b)=>`<polygon class="gebied" points="${X(a)},${Y(0)} ${punten(f,a,b).join(' ')} ${X(b)},${Y(0)}"/>`,
+    staven:(f,a,b,mee)=>{let s='';const w=X(1)-X(0);for(let k=a;k<=b;k++){const y=f(k);if(y<ymax*.001)continue;s+=`<rect class="${mee(k)?'staafv':'staaf'}" x="${(X(k-.5)+.6).toFixed(1)}" y="${Y(y).toFixed(1)}" width="${(w-1.2).toFixed(1)}" height="${(Y(0)-Y(y)).toFixed(1)}"/>`}return s},
+    as:(ticks)=>`<line class="as" x1="12" x2="${B-12}" y1="${Y(0)}" y2="${Y(0)}"/>`+ticks.map(t=>{const [x,l]=Array.isArray(t)?t:[t,nl(t)];return `<line class="as" x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(0)+5}"/><text class="z" x="${X(x)}" y="${Y(0)+23}" text-anchor="middle">${l}</text>`}).join(''),
+    grens:(x,top=18)=>`<line class="grens" x1="${X(x)}" x2="${X(x)}" y1="${top}" y2="${Y(0)}"/>`,
+    label:(x,y,t,k='',a='middle')=>`<text class="${k}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`
+  };
+}
+const svg=(h,alt,s)=>`<svg viewBox="0 0 ${B} ${h}" role="img" aria-label="${alt}">${s}</svg>`;
+const fig=(s,bij)=>`<figure>${s}<figcaption>${bij}</figcaption></figure>`;
+
+const FIGUREN={
+  schuif(){
+    const v=vlak(-4,28,.22,210),a=x=>norm(x,3,2),b=x=>norm(x,11,2),c=x=>norm(x,18,4);
+    return fig(svg(210,'Drie klokkrommen: X, X plus 8 en een vermenigvuldigde X',v.as([])+v.kromme(a)+v.kromme(b,'kromme stip')+v.kromme(c,'kromme2')
+      +v.label(v.X(3),24,'X')+v.label(v.X(11),24,'X + 8')+v.label(v.X(20.6),96,'2X + 12','s','start')),
+      'Optellen verschuift de verdeling, maar verandert de breedte niet. Vermenigvuldigen met 2 maakt haar twee keer zo breed.');
+  },
+  binstaaf(){
+    const f=k=>k<0||k>20?0:bin(20,.3,k),v=vlak(-1,16,.2,230);
+    return fig(svg(230,'Staafdiagram van de binomiale verdeling met n is 20 en p is 0,3, staven vanaf 8 gemarkeerd',v.staven(f,0,15,k=>k>=8)+v.as([0,2,4,6,8,10,12,14])+v.label(v.X(9.1),92,'P(X ≥ 8) ≈ 0,2277','s','start')),
+      'De gemarkeerde staven zijn 8 en hoger. Wat ernaast staat, 0 tot en met 7, reken je uit met binomcdf.');
+  },
+  driehoek(){
+    const f=x=>x<0||x>2?0:x/2,v=vlak(-.3,2.4,1.05,230);
+    return fig(svg(230,'Grafiek van f(x) is een half x op het interval van 0 tot 2, met het gebied tot 1 gearceerd',v.gebied(f,0,1)+v.kromme(f,'kromme',0,2)+`<line class="kromme" x1="${v.X(2)}" x2="${v.X(2)}" y1="${v.Y(0)}" y2="${v.Y(1)}"/>`+v.as([0,1,2])+v.label(v.X(.72),v.Y(.1),'¼')+v.label(v.X(1.52),v.Y(.3),'¾')+v.label(v.X(2)+10,v.Y(1)+6,'hoogte 1','z','start')),
+      'De hele driehoek heeft oppervlakte 1. Het stuk tot en met 1 is daar een kwart van.');
+  },
+  normaalgebied(){
+    const f=x=>norm(x,103,2),g=104.756,v=vlak(96,110,.21,230);
+    return fig(svg(230,'Normale verdeling met gemiddelde 103, rechts van 104,8 ligt 19 procent',v.gebied(f,g,110)+v.kromme(f)+v.grens(g)+v.as([97,99,101,103,[g,'104,8'],107,109])+v.label(v.X(102.7),150,'0,81')+v.label(v.X(105.6),176,'0,19')),
+      'Rechts van de grens ligt 19%, dus links ligt 81%. Die 0,81 voer je in bij invNorm.');
+  },
+  wortel(){
+    return `<figure id="wortel"><div class="doek"></div><div class="bedien"><label for="wn">Aantal zuurtjes in de zak: <b id="wt">4</b></label><input id="wn" type="range" min="0" max="4" step="1" value="2"></div><figcaption>De onderbroken lijn hoort bij het gewicht van één zuurtje, de dikke lijn bij het gemiddelde van een zak. Schuif en kijk hoe het gemiddelde minder gaat schommelen.</figcaption></figure>`;
+  },
+  benader(){
+    const f=k=>bin(100,.5,k),g=x=>norm(x,50,5),v=vlak(35,62,.09,250);
+    return fig(svg(250,'Binomiaalverdeling met n is 100 en p is 0,5 met daaroverheen een normale kromme, grens bij 45,5',v.staven(f,36,61,k=>k<=45)+v.kromme(g)+v.grens(45.5)+v.as([40,45,50,55,60])+v.label(v.X(45.5)-8,40,'grens 45,5','s','end')),
+      'De staaf van 45 loopt van 44,5 tot 45,5. Pas bij 45,5 zit hij er helemaal in.');
+  },
+  roos(){
+    const r=[[-9,-6,-3,-1,0,2,3,6,8],[-46,-30,-19,-8,2,14,20,29,38],[52,58,61,64,66,69,71,75,80]];
+    const n=['zuiver, kleine variantie','zuiver, grote variantie','niet zuiver'];
+    let s=`<line class="grens" x1="400" x2="400" y1="14" y2="172"/><text class="s" x="400" y="194" text-anchor="middle">θ</text>`;
+    r.forEach((d,i)=>{const y=38+i*52;s+=`<line class="as" x1="240" x2="600" y1="${y}" y2="${y}"/><text x="0" y="${y+5}">${n[i]}</text>`+d.map(q=>`<circle class="punt" cx="${400+q*2.1}" cy="${y}" r="5.5"/>`).join('')});
+    return fig(svg(204,'Schattingen als punten rond de echte waarde theta voor drie schatters',s),'Elke stip is de schatting uit één steekproef. Bij een zuivere schatter liggen de stippen gemiddeld op θ. Hoe dichter bij elkaar, hoe beter.');
+  },
+  intervallen(){
+    return `<figure id="ladder"><div class="doek"></div><div class="bedien"><button type="button">Neem 20 nieuwe steekproeven</button><span id="raak" aria-live="polite"></span></div><figcaption>Elke lijn is een 95%-interval uit een eigen steekproef. Een dikke lijn met een kruisje mist μ. Dat gebeurt gemiddeld bij 1 op de 20.</figcaption></figure>`;
+  },
+  tz(){
+    const v=vlak(-5,5,.42,230),z=x=>norm(x,0,1),t=x=>tv(x,.375,4);
+    return fig(svg(230,'De t-verdeling met 4 vrijheidsgraden naast de standaardnormale verdeling',v.kromme(z,'kromme stip')+v.kromme(t,'kromme2')+v.as([-4,-2,0,2,4])+v.label(v.X(.62),36,'standaardnormaal','','start')+v.label(v.X(2.1),v.Y(.085),'t met 4 vrijheidsgraden','s','start')),
+      'De t-verdeling is lager in het midden en dikker in de staarten. Daarom heb je een grotere waarde nodig om 95% te omvatten.');
+  },
+  foutmarge(){
+    const s=`<line class="as" x1="30" x2="610" y1="70" y2="70"/><line class="kromme2" style="stroke-width:7" x1="140" x2="500" y1="70" y2="70"/><circle class="punt" cx="320" cy="70" r="10"/><line class="grens" x1="140" x2="140" y1="30" y2="70"/><line class="grens" x1="320" x2="320" y1="30" y2="70"/><line class="grens" x1="500" x2="500" y1="30" y2="70"/><text x="230" y="38" text-anchor="middle">foutmarge</text><text x="410" y="38" text-anchor="middle">foutmarge</text><text x="140" y="104" text-anchor="middle">0,52</text><text x="320" y="104" text-anchor="middle">p̂ ≈ 0,59</text><text x="500" y="104" text-anchor="middle">0,66</text>`;
+    return fig(svg(116,'Getallenlijn met het interval van 0,52 tot 0,66 rond de schatting 0,59',s),'De schatting ligt altijd in het midden. De foutmarge is de helft van de breedte.');
+  },
+  omvang(){
+    const f=x=>1.96*.5/Math.sqrt(x),v=vlak(0,1700,.21,240),p=(n)=>`<line class="grens" x1="${v.X(n)}" x2="${v.X(n)}" y1="${v.Y(f(n))}" y2="${v.Y(0)}"/><circle class="punt" cx="${v.X(n)}" cy="${v.Y(f(n))}" r="6"/><text x="${v.X(n)+11}" y="${v.Y(f(n))-9}">${nl(f(n),3)}</text>`;
+    return fig(svg(240,'De foutmarge bij een fractie daalt steeds langzamer als de steekproef groter wordt',v.kromme(f,'kromme',24,1690)+p(100)+p(400)+p(1600)+v.as([100,400,800,1200,1600])+v.label(150,24,'foutmarge bij 95% en p̂ = 0,5','z','start')),
+      'Van 100 naar 400 mensen halveert de foutmarge. Voor nog eens de helft eraf heb je er 1600 nodig.');
+  },
+  tweebin(){
+    const a=k=>bin(20,.6,k),b=k=>bin(20,.3,k),v=vlak(0,19,.24,270);
+    const st=(f,mee,dx)=>{let s='';const w=(v.X(1)-v.X(0))*.42;for(let k=1;k<=18;k++){if(f(k)<.0004)continue;s+=`<rect class="${mee(k)?'staafv':'staaf'}" x="${v.X(k)+dx*w}" y="${v.Y(f(k))}" width="${w-1}" height="${v.Y(0)-v.Y(f(k))}"/>`}return s};
+    return fig(svg(270,'Twee binomiale verdelingen met p is 0,3 en p is 0,6 en een grens tussen 10 en 11',st(b,k=>k>=11,-1)+st(a,k=>k<=10,0)+v.grens(10.5,30)+v.as([2,4,6,8,10,12,14,16,18])+v.label(v.X(5.6),26,'als p = 0,3')+v.label(v.X(13),26,'als p = 0,6')+v.label(v.X(10.5)-10,52,'H₁ krijgt gelijk','z','end')+v.label(v.X(10.5)+10,52,'H₀ krijgt gelijk','z','start')),
+      'De gekleurde staven zijn de fouten. Links van de grens horen ze bij α (p = 0,6 is waar), rechts bij β (p = 0,3 is waar).');
+  },
+  linkszijdig(){
+    const f=k=>bin(200,.25,k),v=vlak(29,71,.073,240);
+    return fig(svg(240,'Binomiale verdeling met n is 200 en p is 0,25, kritiek gebied tot en met 41',v.staven(f,30,70,k=>k<=41)+v.grens(41.5)+v.as([[37,'37'],[41,'41'],50,60,70])+v.label(v.X(41.5)-10,34,'kritiek gebied','s','end')+v.label(v.X(56),60,'H₀ blijft staan','z','start')),
+      'De uitkomst 37 ligt in het kritieke gebied. Onder H₀ is de kans om daar te komen hoogstens 0,10.');
+  },
+  tweezijdig(){
+    const f=k=>bin(100,.5,k),v=vlak(32,68,.088,240);
+    return fig(svg(240,'Binomiale verdeling met n is 100 en p is 0,5, kritiek gebied tot en met 39 en vanaf 61',v.staven(f,33,67,k=>k<=39||k>=61)+v.grens(39.5,60)+v.grens(60.5,60)+v.as([[39,'39'],50,[61,'61']])+v.label(v.X(39.5)-8,82,'hoogstens 0,025','s','end')+v.label(v.X(60.5)+8,82,'hoogstens 0,025','s','start')),
+      'Het kritieke gebied ligt aan twee kanten. Samen is de kans hoogstens 0,05.');
+  },
+  zlinks(){
+    const f=x=>norm(x,500,1.2649),g=497.92,v=vlak(492.5,504.5,.34,240);
+    return fig(svg(240,'Normale verdeling van het steekproefgemiddelde rond 500, kritiek gebied onder 497,9',v.gebied(f,492.5,g)+v.kromme(f)+v.grens(g,50)+v.as([[494,'494'],[g,'497,9'],500,502,504])+`<circle class="punt" cx="${v.X(494)}" cy="${v.Y(0)}" r="6"/>`+v.label(v.X(494),v.Y(0)-16,'gemeten')+v.label(v.X(g)-10,66,'kritiek gebied','s','end')),
+      'Dit is de verdeling van het gemiddelde van 10 pakken als de fabrikant gelijk heeft. Een gemiddelde van 494 past daar niet bij.');
+  },
+  tlinks(){
+    const t=x=>tv(x,.3880,9),g=-1.833,v=vlak(-6,4.2,.42,240);
+    return fig(svg(240,'De t-verdeling met 9 vrijheidsgraden, kritiek gebied onder min 1,833',v.gebied(t,-6,g)+v.kromme(t)+v.grens(g,50)+v.as([[-5.128,'−5,128'],[g,'−1,833'],0,2,4])+`<circle class="punt" cx="${v.X(-5.128)}" cy="${v.Y(0)}" r="6"/>`+v.label(v.X(-5.128),v.Y(0)-16,'gemeten')+v.label(v.X(g)-10,66,'kritiek gebied','s','end')),
+      'Bij een t-toets staat de gestandaardiseerde waarde op de as. Het midden is altijd 0.');
+  },
+  tekens(){
+    const r='+++−++0+−+++'.split('');
+    return fig(svg(96,'Twaalf sporters: negen plussen, twee minnen en één nul',r.map((c,i)=>{const x=40+i*51;return `<circle cx="${x}" cy="40" r="20" style="fill:${c==='+'?'var(--vul)':'none'};stroke:var(--zacht);stroke-width:1.2;${c==='0'?'stroke-dasharray:3 4':''}"/><text x="${x}" y="47" text-anchor="middle" style="font-size:22px">${c}</text>`}).join('')+`<text class="z" x="${40+6*51}" y="84" text-anchor="middle">telt niet mee</text>`),
+      'Negen plussen, twee minnen en één verschil van 0. Van elke sporter blijft alleen een teken over.');
+  },
+  geen(){return ''}
+};
+function leefFiguren(){
+  const w=blad.querySelector('#wortel');
+  if(w){
+    const inp=w.querySelector('input'),doe=()=>{
+      const n=[1,2,4,9,16][inp.value],s=.4/Math.sqrt(n),v=vlak(6.6,9.4,4.15,290);
+      w.querySelector('#wt').textContent=n;
+      inp.setAttribute('aria-valuetext',n+(n===1?' zuurtje':' zuurtjes'));
+      w.querySelector('.doek').innerHTML=svg(290,`Verdeling van het gemiddelde bij ${n} zuurtjes, met standaardafwijking ${nl(s,2)}`,v.kromme(x=>norm(x,8,.4),'kromme stip')+v.kromme(x=>norm(x,8,s),'kromme2')+v.as([[7,'7'],[7.5,'7,5'],[8,'8'],[8.5,'8,5'],[9,'9 g']])+v.label(v.X(8.62),70,'σ(G) = '+nl(s,2)+' g','s','start')+v.label(v.X(8.62),v.Y(.62),'één zuurtje: σ = 0,40 g','z','start'));
+    };
+    inp.addEventListener('input',doe);doe();
+  }
+  const l=blad.querySelector('#ladder');
+  if(l){
+    let zaad=1234567;
+    const rnd=()=>{zaad=(zaad*48271)%2147483647;return zaad/2147483647};
+    const trek=()=>{
+      let mis=0,s='<line class="grens" x1="320" x2="320" y1="6" y2="252"/><text class="s" x="320" y="274" text-anchor="middle">μ</text>';
+      for(let i=0;i<20;i++){
+        const z=Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd()),m=320+z*52,h=1.96*52,y=14+i*12,fout=Math.abs(z)>1.96;
+        if(fout)mis++;
+        const x1=Math.max(4,m-h),x2=Math.min(612,m+h);
+        s+=`<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" style="stroke:var(${fout?'--steun':'--zacht'});stroke-width:${fout?4:1.6}"/><circle cx="${m}" cy="${y}" r="3" class="punt"/>`+(fout?`<text class="s" x="${x2+8}" y="${y+5}">×</text>`:'');
+      }
+      l.querySelector('.doek').innerHTML=svg(280,`Twintig betrouwbaarheidsintervallen, ${20-mis} bevatten het echte gemiddelde`,s);
+      l.querySelector('#raak').textContent=`${20-mis} van de 20 bevatten μ`;
+    };
+    l.querySelector('button').addEventListener('click',trek);trek();
+  }
+}
+
+/* ---------- bladzijden ---------- */
+const BLOKKEN=[...new Set(STOF.map(s=>s.blok))];
+const nummer=s=>STOF.indexOf(s)+1;
+const NIVEAU={0:'Inleidend',3:'Gemiddeld',6:'Tentamenniveau',9:'Boven tentamenniveau'};
+const rij=(s,extra)=>`<li><a href="#${s.id}">${extra?`<b>${nummer(s)}. ${s.t}</b><small>${s.kern}</small>`:`<span>${nummer(s)}</span><span>${s.t}</span><svg class="klok" data-klok="${s.id}" viewBox="0 0 34 15" role="img" hidden></svg>`}</a></li>`;
+
+zij.innerHTML='<div class="top"><a class="naam" href="#begin">Kansrekening</a><button type="button" class="open-instel" aria-expanded="false" aria-controls="instel" aria-label="Instellingen" title="Instellingen"></button></div><a class="los" href="#samenvatting">Samenvatting en keuzeschema</a>'
+  +BLOKKEN.map(b=>`<h2>${b}</h2><ol>${STOF.filter(s=>s.blok===b).map(s=>rij(s)).join('')}</ol>`).join('');
+
+function begin(){
+  return `<div class="begin"><div class="kolom"><h1 tabindex="-1">Kansrekening</h1>
+  <p class="kern">Oefenen van de verwachtingswaarde tot de t-toets</p>
+  <div id="kromme">${kromme()}</div>
+  <p style="margin-top:1.5rem">Elk onderdeel begint met uitleg en een uitgewerkt voorbeeld. Daarna komen tien opdrachten: drie inleidende, drie gemiddelde, drie op tentamenniveau en één erboven. Bij elke opdracht open je zelf de hint, het antwoord of de hele uitwerking.</p>
+  <p>Alles op een rij vind je in de <a href="#samenvatting">samenvatting met het keuzeschema</a>.</p></div>
+  <div class="inhoud">${BLOKKEN.map(b=>`<section><h2>${b}</h2><ol>${STOF.filter(s=>s.blok===b).map(s=>rij(s,1)).join('')}</ol></section>`).join('')}</div></div>`;
+}
+function onderdeel(s){
+  const i=STOF.indexOf(s),vor=STOF[i-1],vol=STOF[i+1];
+  return `<article class="kolom"><h1 tabindex="-1">${s.t}</h1><p class="kern">${s.kern}</p>
+  ${s.id==='tekentoets'?'<p class="nietgepland">Niet in de planning. Je kunt dit onderdeel overslaan.</p>':''}
+  ${tekst(s.uitleg)}${(FIGUREN[s.fig]||FIGUREN.geen)()}
+  <section class="voorbeeld"><h2>Voorbeeld</h2><div class="vraag">${tekst(s.v)}</div>${tekst(s.u)}</section>
+  <h2>Opdrachten</h2>
+  <p>${s.id==='gemengd'?'Vergelijk ze met':'Meer oefenen? Zie in het dictaat'} ${s.ref}.</p>
+  ${s.op.map((o,n)=>(NIVEAU[n]?`<div class="niveau"><h3>${NIVEAU[n]}</h3>${n?'':'<button type="button" class="dicht" hidden>Alles dichtklappen</button>'}</div>`:'')+opdracht(o,n)).join('')}
+  <nav class="verder" aria-label="Vorige en volgende">${vor?`<a href="#${vor.id}">← ${vor.t}</a>`:'<span></span>'}${vol?`<a href="#${vol.id}">${vol.t} →</a>`:'<a href="#samenvatting">Samenvatting →</a>'}</nav></article>`;
+}
+const LUIK=[['h','Hint','hint'],['a','Antwoord','antwoord'],['u','Uitwerking','uitwerking']];
+const opdracht=(o,n)=>`<section class="op" data-n="${n}" aria-label="Opdracht ${n+1}"><span class="nr">${n+1}</span>${tekst(o.q)}
+  <div class="keus">${LUIK.map(([k,t])=>`<button type="button" data-luik="${k}" aria-expanded="false" aria-controls="l${n}${k}">${t}</button>`).join('')}</div>
+  ${LUIK.map(([k,t,c])=>`<div class="luik ${c}" id="l${n}${k}" role="group" aria-label="${t} bij opdracht ${n+1}" hidden></div>`).join('')}
+  <div class="oordeel" role="group" aria-label="Had je opdracht ${n+1} goed?" hidden><span>Had je het goed?</span><button type="button" data-oordeel="goed" aria-pressed="false">Ja</button><button type="button" data-oordeel="nog" aria-pressed="false">Nog niet</button></div></section>`;
+
+function samenvatting(){
+  const c=(kop,id,naam,inh)=>`<div><span class="mob">${kop}</span><a href="#${id}">${naam}</a>${inh}</div>`;
+  const K=['Fractie of percentage','Gemiddelde, σ bekend','Gemiddelde, alleen s bekend'];
+  const w=x=>wis(x,false);
+  return `<div class="sam"><div class="kolom"><h1 tabindex="-1">Samenvatting</h1><p class="kern">Alle lesstof, met een schema om de juiste methode te kiezen</p>
+  <h2 style="margin-top:0">Keuzeschema</h2><p>Kijk eerst wat er gevraagd wordt, daarna waar het over gaat.</p></div>
+  <div class="keuze"><div class="kk"></div>${K.map(k=>`<div class="kk">${k}</div>`).join('')}
+  <div class="rk">Schatten met een interval</div>
+  ${c(K[0],'bi-p','Interval voor p',w('\\hat p \\pm z\\sqrt{\\tfrac{\\hat p(1-\\hat p)}{n}}')+'<small>met n &gt; 200</small>')}
+  ${c(K[1],'bi-z','Interval met z',w('\\bar x \\pm z\\cdot\\tfrac{\\sigma}{\\sqrt n}'))}
+  ${c(K[2],'bi-t','Interval met t',w('\\bar x \\pm t\\cdot\\tfrac{s}{\\sqrt n}')+'<small>n − 1 vrijheidsgraden</small>')}
+  <div class="rk">Een bewering toetsen</div>
+  ${c(K[0],'eenzijdig','Binomiale toets',w('X \\sim \\Bin(n, p_0)')+'<small>met binomcdf</small>')}
+  ${c(K[1],'z-toets','z-toets',w('G \\sim \\Norm\\!\\left(\\mu_0, \\tfrac{\\sigma}{\\sqrt n}\\right)')+'<small>met normalcdf of invNorm</small>')}
+  ${c(K[2],'t-toets','t-toets',w('T = \\tfrac{G-\\mu_0}{s/\\sqrt n} \\sim t(n-1)')+'<small>met tcdf of invT</small>')}
+  <div class="rk">Hoeveel metingen nodig</div>
+  ${c(K[0],'omvang','Steekproefomvang',w('n \\ge \\tfrac{z^2\\hat p(1-\\hat p)}{a^2}')+'<small>niets bekend: neem p̂ = 0,5</small>')}
+  ${c(K[1],'omvang','Steekproefomvang',w('n \\ge \\tfrac{z^2\\sigma^2}{a^2}'))}
+  <div><span class="mob">${K[2]}</span><small>Komt niet voor in deze stof. Je hebt vooraf een waarde voor σ nodig.</small></div></div>
+  <div class="kolom"><p>Twee gevallen vallen buiten het schema:</p>
+  <ul><li>Noemen beide hypothesen een precieze waarde en is er geen α? Zoek dan de grens met de kleinste α + β. Zie <a href="#fouten">Hypothesen en twee soorten fouten</a>.</li>
+  <li>Heb je per persoon twee metingen en weet je niets over de verdeling? Dat is de <a href="#tekentoets">tekentoets</a> (niet in de planning).</li></ul>
+  <h3>Eenzijdig of tweezijdig</h3>
+  <div class="schuif"><table class="breed"><tr><th>In de vraag staat</th><th>Alternatieve hypothese</th><th>Verwerp bij</th></tr>
+  <tr><td>minder, lager, te licht, is gedaald</td><td>${w('H_1: p < p_0')}</td><td>kleine waarden</td></tr>
+  <tr><td>meer, hoger, helpt, is gestegen</td><td>${w('H_1: p > p_0')}</td><td>grote waarden</td></tr>
+  <tr><td>klopt niet, wijkt af, is veranderd</td><td>${w('H_1: p \\neq p_0')}</td><td>beide kanten, elk ${w('\\tfrac12\\alpha')}</td></tr></table></div>
+  <h3>Functies op de GR</h3>
+  <div class="schuif"><table class="breed"><tr><th>Verdeling</th><th>Je zoekt een kans</th><th>Je zoekt een grens</th></tr>
+  <tr><td>binomiaal</td><td><code>binompdf(n, p, k)</code> precies k<br><code>binomcdf(n, p, k)</code> hoogstens k</td><td>tabel van <code>binomcdf(n, p, X)</code></td></tr>
+  <tr><td>normaal</td><td><code>normalcdf(l, r, μ, σ)</code></td><td><code>invNorm(opp. links, μ, σ)</code></td></tr>
+  <tr><td>t</td><td><code>tcdf(l, r, n-1)</code></td><td><code>invT(opp. links, n-1)</code></td></tr></table></div>
+  ${BLOKKEN.filter(b=>b!=='Alles door elkaar').map(b=>`<h2>${b}</h2>`+STOF.filter(s=>s.blok===b).map(s=>`<section><h3><a href="#${s.id}">${nummer(s)}. ${s.t}</a></h3>${tekst(s.sam)}</section>`).join('')).join('')}
+  </div></div>`;
+}
+
+/* ---------- voortgang: tekenen ---------- */
+/* stand[onderdeel][opdracht] = {s:'goed'|'nog'|'', t:tijd}. De nieuwste tijd wint, ook tussen apparaten. */
+let stand={};
+/* veilig opzoeken en aanvullen, ook voor oudere browsers */
+const van=(o,...k)=>k.reduce((x,y)=>x==null?undefined:x[y],o);
+const vak=(o,k)=>o[k]||(o[k]={});
+const TELT=STOF.filter(s=>s.blok!=='Extra'),TOTAAL=TELT.reduce((a,s)=>a+s.op.length,0);
+const aantal=s=>s.op.filter((_,n)=>van(stand,s.id,n,'s')==='goed').length;
+const goedTotaal=()=>TELT.reduce((a,s)=>a+aantal(s),0);
+/* grenzen die de klokkromme in even grote oppervlaktes verdelen: elke opdracht telt even zwaar */
+const GRENS=(()=>{
+  const st=.005,xs=[],cum=[];let c=0;
+  for(let x=-3.6;x<3.6;x+=st){c+=norm(x+st/2,0,1)*st;xs.push(x+st);cum.push(c)}
+  return [-3.6,...TELT.slice(1).map((_,i)=>xs[cum.findIndex(v=>v>=c*(i+1)/TELT.length)]),3.6];
+})();
+function kromme(){
+  const v=vlak(-3.6,3.6,.42,230),f=x=>norm(x,0,1),tot=goedTotaal();
+  if(!tot)return svg(230,'Standaardnormale verdeling met 95 procent tussen min 1,96 en 1,96',v.gebied(f,-1.96,1.96)+v.kromme(f)+v.as([[-1.96,'−1,96'],[0,'0'],[1.96,'1,96']])+v.label(320,150,'95%'));
+  let s='';
+  TELT.forEach((o,i)=>{const n=aantal(o);if(n)s+=v.gebied(x=>f(x)*n/o.op.length,GRENS[i],GRENS[i+1]).replace('class="gebied"','class="strook"')});
+  s+=v.kromme(f)+v.as([]);
+  let i=0;
+  for(const b of [...new Set(TELT.map(o=>o.blok))]){
+    const n=TELT.filter(o=>o.blok===b).length,l=Math.max(GRENS[i],-2.6),r=Math.min(GRENS[i+n],2.6);
+    if(i)s+=`<line class="as" x1="${v.X(GRENS[i])}" x2="${v.X(GRENS[i])}" y1="${v.Y(0)}" y2="${v.Y(0)+6}"/>`;
+    s+=v.label(v.X((l+r)/2),v.Y(0)+23,/^H\d/.test(b)?b.slice(0,2):b==='Alles door elkaar'?'Gemengd':b,'z');
+    i+=n;
+  }
+  return svg(230,`Klokkromme die volloopt met je voortgang: ${tot} van de ${TOTAAL} opdrachten goed`,s)+`<p class="telling">${tot} van de ${TOTAAL} opdrachten goed</p>`;
+}
+const klokY=x=>(14-12*Math.exp(-(((x-17)/5.6)**2)/2)).toFixed(1);
+function klok(deel){
+  const pt=b=>{let s='';for(let x=1;x<b;x++)s+=`L${x} ${klokY(x)}`;return s+`L${b} ${klokY(b)}`};
+  /* ook hier: het gevulde deel van de oppervlakte is het deel dat goed is */
+  const opp=[0];let som=0;for(let x=1;x<33;x+=.25)opp.push(som+=14-klokY(x+.125));
+  const e=1+.25*opp.findIndex(o=>o>=som*deel);
+  return `<path class="vol" d="M1 14${pt(e)}L${e} 14Z"/><path class="rand" d="M1 14${pt(33)}"/>`;
+}
+function tekenVoortgang(){
+  for(const s of STOF){
+    const k=zij.querySelector(`[data-klok="${s.id}"]`),n=aantal(s);
+    k.toggleAttribute('hidden',!n);k.style.display=n?'':'none';
+    if(k.dataset.n!==String(n)){k.dataset.n=n;k.setAttribute('aria-label',`${n} van de ${s.op.length} goed`);k.innerHTML=n?klok(n/s.op.length):''}
+  }
+  const kr=document.getElementById('kromme');if(kr)kr.innerHTML=kromme();
+  if(huidig)blad.querySelectorAll('.op').forEach(op=>{
+    const n=+op.dataset.n,w=van(stand,huidig.id,n,'s')||'',nr=op.querySelector('.nr');
+    if(w)nr.dataset.stand=w;else delete nr.dataset.stand;
+    op.setAttribute('aria-label',`Opdracht ${n+1}${w==='goed'?', goed':w==='nog'?', nog eens doen':''}`);
+    op.querySelectorAll('[data-oordeel]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.oordeel===w));
+  });
+  tekenStatus();
+}
+
+/* ---------- voortgang: bewaren ---------- */
+/* Altijd op dit apparaat, en als het kan ook online in het eigen stukje van de bezoeker (data/users/<id>/). */
+const LOKAAL='kansrekening-voortgang-';
+let wie='',lijst=null,online='zoekt';
+const ver={},bestaat={},bezig={};
+const leesLokaal=k=>{try{return schoon(JSON.parse(localStorage.getItem(LOKAAL+k)||'{}'))}catch(_){return {}}};
+const bewaarLokaal=()=>{try{localStorage.setItem(LOKAAL+(wie||'hier'),JSON.stringify(stand))}catch(_){}};
+/* alleen bekende onderdelen, opdrachten en waarden overnemen */
+function schoonDeel(s,d){
+  const uit={};
+  s.op.forEach((_,n)=>{const m=van(d,n)||van(d,'o'+n);if(m&&['goed','nog',''].includes(m.s)&&Number.isFinite(m.t))uit[n]={s:m.s,t:m.t}});
+  return uit;
+}
+function schoon(d){const uit={};for(const s of STOF){const x=schoonDeel(s,van(d,s.id));if(Object.keys(x).length)uit[s.id]=x}return uit}
+function voegSamen(d){
+  for(const id in d)for(const n in d[id]){const hier=van(stand,id,n);if(!hier||d[id][n].t>hier.t)vak(stand,id)[n]=d[id][n]}
+}
+const nieuwer=id=>Object.entries(stand[id]||{}).filter(([n,m])=>!(van(ver,id,n,'t')>=m.t));
+async function stuur(id){
+  if(!lijst||online!=='ja'&&online!=='hapert'||bezig[id])return;
+  bezig[id]=true;
+  try{
+    let poging=0;
+    for(let w;(w=nieuwer(id)).length;){
+      const stuk=Object.fromEntries(w.map(([n,m])=>['o'+n,{...m}]));
+      try{
+        await (bestaat[id]?lijst.doc(id).update(stuk):lijst.doc(id).set(stuk));
+        bestaat[id]=true;poging=0;online='ja';
+        for(const [n,m] of w)vak(ver,id)[n]={...m};
+      }catch(e){
+        if(['invalid_argument','quota_exceeded','revoked','not_granted','capability_disabled','capability_removed','transform_error'].includes(van(e,'code'))){online='nee';break}
+        if(poging++){online='hapert';break}
+        await new Promise(k=>setTimeout(k,800+Math.random()*1200));
+      }
+    }
+  }finally{bezig[id]=false;tekenStatus()}
+}
+function geef(id,n,s){
+  const vorig=van(stand,id,n,'t')||0;
+  vak(stand,id)[n]={s,t:Math.max(Date.now(),vorig+1)};
+}
+function wisAlles(){
+  for(const id in stand)for(const n in stand[id])if(stand[id][n].s)geef(id,n,'');
+  bewaarLokaal();tekenVoortgang();Object.keys(stand).forEach(stuur);
+}
+async function verbind(){
+  const traag=setTimeout(()=>{if(online==='zoekt'){online='wacht';tekenStatus()}},10000);
+  const nee=()=>{clearTimeout(traag);online='nee';tekenStatus()};
+  try{
+    if(!van(window.claude,'use'))return nee();
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const id=user&&await user.id();
+    if(!id)return nee();
+    wie=id;voegSamen(leesLokaal(id));bewaarLokaal();
+    try{localStorage.removeItem(LOKAAL+'hier')}catch(_){}
+    tekenVoortgang();
+    if(!db)return nee();
+    lijst=db.collection('data/users/'+id);
+    lijst.onSnapshot(sn=>{
+      const vast=!sn.metadata.fromCache;
+      for(const d of sn.docs){
+        const s=STOF.find(x=>x.id===d.id);if(!s)continue;
+        const deel=schoonDeel(s,d.data());
+        voegSamen({[s.id]:deel});
+        if(vast&&!d.metadata.hasPendingWrites){ver[s.id]=deel;bestaat[s.id]=true}
+      }
+      if(vast){clearTimeout(traag);if(online!=='nee')online='ja'}
+      bewaarLokaal();tekenVoortgang();
+      if(vast&&!sn.metadata.hasPendingWrites)STOF.forEach(s=>{if(nieuwer(s.id).length)stuur(s.id)});
+    },nee);
+  }catch(_){nee()}
+}
+
+/* ---------- navigatie ---------- */
+let huidig=null,eerste=true;
+function sluitMenu(){zij.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Inhoud'}
+function toon(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  huidig=STOF.find(s=>s.id===h)||null;
+  blad.innerHTML=huidig?onderdeel(huidig):h==='samenvatting'?samenvatting():begin();
+  zij.querySelectorAll('a').forEach(a=>{a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  tekenVoortgang();leefFiguren();sluitMenu();
+  if(!eerste){scrollTo(0,0);blad.querySelector('h1').focus({preventScroll:true})}
+  eerste=false;
+}
+addEventListener('hashchange',toon);
+menu.addEventListener('click',()=>{const o=zij.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Sluiten':'Inhoud'});
+zij.addEventListener('click',e=>{if(e.target.closest('a'))sluitMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&zij.classList.contains('open')){sluitMenu();menu.focus()}});
+
+blad.addEventListener('click',e=>{
+  const k=e.target.closest('[data-luik]'),dicht=blad.querySelector('.dicht');
+  if(k){
+    const op=k.closest('.op'),p=document.getElementById(k.getAttribute('aria-controls')),open=p.hidden;
+    if(!p.innerHTML)p.innerHTML=tekst(huidig.op[+op.dataset.n][k.dataset.luik].replace(/^[a-z](?!\))/,c=>c.toUpperCase()));
+    p.hidden=!open;k.setAttribute('aria-expanded',open);
+    op.querySelector('.oordeel').hidden=!op.querySelector('.luik.antwoord:not([hidden]),.luik.uitwerking:not([hidden])');
+  }
+  const o=e.target.closest('[data-oordeel]');
+  if(o){
+    const n=+o.closest('.op').dataset.n,w=o.dataset.oordeel;
+    geef(huidig.id,n,van(stand,huidig.id,n,'s')===w?'':w);
+    bewaarLokaal();tekenVoortgang();stuur(huidig.id);
+  }
+  if(e.target===dicht){
+    blad.querySelectorAll('.luik,.oordeel').forEach(p=>p.hidden=true);
+    blad.querySelectorAll('[data-luik]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  }
+  if(dicht)dicht.hidden=!blad.querySelector('.luik:not([hidden])');
+});
+
+/* ---------- instellingen: kiezen en onthouden ---------- */
+const KEUZES={
+  stijl:{naam:'Stijl',begin:'boek',opties:{boek:'Wiskundeboek',schrift:'Schrift',strak:'Strak',klei:'Klei',linnen:'Linnen',zeemist:'Zeemist',leisteen:'Leisteen',graniet:'Graniet'}},
+  modus:{naam:'Licht of donker',begin:'apparaat',opties:{licht:'Licht',donker:'Donker',apparaat:'Zoals mijn apparaat'}}
+};
+const instel=document.getElementById('instel'),knoppen=[...document.querySelectorAll('.open-instel')];
+let vanaf=null;
+const tand=Array.from({length:8},(_,i)=>`<path d="M12 5.6V1.6" transform="rotate(${i*45} 12 12)" stroke-width="3.6"/>`).join('');
+knoppen.forEach(b=>b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="12" cy="12" r="6"/>${tand}</svg>`);
+instel.innerHTML=Object.entries(KEUZES).map(([k,s])=>`<fieldset><legend>${s.naam}</legend>${Object.entries(s.opties).map(([w,n])=>`<label><input type="radio" name="${k}" id="${k}-${w}" value="${w}">${n}</label>`).join('')}</fieldset>`).join('')
+  +'<div class="wis"><p><b>Voortgang</b></p><p id="status"></p><div class="rijtje" id="wisvraag"><button type="button" data-wis="vraag">Voortgang wissen</button></div><div class="rijtje" id="wiszeker" hidden><p style="width:100%">Alles wissen? Dit kun je niet terugdraaien.</p><button type="button" data-wis="ja">Ja, wissen</button><button type="button" data-wis="nee">Annuleren</button></div></div>';
+const wisZeker=(aan,focus)=>{const v=document.getElementById('wisvraag'),z=document.getElementById('wiszeker');v.style.display=aan||!heeftIets()?'none':'';z.style.display=aan?'':'none';z.hidden=!aan;if(focus)((aan?z:v).querySelector(`[data-wis=${aan?'nee':'vraag'}]`)).focus()};
+instel.addEventListener('click',e=>{
+  const w=van(e.target.closest('[data-wis]'),'dataset','wis');
+  if(w==='vraag')wisZeker(true,true);
+  if(w==='nee')wisZeker(false,true);
+  if(w==='ja'){wisAlles();wisZeker(false);instel.querySelector('input:checked').focus()}
+});
+const wortel=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+function kleur(){
+  const m=wortel.dataset.modus,th=wortel.dataset.theme;
+  const donker=m==='donker'||(m!=='licht'&&(th?th==='dark':mq.matches));
+  const w=donker?'donker':'licht';
+  if(wortel.dataset.toon!==w)wortel.dataset.toon=w;
+}
+new MutationObserver(kleur).observe(wortel,{attributes:true,attributeFilter:['data-theme']});
+mq.addEventListener?mq.addEventListener('change',kleur):mq.addListener(kleur);
+function zet(k,w){
+  wortel.dataset[k]=w;kleur();
+  document.getElementById(k+'-'+w).checked=true;
+}
+for(const k in KEUZES){
+  let w=null;try{w=localStorage.getItem('kansrekening-'+k)}catch(_){}
+  zet(k,w in KEUZES[k].opties?w:KEUZES[k].begin);
+}
+instel.addEventListener('change',e=>{
+  zet(e.target.name,e.target.value);
+  try{localStorage.setItem('kansrekening-'+e.target.name,e.target.value)}catch(_){}
+});
+function heeftIets(){return Object.values(stand).some(d=>Object.values(d).some(m=>m.s))}
+function tekenStatus(){
+  const p=document.getElementById('status'),n=goedTotaal();if(!p)return;
+  const waar={ja:'Je voortgang wordt online bewaard.',nee:'Je voortgang wordt alleen op dit apparaat bewaard.',zoekt:'Verbinden…'}[online]||'Online bewaren lukt nu niet. Je voortgang staat wel op dit apparaat.';
+  const tx=heeftIets()?`${n} van de ${TOTAAL} opdrachten goed. ${waar}`:'Je hebt nog niets aangevinkt.';
+  if(p.textContent!==tx)p.textContent=tx;
+  if(document.getElementById('wiszeker').hidden)wisZeker(false);
+}
+function sluitInstel(terug){
+  if(instel.hidden)return;
+  instel.hidden=true;knoppen.forEach(b=>b.setAttribute('aria-expanded','false'));
+  if(terug&&vanaf)vanaf.focus();
+}
+knoppen.forEach(b=>b.addEventListener('click',()=>{
+  if(!instel.hidden){sluitInstel();return}
+  sluitMenu();vanaf=b;wisZeker(false);instel.hidden=false;b.setAttribute('aria-expanded','true');
+  const r=b.getBoundingClientRect();
+  instel.style.top=r.bottom+6+'px';
+  instel.style.left=Math.max(16,Math.min(r.left,innerWidth-instel.offsetWidth-16))+'px';
+  instel.querySelector('input:checked').focus();
+}));
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.instel,.open-instel'))sluitInstel()});
+addEventListener('keydown',e=>{if(e.key==='Escape')sluitInstel(true)});
+addEventListener('resize',()=>sluitInstel());
+menu.addEventListener('click',()=>sluitInstel());
+voegSamen(leesLokaal('hier'));
+toon();
+verbind();
+}
+</script>
+</body>
+</html>
